@@ -1,6 +1,7 @@
 import { track } from '@vercel/analytics'
 
-const ALLOWED_FIELDS = new Set(['course_slug', 'lesson_id', 'service_slug', 'case_study_slug', 'source', 'page', 'language', 'problem_slug', 'video_id'])
+// transaction_id is the payment gateway's ID (never personal data); it lets reports drop duplicate purchases.
+const ALLOWED_FIELDS = new Set(['course_slug', 'lesson_id', 'service_slug', 'case_study_slug', 'source', 'page', 'language', 'problem_slug', 'video_id', 'transaction_id'])
 
 export function trackEvent(name, properties = {}) {
   if (typeof window === 'undefined' || window.__PRERENDER__) return

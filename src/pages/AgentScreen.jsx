@@ -13,6 +13,7 @@ import { useToast } from '../context/ToastContext'
 import { useCodelabFrozenNotice } from '../hooks/useCodelabFrozenNotice'
 import { useCodeRunner } from '../hooks/useCodeRunner'
 import { useSeo } from '../hooks/useSeo'
+import { trackEvent } from '../lib/analytics'
 import { JAVA_FILES, PYTHON_FILES, WEB_FILES, cloneFiles } from '../data/codelabDefaults'
 import { getLanguage, mainFileName } from '../data/codingLanguages'
 import { sourceFile, toCodePayload } from '../api/coding'
@@ -72,6 +73,7 @@ export default function AgentScreen() {
 
   // Counted as an open CodeLab page from the start, so a logout freezes and reloads this tab.
   useEffect(() => trackCodelabEditor(), [])
+  useEffect(() => { trackEvent('tool_launch', { source: 'ai_agent' }) }, [])
   useEffect(() => {
     if (waitForLogin) return undefined
     let cancelled = false

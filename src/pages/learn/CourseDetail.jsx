@@ -29,7 +29,7 @@ export default function CourseDetail() {
 
   useSeo({
     title: course?.title ? `${course.title} | Learn` : 'Course',
-    description: course?.description || 'Study a static Webnest CodeLab course.',
+    description: course?.description || 'Study a static WebNest CodeLab course.',
     path: `/learn/${normalizedSlug || ''}`,
     noindex: !course,
   })

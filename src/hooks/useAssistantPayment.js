@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPaymentOrder, fetchMembership, verifyPayment } from '../lib/codelab/assistantClient'
 import { checkoutOptions, loadCheckout } from '../lib/codelab/assistantCheckout'
 import {
-  clearPaymentPending, isPaymentPending, isPendingRenewal, markPaymentPending, noteMembership, paymentConfirmed,
+  clearPaymentPending, confirmPaymentPending, isPaymentPending, isPendingRenewal, markPaymentPending, noteMembership, paymentConfirmed,
 } from '../lib/codelab/assistantPlan.js'
 import { getUser } from '../lib/tokenStore'
 import { usePrime } from './usePrime'
@@ -43,7 +43,7 @@ export function useAssistantPayment({ user, enabled, refreshUsage }) {
   }, [enabled, paymentPending, refreshUsage])
 
   const finish = useCallback(async () => {
-    clearPaymentPending()
+    confirmPaymentPending()
     await refreshUsage()
     startedRef.current = false
     setStatus('paid')
@@ -74,7 +74,7 @@ export function useAssistantPayment({ user, enabled, refreshUsage }) {
     setPaymentId(response?.razorpay_payment_id ?? '')
     setError('')
     setStatus('verifying')
-    markPaymentPending({ renewal })
+    markPaymentPending({ renewal, paymentId: response?.razorpay_payment_id ?? '' })
     try {
       const result = await verifyPayment(response)
       if (paymentConfirmed(result, renewal)) {

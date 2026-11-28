@@ -11,7 +11,7 @@ import founderPhoto from '../assets/founder-original.jpeg'
 
 const EDITORIAL_POINTS = [
   'Each lesson explains one concept, then shows it in code with the output you should expect to see.',
-  'Examples that run in the browser open directly in Webnest CodeLab, so you can change them and compare results.',
+  'Examples that run in the browser open directly in WebNest CodeLab, so you can change them and compare results.',
   'Lessons are grouped into courses and ordered so that each one builds on the previous topic.',
   'If you spot a mistake or something unclear, write to us and we will correct the lesson.',
 ]

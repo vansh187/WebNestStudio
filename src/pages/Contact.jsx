@@ -76,8 +76,7 @@ function ContactForm() {
     setBanner(null)
     try {
       await submitLead({ source: 'contact_form', ...values })
-      trackEvent('consultation_requested', { source: 'contact_form' })
-      trackEvent('project_enquiry_submitted', { source: 'contact_form' })
+      trackEvent('enquiry_submit', { source: 'contact_form' })
       toast.success('Message sent — we\'ll reply within one business day.')
       setSuccess(values.email)
     } catch (error) {
@@ -115,8 +114,7 @@ function StartProjectForm() {
     setBanner(null)
     try {
       await submitLead({ source: 'start_project', ...values, ...getUtmParams() })
-      trackEvent('consultation_requested', { source: 'start_project' })
-      trackEvent('project_enquiry_submitted', { source: 'start_project' })
+      trackEvent('enquiry_submit', { source: 'start_project' })
       toast.success('Got it — we\'ll reach out within 1 business day with next steps.')
       setSuccess(values.email)
     } catch (error) {
@@ -178,8 +176,7 @@ function ConsultationForm() {
     setBanner(null)
     try {
       await submitLead({ source: 'consultation_booking', ...values })
-      trackEvent('consultation_requested', { source: 'consultation_booking' })
-      trackEvent('project_enquiry_submitted', { source: 'consultation_booking' })
+      trackEvent('enquiry_submit', { source: 'consultation_booking' })
       toast.success('Consultation requested — we\'ll confirm your slot by email.')
       setSuccess(values.email)
     } catch (error) {

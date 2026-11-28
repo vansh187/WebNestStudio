@@ -1,13 +1,15 @@
 // WebNest Prime, as the server last reported it: GET /api/assistant/membership or a verified
 // payment. Kept in memory only, and nothing here unlocks anything. No React, so it can be
 // tested in Node.
+import { trackEvent } from '../analytics.js'
+
 const NOT_A_MEMBER = { is_prime: false, member_label: null, expires_at: null }
 // Money was taken and the server hasn't confirmed it. Kept for this tab's session, so a reload
 // or another screen can't offer Pay again. It holds no Prime status.
 const PENDING_KEY = 'wns_ai_payment_pending'
 
 let membership = NOT_A_MEMBER
-let pending = null // { account, renewal }
+let pending = null // { account, renewal, paymentId }
 let account = null
 let answered = false // The server has said whether this account is a member.
 const listeners = new Set()
@@ -43,8 +45,10 @@ export function subscribeMembership(listener) {
   return () => listeners.delete(listener)
 }
 
-export function markPaymentPending({ renewal = false } = {}) {
-  pending = { account, renewal }
+// `paymentId` is the gateway's payment ID, kept so the purchase can be counted once, by
+// whichever screen first sees it confirmed, even after a reload.
+export function markPaymentPending({ renewal = false, paymentId = '' } = {}) {
+  pending = { account, renewal, paymentId }
   savePending(pending)
   notify()
 }
@@ -56,6 +60,14 @@ export function clearPaymentPending() {
   notify()
 }
 
+// The server confirmed the pending payment: count the purchase, then clear the lock.
+// A rejected payment goes through clearPaymentPending instead and is not counted.
+export function confirmPaymentPending() {
+  if (!pending) return
+  if (pending.paymentId) trackEvent('prime_purchase', { source: 'razorpay', transaction_id: pending.paymentId })
+  clearPaymentPending()
+}
+
 // A failed read (null) changes nothing. A member buying again is already Prime, so being Prime
 // says nothing about that payment: only the pass becoming active clears their lock.
 export function noteMembership(data) {
@@ -64,12 +76,12 @@ export function noteMembership(data) {
   membership = data.is_prime === true
     ? { is_prime: true, member_label: data.member_label ?? null, expires_at: data.expires_at ?? null }
     : NOT_A_MEMBER
-  if (membership.is_prime && pending && !pending.renewal) clearPaymentPending()
+  if (membership.is_prime && pending && !pending.renewal) confirmPaymentPending()
   notify()
 }
 
 export function notePassActive(usage) {
-  if (usage?.access?.active === true) clearPaymentPending()
+  if (usage?.access?.active === true) confirmPaymentPending()
 }
 
 // Whether a verify response confirms this payment. See noteMembership about buying again.

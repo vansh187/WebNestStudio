@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
 import {
-  getServicesPreview,
   getFeaturedWork,
   getTestimonials,
   getProjectStatusDemo,
@@ -9,7 +8,6 @@ import {
 import { getErrorDetail } from '../lib/apiClient'
 
 const FETCHERS = {
-  services: () => getServicesPreview(4),
   featuredWork: () => getFeaturedWork(6),
   testimonials: () => getTestimonials(6),
   projectStatus: () => getProjectStatusDemo(),

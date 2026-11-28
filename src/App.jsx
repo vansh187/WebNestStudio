@@ -41,7 +41,6 @@ import NotFound from './pages/NotFound'
 
 // Split out of the main bundle - only visitors who actually open /card should
 // pay for the QR-code library it pulls in.
-const ServiceDetail = lazyWithReload(() => import('./pages/ServiceDetail'))
 const CommercialService = lazyWithReload(() => import('./pages/CommercialService'))
 const DigitalCard = lazyWithReload(() => import('./pages/DigitalCard'))
 
@@ -144,7 +143,7 @@ function App() {
                     {/* Superseded by the commercial pages below; vercel.json 301s them too. */}
                     <Route path="services/software-development" element={<Navigate to="/software-development-company-gurugram" replace />} />
                     <Route path="services/ai-development" element={<Navigate to="/ai-development-company-india" replace />} />
-                    <Route path="services/:slug" element={<ServiceDetail />} />
+                    <Route path="services/web-development" element={<CommercialService path="/services/web-development" />} />
                     <Route path="software-development-company-gurugram" element={<CommercialService path="/software-development-company-gurugram" />} />
                     <Route path="ai-development-company-india" element={<CommercialService path="/ai-development-company-india" />} />
                     <Route path="custom-crm-development" element={<CommercialService path="/custom-crm-development" />} />

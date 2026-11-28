@@ -1,35 +1,35 @@
 {
   "lesson_java_core_history_and_features_of_java": {
-    "hash": "484b5afaba43f34d",
-    "lastmod": "2026-10-02"
+    "hash": "f1924b7483b106e0",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_setting_up_the_java_development_environment": {
-    "hash": "dd8420ca7ed15d0c",
-    "lastmod": "2026-10-02"
+    "hash": "0dbb1981cc131647",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_c_vs_java_key_differences": {
-    "hash": "da6b81d80ada065e",
-    "lastmod": "2026-10-02"
+    "hash": "641e36b40e1b04ab",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_jvm_jdk_and_jre": {
-    "hash": "2cec8629ffdb4354",
-    "lastmod": "2026-10-02"
+    "hash": "df9ebed696a33d38",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_java_program_structure_and_first_program": {
-    "hash": "ede33eb5baa9dfd6",
-    "lastmod": "2026-10-02"
+    "hash": "3a5b544acc0aa3e8",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_java_variables": {
-    "hash": "5c64ccc176566ca8",
-    "lastmod": "2026-10-02"
+    "hash": "684aba59c76fb852",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_identifiers_in_java": {
-    "hash": "76cfa59dba64ce12",
-    "lastmod": "2026-10-02"
+    "hash": "70dd92b21bb98f8c",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_java_data_types": {
-    "hash": "05971c8fa3bc1dfa",
-    "lastmod": "2026-10-02"
+    "hash": "452241be695e903f",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_unicode_system_in_java": {
     "hash": "200e61a5fe1e3165",
@@ -44,8 +44,8 @@
     "lastmod": "2026-10-02"
   },
   "lesson_java_core_java_keywords": {
-    "hash": "b3307f93305c12f4",
-    "lastmod": "2026-10-02"
+    "hash": "097912fe3a9f9588",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_java_comments": {
     "hash": "fe506bdaf295cdfb",
@@ -56,24 +56,24 @@
     "lastmod": "2026-10-02"
   },
   "lesson_java_core_java_if_else_statement": {
-    "hash": "c9a9b0403101e70f",
-    "lastmod": "2026-10-02"
+    "hash": "b532d3dd19dfb876",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_java_switch_statement": {
-    "hash": "c5e874fb2fd07461",
-    "lastmod": "2026-10-02"
+    "hash": "0d26f4534f8856cf",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_java_for_loop": {
-    "hash": "6460c645d14c2267",
-    "lastmod": "2026-10-02"
+    "hash": "ad7f2fb00bb0940b",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_java_while_and_do_while_loop": {
-    "hash": "bf505df614a8adbe",
-    "lastmod": "2026-10-02"
+    "hash": "9222ca277d3f7a59",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_java_for_each_loop": {
-    "hash": "2a690e4c2389fa28",
-    "lastmod": "2026-10-02"
+    "hash": "b294d95d01e3215e",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_java_break_and_continue": {
     "hash": "4eb42de3a7c81d54",
@@ -96,224 +96,224 @@
     "lastmod": "2026-10-02"
   },
   "lesson_java_core_java_string": {
-    "hash": "5d54e17cdc8707e2",
-    "lastmod": "2026-10-02"
+    "hash": "bfbaba69c56e54fb",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_why_strings_are_immutable_in_java": {
-    "hash": "53217acae6ee7de5",
-    "lastmod": "2026-10-02"
+    "hash": "0aed814f0961cc27",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_java_string_methods": {
     "hash": "a4421491d5e986c7",
     "lastmod": "2026-10-02"
   },
   "lesson_java_core_java_stringbuffer": {
-    "hash": "7a92be5bc234e956",
-    "lastmod": "2026-10-02"
+    "hash": "3af3fbcbf134a6e8",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_java_stringbuilder": {
-    "hash": "ca8d783ece488c1c",
-    "lastmod": "2026-10-10"
+    "hash": "d389959f4cdd4b0c",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_string_vs_stringbuffer_vs_stringbuilder": {
-    "hash": "22ab6c2cf27c9490",
-    "lastmod": "2026-10-02"
+    "hash": "2063ccf1ca355941",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_string_comparison_and_the_string_pool": {
-    "hash": "49265acedf16c013",
-    "lastmod": "2026-10-02"
+    "hash": "d40dca003afe2f10",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_how_to_create_an_immutable_class_in_java": {
-    "hash": "59978ec12185750e",
-    "lastmod": "2026-10-02"
+    "hash": "c73088c04cbbf6ab",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_stringtokenizer_class_in_java": {
-    "hash": "9abb542305ba05c8",
-    "lastmod": "2026-10-02"
+    "hash": "d54670b4023202f9",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_java_regular_expressions_regex": {
-    "hash": "4c1a66a9f8017e8e",
-    "lastmod": "2026-10-02"
+    "hash": "9fd1d75ac6b2e120",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_oops_concepts_in_java": {
-    "hash": "ae7b3029a2f8614f",
-    "lastmod": "2026-10-06"
+    "hash": "5a19d3dbff3946f2",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_classes_and_objects": {
-    "hash": "1c179239f906b9cb",
-    "lastmod": "2026-10-06"
+    "hash": "787d2aa8d18c8a6e",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_java_naming_conventions": {
-    "hash": "a9dca1e7ae47eff9",
-    "lastmod": "2026-10-06"
+    "hash": "fe65fd16abc72d81",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_java_methods_and_method_overloading": {
-    "hash": "c822d6f0a7b1bef4",
-    "lastmod": "2026-10-06"
+    "hash": "4ce74eeb574f6bb6",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_call_by_value_in_java": {
-    "hash": "4cd531be49382e99",
-    "lastmod": "2026-10-08"
+    "hash": "eb0be09181b91fcd",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_constructors_and_constructor_overloading": {
-    "hash": "396f7b15d74d7123",
-    "lastmod": "2026-10-08"
+    "hash": "76d20cae502fecaf",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_static_keyword": {
-    "hash": "307528cbe0281c63",
-    "lastmod": "2026-10-08"
+    "hash": "adcef42ea421e5ca",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_this_keyword": {
-    "hash": "e2cdac743fcf9ca4",
-    "lastmod": "2026-10-08"
+    "hash": "d5479a40b95bdfc0",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_java_inheritance": {
-    "hash": "7703eddff8774397",
-    "lastmod": "2026-10-10"
+    "hash": "ff8997d858c4dd68",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_aggregation_in_java": {
-    "hash": "8a9e4f59f16858d3",
-    "lastmod": "2026-10-10"
+    "hash": "d33b60bd8adcecdd",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_super_keyword": {
-    "hash": "b6a9db2fb2ee0824",
-    "lastmod": "2026-10-10"
+    "hash": "b7b07a52c057cd85",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_polymorphism_in_java_an_overview": {
-    "hash": "71ef29c8b0c4e7cb",
-    "lastmod": "2026-10-10"
+    "hash": "ebbfcc1a09525794",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_method_overriding": {
-    "hash": "5ab319201ea87a9e",
-    "lastmod": "2026-10-11"
+    "hash": "4a13b0c645ec0d3a",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_runtime_polymorphism_and_dynamic_binding": {
-    "hash": "1a588a9255e76a29",
-    "lastmod": "2026-10-11"
+    "hash": "7136cefd11d4de97",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_instance_initializer_block": {
-    "hash": "c2d58db36f71f078",
-    "lastmod": "2026-10-11"
+    "hash": "8376a6e22fb0e2ba",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_abstraction_and_abstract_classes": {
-    "hash": "dd62ca07bb1ac305",
-    "lastmod": "2026-10-16"
+    "hash": "a4ab9b3df5b221ce",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_interfaces_in_java": {
-    "hash": "088f0992c07ef9f6",
-    "lastmod": "2026-10-16"
+    "hash": "09746d1452afe8d6",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_abstract_class_vs_interface": {
-    "hash": "08fad7650fb7d50e",
-    "lastmod": "2026-10-16"
+    "hash": "57a539704b89b489",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_encapsulation": {
-    "hash": "3a27dd5b540d22b3",
-    "lastmod": "2026-10-16"
+    "hash": "c68696bd1d95ca13",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_packages_and_access_modifiers": {
-    "hash": "ff6ee0d8d85aab8a",
-    "lastmod": "2026-10-16"
+    "hash": "90ee3c54a7abed32",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_java_final_keyword": {
-    "hash": "1a0afa936eff2a45",
-    "lastmod": "2026-10-16"
+    "hash": "39e30df9c9ffa0e4",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_object_class_and_its_methods": {
-    "hash": "a1615e8ae70bee8c",
-    "lastmod": "2026-10-16"
+    "hash": "b2cfe0432b6086b8",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_object_cloning": {
-    "hash": "a1fc0add12bcd405",
-    "lastmod": "2026-10-16"
+    "hash": "5431b46359d124ad",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_wrapper_classes": {
-    "hash": "4d024acbc7bfd436",
-    "lastmod": "2026-10-16"
+    "hash": "bdd64fc091288a8d",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_java_math_class_and_utility_methods": {
-    "hash": "7947507e8e9eb597",
-    "lastmod": "2026-10-16"
+    "hash": "ce0be797316a0d9e",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_strictfp_keyword_in_java": {
-    "hash": "7ab14610aaff05ba",
-    "lastmod": "2026-10-16"
+    "hash": "fcca3b8561109327",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_java_varargs": {
-    "hash": "22dad7cd3f87cae1",
-    "lastmod": "2026-10-02"
+    "hash": "21a5793954533951",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_static_import": {
-    "hash": "ca4e409fb3ef3d12",
-    "lastmod": "2026-10-02"
+    "hash": "88bf9c614b3cf13f",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_instanceof_and_downcasting": {
-    "hash": "4ac2dadd03cb500e",
-    "lastmod": "2026-10-02"
+    "hash": "39f2e5ab7cfcaba1",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_nested_and_inner_classes": {
-    "hash": "3a13f986bd12c3d2",
-    "lastmod": "2026-10-02"
+    "hash": "efd35c6af877f2c0",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_nested_interfaces_in_java": {
-    "hash": "98df77d8c5c7efe5",
-    "lastmod": "2026-10-02"
+    "hash": "7626b69c96780909",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_method_overloading_vs_method_overriding_a_comparison": {
-    "hash": "4e0939cf0da48587",
-    "lastmod": "2026-10-02"
+    "hash": "b6ce5ac4ca0b21e3",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_exception_handling_basics": {
-    "hash": "092dd645a02b3143",
-    "lastmod": "2026-10-02"
+    "hash": "d9b2edc1072305b9",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_try_catch_and_finally": {
-    "hash": "b79564c3d28e2f33",
-    "lastmod": "2026-10-02"
+    "hash": "830bfcf267e0f48f",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_throw_and_throws": {
-    "hash": "8d4afea6cd9143e2",
-    "lastmod": "2026-10-02"
+    "hash": "5e38758479e4f18e",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_exception_propagation_and_nested_try_blocks": {
-    "hash": "dcebc1131acf4c06",
-    "lastmod": "2026-10-02"
+    "hash": "fbba4632bd52ad3d",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_final_vs_finally_vs_finalize": {
-    "hash": "5577b225efbb6bcd",
-    "lastmod": "2026-10-10"
+    "hash": "c95e5d970116d36d",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_exception_handling_rules_with_method_overriding": {
-    "hash": "fc3f12c1338add21",
-    "lastmod": "2026-10-02"
+    "hash": "2e2512d23eb132f6",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_custom_exceptions": {
-    "hash": "0d22417161030f88",
-    "lastmod": "2026-10-02"
+    "hash": "41cf47b7cf126b3e",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_checked_vs_unchecked_exceptions": {
     "hash": "b901d186dd306ece",
     "lastmod": "2026-10-02"
   },
   "lesson_java_core_exception_hierarchy": {
-    "hash": "8bee8e19a12301e8",
-    "lastmod": "2026-10-02"
+    "hash": "b4713dfe85451db7",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_multithreading_basics_and_thread_life_cycle": {
-    "hash": "42092414562aa69c",
-    "lastmod": "2026-10-02"
+    "hash": "ae2968e48d193532",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_creating_threads_thread_class_vs_runnable": {
-    "hash": "3cd975bda9c98aa8",
-    "lastmod": "2026-10-02"
+    "hash": "bb8037c5422e8605",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_thread_priority_and_sleep": {
-    "hash": "af2b8bc024c814db",
-    "lastmod": "2026-10-02"
+    "hash": "3f520d90b80eed38",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_daemon_threads_thread_naming_and_start_vs_run": {
-    "hash": "bdee481f75b5c5d0",
-    "lastmod": "2026-10-10"
+    "hash": "0c58a2d6d8f08dcc",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_thread_scheduler_threadgroup_and_shutdown_hooks_in_java": {
     "hash": "39b0399f449f0d4f",
@@ -324,44 +324,44 @@
     "lastmod": "2026-10-02"
   },
   "lesson_java_core_synchronization": {
-    "hash": "4fcf330a55743417",
-    "lastmod": "2026-10-02"
+    "hash": "81d62605c54723c0",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_advanced_synchronization_reentrant_locks_and_interrupting_threads": {
-    "hash": "b151f50a3182788b",
-    "lastmod": "2026-10-02"
+    "hash": "752e011befcd8cdb",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_inter_thread_communication_wait_notify_notifyall": {
-    "hash": "0a9fa942c60273e0",
-    "lastmod": "2026-10-02"
+    "hash": "ce077f34fe509919",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_deadlock": {
-    "hash": "7c34fed841f85123",
-    "lastmod": "2026-10-02"
+    "hash": "345a5cc109b40249",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_thread_pool_and_the_executor_framework": {
-    "hash": "e81eb6ba2df391a7",
-    "lastmod": "2026-10-02"
+    "hash": "2a1bbcee17fb37e5",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_callable_future_and_completablefuture": {
-    "hash": "598296be5c419a88",
-    "lastmod": "2026-10-02"
+    "hash": "566e565620074c13",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_java_memory_management_stack_vs_heap": {
-    "hash": "b1f2a3e26206d690",
-    "lastmod": "2026-10-02"
+    "hash": "e180ec667108db08",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_garbage_collection_in_java": {
-    "hash": "6a203d8ec1f14338",
-    "lastmod": "2026-10-02"
+    "hash": "1d4582ca2b4ee54e",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_volatile_keyword_in_java": {
-    "hash": "f4f569b31af2c269",
-    "lastmod": "2026-10-02"
+    "hash": "55d36e0a2ac2f986",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_transient_keyword_in_java": {
-    "hash": "b4e4cfe281a947a9",
-    "lastmod": "2026-10-02"
+    "hash": "9d97824ec64d7895",
+    "lastmod": "2026-11-28"
   },
   "lesson_java_core_collections_framework_overview": {
     "hash": "ddbc5f9ed77c2903",

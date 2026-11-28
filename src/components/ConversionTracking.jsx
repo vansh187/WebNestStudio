@@ -9,7 +9,7 @@ export default function ConversionTracking() {
       const url = new URL(link.href, window.location.origin)
       const toContactPage = url.origin === window.location.origin && url.pathname === '/contact'
       if (['tel:', 'mailto:'].includes(url.protocol) || url.hostname === 'wa.me' || toContactPage) {
-        trackEvent('contact_clicked', { source: url.protocol === 'tel:' ? 'phone' : url.protocol === 'mailto:' ? 'email' : url.hostname === 'wa.me' ? 'whatsapp' : 'contact_page' })
+        trackEvent('contact_click', { source: url.protocol === 'tel:' ? 'phone' : url.protocol === 'mailto:' ? 'email' : url.hostname === 'wa.me' ? 'whatsapp' : 'contact_page' })
       }
       // Named funnel events; `page` is the path the click happened on.
       if (url.hostname === 'wa.me') trackEvent('whatsapp_click', { page: window.location.pathname })

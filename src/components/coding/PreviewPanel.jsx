@@ -89,7 +89,7 @@ export default function PreviewPanel({ previewHtml = '', onConsole, onApiRequest
         <iframe
           ref={frameRef}
           key={key}
-          title="Webnest CodeLab preview"
+          title="WebNest CodeLab preview"
           sandbox="allow-scripts allow-forms"
           srcDoc={previewHtml}
           className="min-h-[320px] flex-1 bg-white lg:min-h-0"

@@ -91,7 +91,7 @@ export default function Playground() {
   useSeo({
     title: 'Java, Python, Node.js and Web Coding Playground',
     description:
-      'Write and run HTML, CSS, JavaScript, Node.js and Python with Webnest CodeLab. Build web pages, scripts and Express APIs.',
+      'Write and run HTML, CSS, JavaScript, Node.js and Python with WebNest CodeLab. Build web pages, scripts and Express APIs.',
     path: '/codelab/playground',
     // A tool, not an article: kept out of search until it has real written content.
     noindex: true,
@@ -221,7 +221,7 @@ function PlaygroundEditor({ session, template, templateLesson, exampleKey, stora
   }, [flushSave])
 
   useEffect(() => {
-    trackEvent('codelab_opened', { source: template ? 'lesson' : 'playground', ...(template ? { lesson_id: template.lessonId } : {}) })
+    trackEvent('tool_launch', { source: template ? 'lesson' : 'playground', ...(template ? { lesson_id: template.lessonId } : {}) })
   }, [template])
 
   const handleLanguageChange = useCallback(
@@ -432,7 +432,7 @@ function PlaygroundEditor({ session, template, templateLesson, exampleKey, stora
       </p>
     )}
     <CodingWorkspace
-      eyebrow="Webnest CodeLab"
+      eyebrow="WebNest CodeLab"
       title="Browser coding playground"
       subtitle="Run web projects and Python in your browser, build multi-class Java 17 programs and Node.js scripts, or write a layered backend: FastAPI with SQLite, Spring Boot with H2, or Express."
       headerRight={(
