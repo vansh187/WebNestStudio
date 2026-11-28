@@ -1,8 +1,5 @@
 import { api } from '../lib/apiClient'
 
-export const getServicesPreview = (limit = 4) =>
-  api.get('/api/home/services-preview', { params: { limit } }).then((r) => r.data)
-
 export const getFeaturedWork = (limit = 6) =>
   api.get('/api/home/featured-work', { params: { limit } }).then((r) => r.data)
 

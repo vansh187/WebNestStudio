@@ -19,6 +19,7 @@ import {
   signupSchema, loginSchema, otpSchema, forgotPasswordEmailSchema, resetPasswordSchema,
 } from '../schemas/leadSchemas'
 import { useSeo } from '../hooks/useSeo'
+import { trackEvent } from '../lib/analytics'
 
 // What an account gives you; shown beside the form on wide screens.
 const PERKS = [
@@ -542,6 +543,8 @@ export default function Login() {
   }
 
   const onVerified = async () => {
+    // A sign-up counts once its email is verified, tagged by the Prime option they chose.
+    if (purpose === 'signup') trackEvent('product_signup', { source: primeAt ? 'prime' : 'account' })
     const credentials = signupLogin.current
     signupLogin.current = null
     if (primeAt && credentials) {

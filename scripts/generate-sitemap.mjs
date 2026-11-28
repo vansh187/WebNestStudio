@@ -4,7 +4,6 @@ import { SAMPLE_COURSES, SAMPLE_PROBLEMS } from '../src/data/codelabDefaults.js'
 import { indexableLessonIds, isLessonCurrent, lessonHash } from './lesson-hash.mjs'
 
 import { SITE_URL, validLastmod, BLOG_REDIRECT_SLUGS } from '../src/lib/seo.js'
-import { SERVICE_PAGES } from '../src/data/servicePages.js'
 import { CASE_STUDIES } from '../src/data/caseStudies.js'
 import { COMMERCIAL_PAGES } from '../src/data/commercialPages.js'
 const API_BASE_URL = process.env.VITE_API_BASE_URL || 'https://webneststudiobackend-n00h.onrender.com'
@@ -62,7 +61,7 @@ function normalizePath(routePath) {
 function createUrl(route) {
   const routePath = normalizePath(route.path)
   return {
-    loc: `${SITE_URL}${routePath === '/' ? '' : routePath}`,
+    loc: `${SITE_URL}${routePath}`,
     lastmod: validLastmod(route.lastmod),
     changefreq: route.changefreq || 'monthly',
     priority: route.priority || '0.5',
@@ -144,7 +143,6 @@ async function getLocalRoutes() {
 
   return [
     ...COMMERCIAL_PAGES.map((page) => ({ path: page.path, priority: '0.9', local: true })),
-    ...SERVICE_PAGES.map((service) => ({ path: `/services/${service.slug}`, local: true })),
     ...CASE_STUDIES.map((study) => ({ path: `/case-studies/${study.slug}`, priority: '0.8', local: true })),
     ...SAMPLE_COURSES.map((course) => ({
       path: `/learn/${course.slug}`,

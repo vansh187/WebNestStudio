@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
-  FiArrowRight, FiGlobe, FiCpu, FiLayers, FiDatabase, FiShare2, FiServer, FiCloud, FiCheck, FiStar,
+  FiArrowRight, FiGlobe, FiCpu, FiLayers, FiDatabase, FiServer, FiCheck, FiStar,
   FiExternalLink, FiBookOpen, FiPlay, FiCode, FiSmartphone,
 } from 'react-icons/fi'
 import { VscVscode } from 'react-icons/vsc'
@@ -21,7 +21,7 @@ import { ErrorState } from '../components/states/StateViews'
 import { useHomeData } from '../hooks/useHomeData'
 import { wakeServer } from '../lib/health'
 import { TECH_STACK, PROCESS, CONTACT } from '../data/site'
-import { TECH_CATEGORIES } from '../data/techStackDetails'
+import { SERVICE_DIRECTORY } from '../data/commercialPages'
 import { ANDROID_APP } from '../data/androidApp'
 import { VSCODE_EXTENSION } from '../data/vscodeExtension'
 import AndroidDownloadButton from '../components/AndroidDownloadButton'
@@ -45,8 +45,12 @@ const LEARN_LINKS = [
   { to: '/codelab/problems', icon: FiCode, title: 'Problems', text: 'Easy, medium and hard challenges that earn XP.' },
 ]
 
-const ICON_CYCLE = [FiGlobe, FiCpu, FiLayers, FiDatabase, FiShare2, FiServer]
-const CATEGORY_ICONS = { FiGlobe, FiCpu, FiCloud, FiDatabase, FiShare2, FiServer }
+const SERVICE_ICONS = {
+  '/software-development-company-gurugram': FiServer,
+  '/ai-development-company-india': FiCpu,
+  '/custom-crm-development': FiDatabase,
+  '/services/web-development': FiGlobe,
+}
 
 const webLink = (value) => (typeof value === 'string' && /^https?:\/\//i.test(value) ? value : undefined)
 
@@ -66,9 +70,9 @@ export default function Home() {
   const [featured, ...moreTestimonials] = testimonials
 
   useSeo({
-    title: 'Website Development, AI Implementation & Full-Stack Engineering',
+    title: 'Software & AI Development Company',
     description:
-      'WebNest Studio builds websites, AI products and software, and trains developers with courses and CodeLab — where brands go digital and developers are born.',
+      'WebNest Studio builds custom software, websites, CRM systems and AI solutions for businesses in Gurugram, Delhi NCR and beyond.',
     path: '/',
   })
 
@@ -131,10 +135,18 @@ export default function Home() {
                 transition={{ duration: 0.7, delay: 0.1 }}
                 className="mt-4 font-display text-4xl font-extrabold leading-[1.2] tracking-tight sm:text-5xl"
               >
-                Where Brands <span className="text-gradient-gold">Go Digital</span>
-                <br />
-                &amp; Developers <span className="text-gradient-gold">Are Born.</span>
+                Custom Software, Web &amp; <span className="text-gradient-gold">AI Development</span> Company
               </motion.h1>
+
+              {/* The brand slogan, kept under the descriptive heading. */}
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.15 }}
+                className="mt-3 font-display text-xl font-semibold text-ink-700 dark:text-ink-100 sm:text-2xl"
+              >
+                Where Brands <span className="text-gradient-gold">Go Digital</span> &amp; Developers <span className="text-gradient-gold">Are Born.</span>
+              </motion.p>
 
               <motion.p
                 initial={{ opacity: 0, y: 16 }}
@@ -142,10 +154,10 @@ export default function Home() {
                 transition={{ duration: 0.7, delay: 0.2 }}
                 className="mt-4 max-w-xl text-lg leading-relaxed text-ink-500 dark:text-ink-300"
               >
-                WebNest Studio designs and engineers websites, AI-powered products, and
-                enterprise software that make your brand impossible to ignore — built on
-                React, Java, Python, Spring Boot, and more. We also train new developers
-                through our courses, a hands-on CodeLab, and now WebNest AI, our AI coding partner.
+                WebNest Studio is a Gurugram-based team that designs and builds custom software,
+                websites, CRM systems and AI features for businesses across Delhi NCR, India and
+                abroad, using React, Java, Spring Boot and Python. We also train developers through
+                free courses, a hands-on CodeLab and WebNest AI, our coding assistant.
               </motion.p>
 
               <motion.div
@@ -213,9 +225,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* An advert: if it ever fails, the rest of the home page carries on without it. */}
-      <ErrorBoundary fallback={() => null}><WebNestAiLaunch /></ErrorBoundary>
-
       {/* MARQUEE */}
       <section className="border-y border-ink-200 dark:border-ink-800 bg-ink-50 dark:bg-ink-900/40 py-6">
         <div className="flex overflow-hidden">
@@ -248,79 +257,39 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
         <SectionHeading
           eyebrow="What We Do"
-          title="Full-spectrum digital engineering"
-          description="From the first pixel to the last line of enterprise code, we build the systems that let brands compete and win online."
+          title="Software, website, CRM and AI development"
+          description="Each service has its own page explaining who it suits, what is included, what drives cost and timeline, and the projects behind it."
         />
-        <div className="mt-14">
-          {state.services.status === 'loading' && <SkeletonGrid count={4} columns="sm:grid-cols-2 lg:grid-cols-3" />}
-          {state.services.status === 'error' && (
-            <ErrorState message={state.services.error} onRetry={() => reload(['services'])} />
-          )}
-          {state.services.status === 'success' && (
-            state.services.data.length === 0 ? (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {TECH_CATEGORIES.map((cat, i) => {
-                  const Icon = CATEGORY_ICONS[cat.icon]
-                  return (
-                    <Reveal key={cat.title} delay={i * 0.07} className="h-full">
-                      <Link
-                        to="/services"
-                        className="group flex h-full flex-col rounded-2xl border border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900/40 p-7 transition-all hover:-translate-y-1.5 hover:border-gold-400/60 hover:shadow-xl hover:shadow-gold-500/10"
-                      >
-                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gold-400/10 text-gold-500 transition-colors group-hover:bg-gold-400 group-hover:text-ink-950">
-                          <Icon className="h-6 w-6" />
-                        </div>
-                        <h3 className="mt-5 font-display text-lg font-semibold text-ink-900 dark:text-white">
-                          {cat.title}
-                        </h3>
-                        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-500 dark:text-ink-300">
-                          {cat.description}
-                        </p>
-                        <ul className="mt-4 flex flex-wrap gap-2">
-                          {cat.technologies.map((item) => (
-                            <li key={item} className="rounded-full bg-gold-400/10 px-2.5 py-1 text-xs font-semibold text-gold-700 dark:text-gold-400">
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                        <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-gold-600 dark:text-gold-400">
-                          Learn more <FiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                        </span>
-                      </Link>
-                    </Reveal>
-                  )
-                })}
-              </div>
-            ) : (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {state.services.data.map((s, i) => {
-                  const Icon = ICON_CYCLE[i % ICON_CYCLE.length]
-                  return (
-                    <Reveal key={s.id ?? s.slug} delay={i * 0.07}>
-                      <Link
-                        to={s.slug ? `/services#${s.slug}` : '/services'}
-                        className="group block h-full rounded-2xl border border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900/40 p-7 transition-all hover:-translate-y-1.5 hover:border-gold-400/60 hover:shadow-xl hover:shadow-gold-500/5"
-                      >
-                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gold-400/10 text-gold-500 transition-colors group-hover:bg-gold-400 group-hover:text-ink-950">
-                          {s.icon_url ? (
-                            <img src={s.icon_url} alt="" className="h-6 w-6" />
-                          ) : (
-                            <Icon className="h-6 w-6" />
-                          )}
-                        </div>
-                        <h3 className="mt-5 font-display text-lg font-semibold text-ink-900 dark:text-white">
-                          {s.title}
-                        </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-ink-500 dark:text-ink-300">
-                          {s.short_description}
-                        </p>
-                      </Link>
-                    </Reveal>
-                  )
-                })}
-              </div>
-            )
-          )}
+        <p className="mt-6 text-center text-sm text-ink-500 dark:text-ink-300">
+          See every service and the <Link to="/services#stack" className="font-semibold text-gold-600 underline dark:text-gold-400">technology stack we build on</Link>.
+        </p>
+        <div className="mt-10">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {SERVICE_DIRECTORY.map((service, i) => {
+              const Icon = SERVICE_ICONS[service.to] ?? FiLayers
+              return (
+                <Reveal key={service.to} delay={i * 0.07} className="h-full">
+                  <Link
+                    to={service.to}
+                    className="group flex h-full flex-col rounded-2xl border border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900/40 p-7 transition-all hover:-translate-y-1.5 hover:border-gold-400/60 hover:shadow-xl hover:shadow-gold-500/10"
+                  >
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gold-400/10 text-gold-500 transition-colors group-hover:bg-gold-400 group-hover:text-ink-950">
+                      <Icon className="h-6 w-6" />
+                    </div>
+                    <h3 className="mt-5 font-display text-lg font-semibold text-ink-900 dark:text-white">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-500 dark:text-ink-300">
+                      {service.summary}
+                    </p>
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-gold-600 dark:text-gold-400">
+                      {service.title} details <FiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </Link>
+                </Reveal>
+              )
+            })}
+          </div>
         </div>
       </section>
 
@@ -379,6 +348,9 @@ export default function Home() {
       ) : null}
 
       <CaseStudiesSection />
+
+      {/* An advert: if it ever fails, the rest of the home page carries on without it. */}
+      <ErrorBoundary fallback={() => null}><WebNestAiLaunch /></ErrorBoundary>
 
       {/* PROCESS */}
       <section className="py-20">

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.webneststudio.co.in</loc>
+    <loc>https://www.webneststudio.co.in/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -31,14 +31,38 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.webneststudio.co.in/blog/choosing-react-with-python-or-java-for-custom-business-software</loc>
+    <lastmod>2026-10-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.webneststudio.co.in/blog/custom-software-vs-off-the-shelf-crms-which-fits-your-business</loc>
+    <lastmod>2026-10-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.webneststudio.co.in/blog/decoding-the-true-price-tag-of-software-development-in-india</loc>
     <lastmod>2026-10-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.webneststudio.co.in/blog/hiring-a-development-partner-vs-freelancers-vs-in-house-teams</loc>
+    <lastmod>2026-11-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.webneststudio.co.in/blog/how-to-write-a-software-requirements-brief-before-hiring-developers</loc>
     <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.webneststudio.co.in/blog/php2shell-php-vulnerability</loc>
+    <lastmod>2026-10-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -807,13 +831,13 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_abstract_class_vs_interface</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_abstraction_and_abstract_classes</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -825,31 +849,31 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_advanced_synchronization_reentrant_locks_and_interrupting_threads</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_aggregation_in_java</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_c_vs_java_key_differences</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_call_by_value_in_java</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_callable_future_and_completablefuture</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -861,7 +885,7 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_classes_and_objects</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -897,25 +921,25 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_constructors_and_constructor_overloading</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_creating_threads_thread_class_vs_runnable</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_custom_exceptions</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_daemon_threads_thread_naming_and_start_vs_run</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -927,13 +951,13 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_deadlock</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_encapsulation</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -945,25 +969,25 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_exception_handling_basics</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_exception_handling_rules_with_method_overriding</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_exception_hierarchy</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_exception_propagation_and_nested_try_blocks</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -975,7 +999,7 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_final_vs_finally_vs_finalize</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -987,7 +1011,7 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_garbage_collection_in_java</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -999,7 +1023,7 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_history_and_features_of_java</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1011,37 +1035,37 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_how_to_create_an_immutable_class_in_java</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_identifiers_in_java</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_instance_initializer_block</loc>
-    <lastmod>2026-10-11</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_instanceof_and_downcasting</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_inter_thread_communication_wait_notify_notifyall</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_interfaces_in_java</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1095,25 +1119,25 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_java_data_types</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_java_final_keyword</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_java_for_each_loop</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_java_for_loop</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1125,37 +1149,37 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_java_if_else_statement</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_java_inheritance</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_java_keywords</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_java_math_class_and_utility_methods</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_java_memory_management_stack_vs_heap</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_java_methods_and_method_overloading</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1167,7 +1191,7 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_java_naming_conventions</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1185,7 +1209,7 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_java_program_structure_and_first_program</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1203,7 +1227,7 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_java_regular_expressions_regex</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1215,7 +1239,7 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_java_string</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1227,43 +1251,43 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_java_stringbuffer</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_java_stringbuilder</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_java_switch_statement</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_java_varargs</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_java_variables</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_java_while_and_do_while_loop</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_jvm_jdk_and_jre</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1287,13 +1311,13 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_method_overloading_vs_method_overriding_a_comparison</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_method_overriding</loc>
-    <lastmod>2026-10-11</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1317,37 +1341,37 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_multithreading_basics_and_thread_life_cycle</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_nested_and_inner_classes</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_nested_interfaces_in_java</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_object_class_and_its_methods</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_object_cloning</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_oops_concepts_in_java</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1359,13 +1383,13 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_packages_and_access_modifiers</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_polymorphism_in_java_an_overview</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1377,7 +1401,7 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_runtime_polymorphism_and_dynamic_binding</loc>
-    <lastmod>2026-10-11</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1407,7 +1431,7 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_setting_up_the_java_development_environment</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1419,13 +1443,13 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_static_import</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_static_keyword</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1437,55 +1461,55 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_strictfp_keyword_in_java</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_string_comparison_and_the_string_pool</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_string_vs_stringbuffer_vs_stringbuilder</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_stringtokenizer_class_in_java</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_super_keyword</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_synchronization</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_this_keyword</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_thread_pool_and_the_executor_framework</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_thread_priority_and_sleep</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1497,19 +1521,19 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_throw_and_throws</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_transient_keyword_in_java</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_try_catch_and_finally</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1527,19 +1551,19 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_volatile_keyword_in_java</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_why_strings_are_immutable_in_java</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_java_core_wrapper_classes</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -3511,7 +3535,17 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.webneststudio.co.in/prime</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.webneststudio.co.in/privacy-policy</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.webneststudio.co.in/refund-policy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -3523,7 +3557,7 @@
   <url>
     <loc>https://www.webneststudio.co.in/services/web-development</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/software-development-company-gurugram</loc>

@@ -59,7 +59,19 @@ Remaining work: split the approximately 1.76 MB learning-content chunk by course
 
 ## Analytics
 
-Events added: `course_started`, `lesson_viewed`, `lesson_completed`, `practice_started`, `codelab_opened`, `contact_clicked`, `consultation_requested`. Lead events fire after a successful API submission, not just a submit click. Quiz events are intentionally absent until a real quiz flow exists.
+Events: `course_started`, `lesson_viewed`, `lesson_completed`, `practice_started`, plus the five conversion events from the SEO/AEO/GEO specification (M01):
+
+| Event | Fires when | Fields | Replaces |
+| --- | --- | --- | --- |
+| `enquiry_submit` | A contact, start-project or consultation form is accepted by the API | `source` | `consultation_requested`, `project_enquiry_submitted` |
+| `contact_click` | A phone, email, WhatsApp or /contact link is clicked | `source` | `contact_clicked` |
+| `product_signup` | A new account's email code is verified | `source` (`prime` or `account`) | (new) |
+| `prime_purchase` | The server confirms a website (Razorpay) WebNest AI payment, on whichever screen sees it first | `source`, `transaction_id` | (new) |
+| `tool_launch` | The CodeLab playground or the AI Agent screen opens | `source`, `lesson_id` | `codelab_opened` |
+
+Lead events fire after a successful API submission, not just a submit click. Quiz events are intentionally absent until a real quiz flow exists.
+
+**When this ships,** move every GA4 key event, Vercel Analytics funnel and saved report from the old names in the "Replaces" column to the new ones. The old names stop receiving data at deploy, so mark the deploy date as the start of the new baseline. `prime_purchase` counts website purchases only; Google Play purchases in the Android app are reported in Play Console. Deduplicate purchases on `transaction_id` (the Razorpay payment ID), which can repeat if the same payment is confirmed in two tabs.
 
 Only allowlisted context such as course/lesson IDs, language and source is sent. Form values, notes, code and email addresses are excluded from these new events. Prerendering does not emit them. The existing Vercel Analytics script is reused; no second analytics loader or unconfigured GA4 property is installed. Confirm custom-event availability for the Vercel plan. If GA4 is installed once through the site's chosen consent/tag setup, the same events forward to its `gtag` function.
 
@@ -67,7 +79,7 @@ Only allowlisted context such as course/lesson IDs, language and source is sent.
 
 1. **Deployment:** review and deploy the changes. Confirm www/apex behavior, 308 aliases, raw HTML for a lesson/service, a 404 for an unknown path, noindex headers on account URLs, and local sitemap/robots responses. This work has not been published.
 2. **Search Console:** verify the domain property using the provided DNS TXT record, submit `https://www.webneststudio.co.in/sitemap.xml`, and inspect the homepage, service pages, course and sample lesson URLs. Check excluded/duplicate pages and sitemap fetch results; record the baseline before comparing outcomes.
-3. **GA4 / Vercel Analytics:** configure the actual property once if desired, verify events in DebugView or the analytics dashboard, and mark successful consultation requests as a key event. Compare the learning → Codelab → contact funnel by landing page. Avoid duplicate page-view tracking and review consent/privacy requirements for the chosen setup.
+3. **GA4 / Vercel Analytics:** configure the actual property once if desired, verify events in DebugView or the analytics dashboard, and mark `enquiry_submit` and `prime_purchase` as key events. Compare the learning → Codelab → contact funnel by landing page. Avoid duplicate page-view tracking and review consent/privacy requirements for the chosen setup.
 4. **Google Business Profile:** verify the real business and eligible location/service area, use the same name, phone, site and Gurugram, Haryana address as the website (Delhi NCR as service area), and add genuine photos/services. Obtain genuine client feedback; no fabricated reviews.
 5. **Publishing operations:** redeploy when API content is added, changed or removed so the HTML and sitemap stay current. A content-publication webhook or scheduled redeploy is recommended. Backend article expiry currently risks outdated snapshots between deployments.
 6. **Trust/content:** validate existing API-provided testimonials, statistics and case-study claims with the owner. Add named technical reviewers and meaningful update dates only after an actual review. Keep contact information consistent across external profiles.

@@ -38,8 +38,8 @@ const MODEL_OUTPUT = ['loading data ...', 'training model ...', 'accuracy: 0.94'
 
 export default function CodeLabHome() {
   useSeo({
-    title: 'Webnest CodeLab: Browser Coding Playground and Practice',
-    description: 'Practice Java, Python, web development, Node.js, and Express in Webnest CodeLab. Run code, build APIs, solve guided problems, and follow programming lessons.',
+    title: 'WebNest CodeLab: Browser Coding Playground and Practice',
+    description: 'Practice Java, Python, web development, Node.js, and Express in WebNest CodeLab. Run code, build APIs, solve guided problems, and follow programming lessons.',
     path: '/codelab',
   })
 
@@ -54,7 +54,7 @@ export default function CodeLabHome() {
           <div className="text-center lg:text-left">
             <Reveal>
               <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-gold-400">
-                Webnest CodeLab
+                WebNest CodeLab
               </span>
             </Reveal>
             <Reveal delay={0.1}>
@@ -89,7 +89,7 @@ export default function CodeLabHome() {
           <p className="text-xs font-semibold uppercase tracking-widest text-gold-600 dark:text-gold-400">Learn by doing</p>
           <h2 id="codelab-intro" className="mt-3 font-display text-3xl font-bold text-ink-900 dark:text-white">A practical workspace for programming practice</h2>
           <p className="mt-4 leading-relaxed text-ink-600 dark:text-ink-200">
-            Webnest CodeLab brings a browser coding playground together with guided problems and programming lessons. You can test a small idea, study a concept, then apply it in an exercise. The goal is to make practice easier to start and easier to repeat as you build confidence with code.
+            WebNest CodeLab brings a browser coding playground together with guided problems and programming lessons. You can test a small idea, study a concept, then apply it in an exercise. The goal is to make practice easier to start and easier to repeat as you build confidence with code.
           </p>
         </section>
 

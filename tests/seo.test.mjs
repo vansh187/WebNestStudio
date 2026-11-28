@@ -59,7 +59,9 @@ test('commercial pages have unique metadata and only link to real pages', () => 
       seen.add(value)
     }
     assert.ok(page.seo.description.length <= 160, `${page.path} description length`)
-    assert.ok(getCaseStudy(page.proof.caseStudy), `${page.path} case study`)
+    assert.ok(page.proof.caseStudies.length > 0, `${page.path} has proof`)
+    page.proof.caseStudies.forEach((slug) => assert.ok(getCaseStudy(slug), `${page.path} case study ${slug}`))
+    page.guides?.forEach((guide) => assert.match(guide.to, /^\/blog\/[a-z0-9-]+$/, `${page.path} guide`))
     page.learning.forEach((link) => assert.ok(courses.has(link.to), link.to))
     page.related.forEach((to) => assert.ok(services.has(to), to))
     // Guard against invented metrics creeping into sales copy.

@@ -51,6 +51,30 @@ export default function CommercialService({ path }) {
       </header>
 
       <div className="mx-auto max-w-5xl space-y-20 px-6 py-16 lg:px-8">
+        {page.glance && (
+          <section aria-labelledby="at-a-glance">
+            <h2 id="at-a-glance" className={h2Class}>{page.navLabel} at a glance</h2>
+            <dl className="mt-6 divide-y divide-ink-200 rounded-2xl border border-ink-200 dark:divide-ink-800 dark:border-ink-800">
+              {page.glance.map(([term, detail]) => (
+                <div key={term} className="grid gap-1 p-5 sm:grid-cols-[13rem_1fr] sm:gap-6">
+                  <dt className="font-semibold text-ink-900 dark:text-white">{term}</dt>
+                  <dd className="leading-relaxed">{detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        {page.productNote && (
+          <aside className="rounded-2xl border border-gold-400/50 bg-gold-400/5 p-6">
+            <h2 className="font-display text-lg font-semibold text-ink-900 dark:text-white">{page.productNote.heading}</h2>
+            <p className="mt-2 leading-relaxed">{page.productNote.text}</p>
+            <Link to={page.productNote.link.to} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-gold-600 underline dark:text-gold-400">
+              {page.productNote.link.label} <FiArrowRight className="h-4 w-4" />
+            </Link>
+          </aside>
+        )}
+
         <section>
           <h2 className={h2Class}>{page.problems.heading}</h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
@@ -88,6 +112,21 @@ export default function CommercialService({ path }) {
           </div>
         </section>
 
+        {page.extraSections?.map((extra) => (
+          <section key={extra.heading}>
+            <h2 className={h2Class}>{extra.heading}</h2>
+            {extra.intro && <p className="mt-3 max-w-3xl text-ink-500 dark:text-ink-300">{extra.intro}</p>}
+            <dl className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+              {extra.items.map((item) => (
+                <div key={item.title} className="border-t border-ink-200 pt-4 dark:border-ink-800">
+                  <dt className="flex items-center gap-2 font-semibold text-ink-900 dark:text-white"><FiCheck className="h-4 w-4 shrink-0 text-gold-500" />{item.title}</dt>
+                  <dd className="mt-2 leading-relaxed">{item.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))}
+
         <section>
           <h2 className={h2Class}>Technology we use for this work</h2>
           <dl className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
@@ -119,7 +158,9 @@ export default function CommercialService({ path }) {
           <div className="mt-6 max-w-3xl space-y-4 leading-relaxed">
             {page.proof.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
-          <div className="mt-8"><RelatedCaseStudy slug={page.proof.caseStudy} /></div>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {page.proof.caseStudies.map((slug) => <RelatedCaseStudy key={slug} slug={slug} />)}
+          </div>
         </section>
 
         <section>
@@ -133,6 +174,17 @@ export default function CommercialService({ path }) {
             ))}
           </div>
         </section>
+
+        {page.guides?.length > 0 && (
+          <nav aria-label="Guides for buyers">
+            <h2 className="font-display text-xl font-semibold text-ink-900 dark:text-white">Guides for planning this work</h2>
+            <ul className="mt-4 space-y-2">
+              {page.guides.map((guide) => (
+                <li key={guide.to}><Link to={guide.to} className="font-semibold text-gold-600 underline dark:text-gold-400">{guide.label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+        )}
 
         <div className="grid gap-12 md:grid-cols-2">
           <RelatedLearning links={page.learning} />

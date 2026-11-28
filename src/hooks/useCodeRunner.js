@@ -262,7 +262,7 @@ export function useCodeRunner() {
       finish({
         status: 'internal_error',
         stdout: '',
-        stderr: 'This language is not available in Webnest CodeLab Phase 1.',
+        stderr: 'This language is not available in WebNest CodeLab Phase 1.',
         runtime_ms: 0,
         error: 'Unsupported language.',
         truncated: false,

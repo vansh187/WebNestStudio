@@ -27,9 +27,9 @@ const LANGUAGES = [
 
 export default function Services() {
   useSeo({
-    title: 'Services',
+    title: 'Software Development & AI Services',
     description:
-      'Custom website development, AI implementation, full-stack engineering, enterprise databases, API integration, and WebLogic deployment — explore what WebNest Studio builds.',
+      'Custom software, website, CRM and AI development services from WebNest Studio in Gurugram, plus the technology stack behind them: React, Java, Spring Boot, Python and more.',
     path: '/services',
   })
 
@@ -64,13 +64,13 @@ export default function Services() {
           </Reveal>
           <Reveal delay={0.1}>
             <h1 className="mx-auto mt-6 max-w-3xl font-display text-4xl font-extrabold leading-[1.2] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Every layer of your digital stack, <span className="text-gradient-gold">handled.</span>
+              Software Development &amp; <span className="text-gradient-gold">AI Services</span>
             </h1>
           </Reveal>
           <Reveal delay={0.2}>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-200">
-              We specialize deep and ship wide — from customer-facing websites to the enterprise
-              infrastructure running behind them.
+              Every layer of your digital stack, handled: from customer-facing websites to the
+              APIs, databases and AI features running behind them.
             </p>
           </Reveal>
           <Reveal delay={0.3}>
@@ -131,7 +131,7 @@ export default function Services() {
       </section>
 
       {/* Always dark, to break up the page; "dark" switches the cards inside too. */}
-      <section className="dark bg-ink-950 py-20">
+      <section id="stack" className="dark scroll-mt-24 bg-ink-950 py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <SectionHeading
             eyebrow="Specializations"
@@ -143,7 +143,7 @@ export default function Services() {
               const Icon = CATEGORY_ICONS[cat.icon]
               return (
                 <Reveal key={cat.title} delay={i * 0.07}>
-                  <div className="h-full rounded-2xl border border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900/60 p-6">
+                  <div id={`stack-${cat.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} className="h-full scroll-mt-24 rounded-2xl border border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900/60 p-6">
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-400/10 text-gold-500">
                       <Icon className="h-5 w-5" />
                     </div>

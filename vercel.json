@@ -63,6 +63,11 @@
       "permanent": true
     },
     {
+      "source": "/blog/choosing-react-frontend-and-java-python-backend-for-custom-apps",
+      "destination": "/blog/react-frontend-with-python-and-java-backend-development-for-scaling-businesses",
+      "permanent": true
+    },
+    {
       "source": "/blog/apis-connecting-llms-spring-ai",
       "destination": "/learn/lessons/lesson_spring_boot_introduction_to_spring_ai",
       "permanent": true
