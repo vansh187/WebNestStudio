@@ -1316,12 +1316,13 @@ null`,
     sections: [
       {
         heading: 'Varargs Syntax and Rules',
-        body: `A varargs parameter is declared as <code>returnType methodName(Type... name)</code>. Two rules are strict and enforced by the compiler.`,
+        body: `A varargs parameter is declared as <code>returnType methodName(Type... name)</code>. The compiler enforces the first two rules below.`,
         list: [
           'A method can have at most one varargs parameter.',
           'The varargs parameter must be the <strong>last</strong> parameter in the method signature.',
           'Inside the method, the varargs parameter is treated as an ordinary array (<code>Type[]</code>), so you can use <code>.length</code>, indexing, and enhanced for-loops on it.',
           'Callers may pass individual comma-separated values, an existing array of that type, or nothing at all (an empty array is created automatically).',
+          'A generic varargs parameter such as <code>List&lt;String&gt;... lists</code> triggers a "possible heap pollution" warning. Annotate the method with <code>@SafeVarargs</code> (it must be static, final or private) only when it does not store or expose the array.',
         ],
       },
       {

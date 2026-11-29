@@ -20,7 +20,7 @@ export const content24Mockito = {
       },
       {
         heading: 'Testing a Spring Boot Application at Different Levels',
-        body: `Spring Boot Test offers focused testing slices instead of forcing every test to load the entire application context. <code>@ExtendWith(MockitoExtension.class)</code> (no Spring context at all) is the fastest option for pure business-logic unit tests. <code>@WebMvcTest(SomeController.class)</code> loads only the web layer, letting you test a controller's request/response handling with <code>MockMvc</code> while mocking out its service dependencies with <code>@MockBean</code>. <code>@SpringBootTest</code> loads the full application context and is reserved for true integration tests, since it's significantly slower to start than the more targeted slices.`,
+        body: `Spring Boot Test offers focused testing slices instead of forcing every test to load the entire application context. <code>@ExtendWith(MockitoExtension.class)</code> (no Spring context at all) is the fastest option for pure business-logic unit tests. <code>@WebMvcTest(SomeController.class)</code> loads only the web layer, letting you test a controller's request/response handling with <code>MockMvc</code> while mocking out its service dependencies with <code>@MockitoBean</code> (from Spring Framework's test support; Spring Boot's older <code>@MockBean</code> was deprecated in Boot 3.4 and removed in Boot 4). <code>@SpringBootTest</code> loads the full application context and is reserved for true integration tests, since it's significantly slower to start than the more targeted slices.`,
       },
     ],
     examples: [
@@ -51,7 +51,7 @@ class StudentServiceTest {
 class StudentControllerTest {
 
     @Autowired private MockMvc mvc;
-    @MockBean private StudentService service;
+    @MockitoBean private StudentService service;   // Boot 4: @MockBean no longer exists
 
     @Test
     void getByIdReturns200WithJsonBody() throws Exception {

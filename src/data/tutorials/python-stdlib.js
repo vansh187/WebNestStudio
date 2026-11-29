@@ -372,15 +372,17 @@ python -m pip list --outdated
 python -m pip uninstall requests
 python -m pip freeze > requirements.txt
 python -m pip install -r requirements.txt`,
-        output: `Successfully installed requests-2.32.x certifi-... charset-normalizer-... idna-... urllib3-...
+        note: 'Recorded with requests 2.34.2; your installed version may be newer.',
+        output: `$ python -m pip show requests
 Name: requests
-Version: 2.32.x
+Version: 2.34.2
 Summary: Python HTTP for Humans.
-Requires: certifi, charset-normalizer, idna, urllib3`,
+Requires: certifi, charset_normalizer, idna, urllib3`,
         runnable: false,
       },
       {
-        caption: 'A requirements file and a pyproject.toml',
+        caption: 'A requirements file and a pyproject.toml (pin exact versions in deployable apps; declare ranges in libraries)',
+        language: 'requirements.txt + TOML',
         code: `# requirements.txt (application: pinned versions)
 fastapi==0.118.0
 uvicorn==0.37.0
@@ -402,7 +404,6 @@ dev = ["pytest>=8", "ruff>=0.6"]
 
 [tool.ruff]
 line-length = 100`,
-        output: '(Pin exact versions for deployable apps; declare ranges in libraries.)',
         runnable: false,
       },
       {
@@ -1036,7 +1037,7 @@ ZeroDivisionError: division by zero`,
         runnable: false,
       },
       {
-        caption: 'Rotating log files and dictConfig',
+        caption: 'Rotating log files and dictConfig (the console shows INFO and above; app.log also receives the DEBUG line)',
         code: `import logging
 import logging.config
 
@@ -1062,8 +1063,7 @@ logging.config.dictConfig({
 log = logging.getLogger("webnest")
 log.info("application started")
 log.debug("this detail goes only to app.log")`,
-        output: `2026-09-27 10:15:02,118 INFO webnest: application started
-(app.log contains both the INFO and the DEBUG line)`,
+        output: `2026-09-27 10:15:02,118 INFO webnest: application started`,
         runnable: false,
       },
       {

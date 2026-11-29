@@ -430,7 +430,7 @@ This lesson covers reading input and converting it to numbers, validating input,
     ],
     examples: [
       {
-        caption: 'Reading input and converting it',
+        caption: 'Reading input and converting it (typed: Asha, then 24; a terminal also shows what you type after each prompt)',
         code: `name = input("Your name: ")
 age = int(input("Your age: "))
 print(f"Hello {name}, next year you will be {age + 1}.")`,
@@ -438,7 +438,7 @@ print(f"Hello {name}, next year you will be {age + 1}.")`,
         output: `Your name: Your age: Hello Asha, next year you will be 25.`,
       },
       {
-        caption: 'Reading several numbers from one line',
+        caption: 'Reading several numbers from one line (typed: 85 90 80)',
         code: `a, b, c = map(int, input("Enter three marks: ").split())
 print("Total:", a + b + c)
 print("Average:", (a + b + c) / 3)`,
@@ -447,7 +447,7 @@ print("Average:", (a + b + c) / 3)`,
 Average: 85.0`,
       },
       {
-        caption: 'Validating input with a loop',
+        caption: 'Validating input with a loop (typed: five, then 15, then 3)',
         code: `while True:
     text = input("Quantity (1-10): ")
     try:

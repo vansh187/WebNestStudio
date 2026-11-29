@@ -228,7 +228,7 @@ Getting cardinality wrong is one of the most expensive mistakes to fix later, be
     sections: [
       {
         heading: 'One-to-One',
-        body: `A one-to-one relationship means each row in table A relates to at most one row in table B, and vice versa. It is implemented by putting a foreign key with a UNIQUE constraint on one of the two tables (often the one that is optional or less frequently accessed). One-to-one relationships are commonly used to split a large or sensitive table — for example, separating rarely-needed profile details or sensitive data from a frequently-queried core users table.`,
+        body: `A one-to-one relationship means each row in table A relates to at most one row in table B, and vice versa. It is implemented by putting a foreign key with a UNIQUE constraint on one of the two tables (often the one that is optional or less frequently accessed). One-to-one relationships are commonly used to split a large or sensitive table — for example, separating rarely-needed profile details or sensitive data from a frequently-queried core users table. A second common pattern makes the child's primary key also its foreign key (<code>user_profiles.user_id BIGINT PRIMARY KEY REFERENCES users(id)</code>), as the example below does: a primary key is unique by definition, so it enforces the same rule without a separate id column.`,
       },
       {
         heading: 'One-to-Many',

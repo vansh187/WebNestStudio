@@ -48,6 +48,7 @@ if __name__ == "__main__":
       },
       {
         caption: 'Importing that same module from another file (the guarded block does not run)',
+        runnable: false, // needs files, packages or network the in-browser runner does not have
         code: `# file: main.py
 import mathutils
 from mathutils import cube as cb
@@ -102,6 +103,7 @@ Packages also give you dotted import paths, like <code>import requests.adapters<
     examples: [
       {
         caption: 'Package structure with absolute and relative imports',
+        runnable: false, // needs files, packages or network the in-browser runner does not have
         code: `# Project layout:
 # shop/
 #   __init__.py
@@ -705,6 +707,7 @@ Writing tests catches regressions early — when a change to one part of a codeb
     examples: [
       {
         caption: 'The function under test and equivalent unittest and pytest tests',
+        runnable: false, // needs files, packages or network the in-browser runner does not have
         code: `# file: calculator.py
 def add(a, b):
     return a + b
@@ -787,6 +790,7 @@ Understanding a handful of core ideas — HTTP methods, status codes, and JSON �
     examples: [
       {
         caption: 'A GET request with query parameters and JSON parsing',
+        runnable: false, // needs files, packages or network the in-browser runner does not have
         code: `import requests
 
 response = requests.get(
@@ -806,6 +810,7 @@ print(data)`,
       },
       {
         caption: 'A POST request sending JSON, and the urllib fallback for comparison',
+        runnable: false, // needs files, packages or network the in-browser runner does not have
         code: `import requests
 
 # --- Using requests (typical, third-party) ---

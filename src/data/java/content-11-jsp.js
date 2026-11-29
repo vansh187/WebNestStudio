@@ -167,6 +167,10 @@ Page hits since server start: 1  (increments on every reload, shared by all visi
         heading: 'out vs response.getWriter()',
         body: `<code>out</code> is not simply <code>response.getWriter()</code> — it is a <code>JspWriter</code>, which adds buffering on top. This buffering is why you can still call <code>response.sendRedirect()</code> or set headers partway through a JSP page in some cases: as long as the JSP's output buffer hasn't been flushed yet, the response has not been "committed," so headers can still be changed. Mixing raw use of the underlying writer with <code>out</code> is not recommended, since it can produce output in the wrong order.`,
       },
+      {
+        heading: 'Expression Language: the Modern Alternative to Scriptlets',
+        body: `Scriptlets (<code>&lt;% %&gt;</code> and <code>&lt;%= %&gt;</code>) put Java code inside the markup and are discouraged in new JSP pages. Expression Language reads the same objects without Java: <code>\${pageContext.request.requestURI}</code> instead of <code>request.getRequestURI()</code>, <code>\${param.name}</code> for a request parameter, <code>\${sessionScope.cart}</code> and <code>\${applicationScope.visitCount}</code> for scoped attributes. EL also escapes nothing by itself, so use JSTL's <code>&lt;c:out value="\${param.name}"/&gt;</code> (or <code>fn:escapeXml</code>) for user input, and JSTL tags such as <code>&lt;c:forEach&gt;</code> and <code>&lt;c:if&gt;</code> in place of loops and conditions written in Java.`,
+      },
     ],
     examples: [
       {
@@ -203,6 +207,7 @@ Error message: / by zero`,
       },
     ],
     commonMistakes: [
+      'Incrementing a counter stored in application scope with a plain read-then-write in a scriptlet: concurrent requests can lose updates; store an AtomicInteger in application scope and call incrementAndGet() instead.',
       'Trying to use the "exception" implicit object on a normal page that is not marked isErrorPage="true" — it causes a compile error there.',
       'Confusing "session" scope (per user, across requests) with "application" scope (shared by every user) and storing per-user data in the wrong one.',
       'Assuming "out" behaves exactly like response.getWriter() with no buffering difference.',

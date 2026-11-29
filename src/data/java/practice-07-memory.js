@@ -311,6 +311,7 @@ public class SafeCounter {
   },
 
   'transient-keyword-in-java': {
+    seeAlso: [{ lessonId: 'lesson_java_core_serialization', label: 'Serialization: how objects are saved and restored' }],
     whyItMatters: `Serialized objects are written to files, caches, session stores and message queues, where they can be read by anyone with access to that storage. A password or token left in a serialized object is a security problem. <code>transient</code> is the standard way to keep a field out of the saved form, and it is also what allows a class that holds a connection or a thread to be serialized at all.`,
     exercise: {
       prompt: `As written, the program saves the PIN along with the owner's name and prints <code>asha 4321</code>. Change the <code>Account</code> class so the PIN is not serialized.

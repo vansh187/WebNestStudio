@@ -95,61 +95,78 @@ Expected output: <code>4</code> then <code>-1</code>`,
   },
 
   'sorting-algorithms-in-java-bubble-selection-insertion-and-merge-sort': {
-    whyItMatters: `In real code you call <code>Arrays.sort</code> or <code>Collections.sort</code> and never write a sort yourself. These algorithms are taught because they are the clearest way to learn how to analyse the cost of code, and because interviewers use them to see whether you can reason about loops, swaps and recursion.`,
+    whyItMatters: `Production Java code sorts with <code>Arrays.sort</code> and <code>List.sort</code>: a dual-pivot quicksort for primitive arrays and TimSort, a stable merge/insertion hybrid, for objects. Writing the classic algorithms yourself shows why those choices were made, which inputs make a sort slow, and what stability means when you sort records by one field and then another, which is exactly what interviewers probe.`,
+    complexityLabel: 'Algorithm',
     complexity: [
-      { operation: 'Bubble sort', average: 'O(n²)', worst: 'O(n²)' },
-      { operation: 'Selection sort', average: 'O(n²)', worst: 'O(n²)' },
-      { operation: 'Insertion sort', average: 'O(n²)', worst: 'O(n²)' },
-      { operation: 'Merge sort', average: 'O(n log n)', worst: 'O(n log n)' },
+      { operation: 'Bubble sort (with early exit)', best: 'O(n)', average: 'O(n²)', worst: 'O(n²)' },
+      { operation: 'Selection sort', best: 'O(n²)', average: 'O(n²)', worst: 'O(n²)' },
+      { operation: 'Insertion sort', best: 'O(n)', average: 'O(n²)', worst: 'O(n²)' },
+      { operation: 'Merge sort', best: 'O(n log n)', average: 'O(n log n)', worst: 'O(n log n)' },
     ],
     exercise: {
-      prompt: `Implement insertion sort. For each element, starting from the second, shift the larger elements before it one place to the right and put the element into the gap.
+      prompt: `Sort a list of students by marks, highest first, so that students with equal marks stay in the order they were added. Implement it yourself with an insertion sort on <code>Student</code> objects (no <code>Arrays.sort</code>), then explain in one sentence why insertion sort keeps equal marks in their original order.
 
-Expected output: <code>[1, 2, 5, 8, 9]</code>`,
-      starterCode: `import java.util.Arrays;
+Expected output: <code>Meera 95, Asha 88, Ravi 88, Kiran 72</code>`,
+      starterCode: `public class StableMarks {
 
-public class InsertionSortPractice {
+    record Student(String name, int marks) {}
 
-    static void insertionSort(int[] values) {
-        for (int i = 1; i < values.length; i++) {
-            int current = values[i];
-            // TODO: shift elements larger than current one place to the right
-            // TODO: place current in the gap that is left
-        }
+    static void sortByMarksDescending(Student[] students) {
+        // TODO: insertion sort; move an element left only while the one before it has FEWER marks
     }
 
     public static void main(String[] args) {
-        int[] numbers = {5, 2, 9, 1, 8};
-        insertionSort(numbers);
-        System.out.println(Arrays.toString(numbers));
+        Student[] students = {
+            new Student("Asha", 88), new Student("Kiran", 72),
+            new Student("Meera", 95), new Student("Ravi", 88)
+        };
+        sortByMarksDescending(students);
+        StringBuilder out = new StringBuilder();
+        for (Student s : students) {
+            if (out.length() > 0) out.append(", ");
+            out.append(s.name()).append(' ').append(s.marks());
+        }
+        System.out.println(out);
     }
 }`,
       hints: [
-        'Start with <code>int j = i - 1</code> and move left while <code>j &gt;= 0</code> and <code>values[j] &gt; current</code>.',
-        'Inside the loop, copy <code>values[j]</code> into <code>values[j + 1]</code>. After the loop, the gap is at <code>j + 1</code>.',
+        'Take each student from the second one onwards and shift the students before it to the right while they have fewer marks.',
+        'Use a strict comparison (<code>&lt;</code>), not <code>&lt;=</code>. With <code>&lt;=</code> equal marks would be swapped and the sort would no longer be stable.',
       ],
-      solution: `import java.util.Arrays;
+      solution: `public class StableMarks {
 
-public class InsertionSortPractice {
+    record Student(String name, int marks) {}
 
-    static void insertionSort(int[] values) {
-        for (int i = 1; i < values.length; i++) {
-            int current = values[i];
+    static void sortByMarksDescending(Student[] students) {
+        for (int i = 1; i < students.length; i++) {
+            Student current = students[i];
             int j = i - 1;
-            while (j >= 0 && values[j] > current) {
-                values[j + 1] = values[j]; // shift right
+            // strict < : an equal-marks student never moves past one added before it
+            while (j >= 0 && students[j].marks() < current.marks()) {
+                students[j + 1] = students[j];
                 j--;
             }
-            values[j + 1] = current;
+            students[j + 1] = current;
         }
     }
 
     public static void main(String[] args) {
-        int[] numbers = {5, 2, 9, 1, 8};
-        insertionSort(numbers);
-        System.out.println(Arrays.toString(numbers)); // [1, 2, 5, 8, 9]
+        Student[] students = {
+            new Student("Asha", 88), new Student("Kiran", 72),
+            new Student("Meera", 95), new Student("Ravi", 88)
+        };
+        sortByMarksDescending(students);
+        StringBuilder out = new StringBuilder();
+        for (Student s : students) {
+            if (out.length() > 0) out.append(", ");
+            out.append(s.name()).append(' ').append(s.marks());
+        }
+        System.out.println(out); // Meera 95, Asha 88, Ravi 88, Kiran 72
     }
-}`,
+}
+
+// Insertion sort only moves an element past neighbours that compare strictly smaller,
+// so two students with equal marks keep their original relative order: the sort is stable.`,
     },
     quiz: [
       {

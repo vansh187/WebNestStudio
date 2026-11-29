@@ -286,7 +286,7 @@ SELECT COUNT(*) AS remaining FROM order_items;`,
     exercise: {
       prompt: `A user has at most one profile. Enforce that one-to-one relationship in the <code>profiles</code> table so that the second insert below, a second profile for user 1, is rejected. Then count the profiles.
 
-Expected output: <code>profiles</code> then <code>1</code>`,
+Expected output: an error line for the second insert (<code>Error: UNIQUE constraint failed: profiles.user_id</code>), which is the constraint doing its job, then <code>profiles</code> and <code>1</code>.`,
       starterCode: `CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT NOT NULL);
 
 -- TODO: profiles (id, user_id, bio) where each user can have only one profile

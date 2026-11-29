@@ -35,6 +35,7 @@ import { practice09Java8Io } from './practice-09-java8-io.js'
 import { practice10Platform } from './practice-10-platform.js'
 import { practice11Algorithms } from './practice-11-algorithms.js'
 import { practiceAdvRuntimeEngineering } from './practice-adv-03-runtime-engineering.js'
+import { practiceAdvJavaK1 } from './practice-adv-java-k1.js'
 import { JAVA_CORE_MODULES, ADVANCED_JAVA_MODULES, buildTopicIndex } from './topics.js'
 import { addDerivedPractice } from '../lessons/derivedPractice.js'
 
@@ -54,6 +55,7 @@ export const JAVA_PRACTICE = {
   ...practice10Platform,
   ...practice11Algorithms,
   ...practiceAdvRuntimeEngineering,
+  ...practiceAdvJavaK1,
 }
 
 const LESSON_PROSE = {

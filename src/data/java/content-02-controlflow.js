@@ -50,7 +50,7 @@ Java evaluates the condition inside the parentheses, and that condition must be 
       },
     ],
     commonMistakes: [
-      'Writing "if (x = 5)" instead of "if (x == 5)" — Java prevents this specific mistake at compile time because assignment does not produce a boolean, but it still confuses beginners coming from other languages.',
+      'Writing "if (x = 5)" instead of "if (x == 5)" — Java prevents this specific mistake at compile time because assignment does not produce a boolean, but it still confuses beginners coming from other languages. The exception is a boolean variable: "if (done = true)" compiles, assigns true and always runs the block, so test booleans directly with "if (done)".',
       'Omitting braces on a single-statement branch and later adding a second statement that unintentionally falls outside the if.',
       'Ordering an if-else-if ladder incorrectly, such as checking "score >= 70" before "score >= 90" — the first matching branch wins, so broader conditions must come last.',
       'Comparing objects like String with == instead of .equals() inside an if condition, which compares references rather than content.',

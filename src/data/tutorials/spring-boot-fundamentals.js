@@ -198,7 +198,7 @@ This lesson is a categorised reference of the annotations you will use most, eac
     ],
     examples: [
       {
-        caption: 'One small feature using the most common annotations together',
+        caption: 'One small feature using the most common annotations together (sample output, assuming three products were saved earlier)',
         code: `@SpringBootApplication
 @EnableConfigurationProperties(ShopProperties.class)
 @EnableCaching

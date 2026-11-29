@@ -177,7 +177,7 @@ public class RemoveFromList {
   'set-interface-hashset-linkedhashset-treeset': {
     whyItMatters: `A <code>Set</code> answers the question "have I seen this before?" in constant time, which a list cannot do. Removing duplicates, checking membership and finding what two groups have in common are all set operations. The three implementations differ only in the order they give back the elements and in what that order costs.`,
     complexity: [
-      { operation: 'HashSet / LinkedHashSet <code>add</code>, <code>contains</code>, <code>remove</code>', average: 'O(1)', worst: 'O(log n) when many elements share a bucket' },
+      { operation: 'HashSet / LinkedHashSet <code>add</code>, <code>contains</code>, <code>remove</code>', average: 'O(1)', worst: 'O(log n) if the colliding keys are Comparable (Java 8+ tree bins), otherwise O(n)' },
       { operation: 'TreeSet <code>add</code>, <code>contains</code>, <code>remove</code>', average: 'O(log n)', worst: 'O(log n)' },
       { operation: 'TreeSet <code>first()</code>, <code>last()</code>', average: 'O(log n)', worst: 'O(log n)' },
     ],

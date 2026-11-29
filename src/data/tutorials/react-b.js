@@ -489,7 +489,7 @@ Error boundaries are one of the few remaining pieces of modern React that must b
       },
       {
         heading: 'Why This Matters in Production',
-        body: `Without an error boundary, one unexpected null value, malformed API response, or third-party bug in a small widget can blank out an entire page for every user, with no way to recover except a manual refresh. Placing error boundaries strategically — around a page-level layout, around each major widget, or around a specific risky feature — contains the damage: the rest of the application keeps working, the user sees a friendly fallback message instead of a blank screen, and the boundary's componentDidCatch is a natural place to report the error to a monitoring service.`,
+        body: `Without an error boundary, one unexpected null value, malformed API response, or third-party bug in a small widget can blank out an entire page for every user, with no way to recover except a manual refresh. Placing error boundaries strategically — around a page-level layout, around each major widget, or around a specific risky feature — contains the damage: the rest of the application keeps working, the user sees a friendly fallback message instead of a blank screen, and the boundary's componentDidCatch is a natural place to report the error to a monitoring service. React 19 also lets you observe errors for the whole app with the <code>onCaughtError</code> and <code>onUncaughtError</code> options of <code>createRoot</code>, and many projects use the small <code>react-error-boundary</code> package, whose <code>ErrorBoundary</code> component (with <code>fallback</code> and <code>onReset</code> props) saves writing the class yourself.`,
       },
     ],
     examples: [

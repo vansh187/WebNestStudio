@@ -143,6 +143,7 @@ ERROR AsyncConfig : Async method sendWelcomeEmail failed with params [bad@] Mail
       },
     ],
     commonMistakes: [
+      'Adding beans that define their own executors, such as a WebSocket message broker, and assuming @Async still uses the Spring Boot pool. When other Executor beans exist, Boot does not create applicationTaskExecutor, so @Async falls back to SimpleAsyncTaskExecutor (a new thread per task, no queue limit, no TaskDecorator). Declare your own ThreadPoolTaskExecutor bean named taskExecutor in that case.',
       'Calling an @Async method from the same class and expecting it to run in the background.',
       'Forgetting @EnableAsync, so every @Async method silently runs synchronously.',
       'Using @Async for business-critical work that must survive restarts; use a message broker instead.',
@@ -621,22 +622,19 @@ public class KafkaErrorConfig {
     DefaultErrorHandler errorHandler(KafkaTemplate<Object, Object> template) {
         DeadLetterPublishingRecoverer recoverer = new DeadLetterPublishingRecoverer(template);
         ExponentialBackOff backOff = new ExponentialBackOff(1000, 2.0);
-        backOff.setMaxElapsedTime(10_000);                 // ~4 attempts over 10 s
+        backOff.setMaxElapsedTime(10_000);                 // retries after 1, 2, 4 and 8 s: 5 attempts in total
         DefaultErrorHandler handler = new DefaultErrorHandler(recoverer, backOff);
         handler.addNotRetryableExceptions(ValidationException.class);   // pointless to retry
         return handler;
     }
 }
 
-@KafkaListener(topics = "orders.placed.dlt", groupId = "dlt-monitor")
+@KafkaListener(topics = "orders.placed-dlt", groupId = "dlt-monitor")   // default name: <topic>-dlt
 public void deadLetters(OrderPlaced event,
                         @Header(KafkaHeaders.DLT_EXCEPTION_MESSAGE) String error) {
     log.error("Order event {} dead-lettered: {}", event.orderId(), error);
 }`,
-        output: `WARN  Retrying record orders.placed-3@7 (attempt 2) after SmtpTimeoutException
-WARN  Retrying record orders.placed-3@7 (attempt 3)
-ERROR Order event WN-10240 dead-lettered: Listener failed; SmtpTimeoutException: connect timed out
-(the partition continues with the next record)`,
+        note: 'If the listener keeps failing (for example with an SmtpTimeoutException), the record is tried 5 times, with waits of 1, 2, 4 and 8 seconds, then published to orders.placed-dlt on the same partition, and the partition moves on to the next record. The dead-letter listener logs the order id and the exception message. A ValidationException is not retried and is dead-lettered after the first attempt.',
       },
       {
         caption: 'Integration test with a Kafka container',
@@ -1039,7 +1037,7 @@ Spring Boot supports raw WebSockets, but most applications use <strong>STOMP</st
       },
       {
         heading: 'Security',
-        body: `The WebSocket handshake is an HTTP request, so Spring Security authenticates it like any other (session cookie or token). Authorize individual STOMP messages and subscriptions with <code>@EnableWebSocketSecurity</code> and an <code>AuthorizationManager&lt;Message&lt;?&gt;&gt;</code> bean — for example, only enrolled students may subscribe to a class topic. Restrict allowed origins on the endpoint.`,
+        body: `The WebSocket handshake is an HTTP request, so Spring Security authenticates it like any other (session cookie or token). Authorize individual STOMP messages and subscriptions with <code>@EnableWebSocketSecurity</code> and an <code>AuthorizationManager&lt;Message&lt;?&gt;&gt;</code> bean — for example, only enrolled students may subscribe to a class topic. Restrict allowed origins on the endpoint. With <code>@EnableWebSocketSecurity</code>, Spring Security also requires a CSRF token in the STOMP CONNECT frame by default, so a browser client must send the token as a CONNECT header (fetched, for example, from an endpoint that returns the <code>CsrfToken</code>) or its connection is rejected.`,
       },
       {
         heading: 'Scaling Out',
@@ -1071,10 +1069,13 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
         registry.setUserDestinationPrefix("/user");
     }
 }`,
-        output: `Started WebSocket endpoint /ws; simple broker for [/topic, /queue]`,
+        note: 'Recorded at startup on Spring Boot 4.1.1 with this configuration.',
+        output: `o.s.m.s.b.SimpleBrokerMessageHandler     : Starting...
+o.s.m.s.b.SimpleBrokerMessageHandler     : BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [...]]
+o.s.m.s.b.SimpleBrokerMessageHandler     : Started.`,
       },
       {
-        caption: 'Chat controller and server-initiated notifications',
+        caption: 'Chat controller and server-initiated notifications (illustrative)',
         code: `public record ChatMessage(String from, String text, Instant sentAt) {}
 public record IncomingChat(String text) {}
 
@@ -1112,6 +1113,7 @@ notifyGraded("asha", "JPA homework", 92)
       },
       {
         caption: 'Browser client with @stomp/stompjs',
+        language: 'JavaScript',
         code: `// npm install @stomp/stompjs
 import { Client } from '@stomp/stompjs';
 
@@ -1137,7 +1139,7 @@ function send(text) {
 Notification {type: 'GRADED', assignment: 'JPA homework', score: 92}`,
       },
       {
-        caption: 'Authorizing subscriptions and messages',
+        caption: 'Authorizing subscriptions and messages (illustrative)',
         code: `@Configuration
 @EnableWebSocketSecurity
 public class WebSocketSecurityConfig {

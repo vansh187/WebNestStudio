@@ -145,7 +145,7 @@ This matters because version mismatches between related libraries are one of the
           '<code>spring-boot-starter-data-jpa</code> — Spring Data JPA on top of Hibernate, for working with relational databases through repository interfaces.',
           '<code>spring-boot-starter-security</code> — Spring Security, adding authentication and authorization with sensible defaults (e.g. every endpoint requires login unless configured otherwise).',
           '<code>spring-boot-starter-validation</code> — Bean Validation (Jakarta Validation) support for @Valid-based request validation.',
-          '<code>spring-boot-starter-test</code> — JUnit 5, Mockito, AssertJ, and Spring Test, all pre-wired for testing (included by default in generated projects).',
+          '<code>spring-boot-starter-test</code> — JUnit Jupiter (JUnit 6), Mockito, AssertJ, and Spring Test, all pre-wired for testing (included by default in generated projects).',
         ],
       },
       {
@@ -736,7 +736,7 @@ gateway=real gateway`,
     ],
     examples: [
       {
-        caption: 'A REST controller with full CRUD-style mappings using ResponseEntity',
+        caption: 'A REST controller with full CRUD-style mappings using ResponseEntity (illustrative output: needs a ProductService; the next example is complete and was run on Spring Boot 4.1.1)',
         code: `@RestController
 @RequestMapping("/api/products")
 public class ProductController {
@@ -1074,6 +1074,7 @@ GET /api/users?limit=500
       'Use @Valid on nested objects and list elements (List<@Valid T>) to validate them too.',
       'Constraints on @RequestParam/@PathVariable work without @Validated since Spring 6.1 and raise HandlerMethodValidationException.',
     ],
+    seeAlso: [{ lessonId: 'lesson_spring_framework_validation', label: 'Spring Framework: method validation in services, validation groups and custom constraints' }],
   },
 
   'exception-handling': {

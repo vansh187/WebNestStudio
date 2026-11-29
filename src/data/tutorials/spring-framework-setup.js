@@ -45,7 +45,7 @@ The practical rule for this course: learn the Framework concepts first (containe
         body: `Spring moves quickly, so it matters which version a tutorial is written for. This course targets the current generation:`,
         list: [
           '<strong>Spring Framework 7.0.x</strong> - the current reference documentation is for 7.0. It builds on the Java 17 baseline introduced in Spring 6 and continues the move to the Jakarta EE namespace (jakarta.* packages instead of javax.*).',
-          '<strong>Spring Boot 4.1.x</strong> - the version start.spring.io offers by default. It requires Java 17 or newer and works with newer Java releases. Boot 4 also reorganised its starters and test modules, which later lessons point out.',
+          '<strong>Spring Boot 4.1.x</strong> - the version start.spring.io offered by default when this lesson was last checked (November 2026). It requires Java 17 or newer and works with newer Java releases. Boot 4 also reorganised its starters and test modules, which later lessons point out.',
           '<strong>Java 17 minimum</strong> - we recommend installing an LTS release such as Java 21 or Java 25.',
         ],
       },

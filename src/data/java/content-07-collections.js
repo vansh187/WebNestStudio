@@ -140,7 +140,7 @@ Vector: [safe, but slower]`,
     sections: [
       {
         heading: 'HashSet — No Order, Hash-Based',
-        body: `HashSet stores elements in a hash table and gives no guarantee about iteration order — the order can even change between runs. In exchange, <code>add()</code>, <code>remove()</code>, and <code>contains()</code> run in average O(1) time, because the element's hash code determines which bucket it belongs to directly. HashSet requires that elements have correct, consistent <code>hashCode()</code> and <code>equals()</code> implementations; getting these wrong breaks uniqueness silently.`,
+        body: `HashSet stores elements in a hash table and gives no guarantee about iteration order — the order follows the hash codes and can change as the set grows or between JDK versions. In exchange, <code>add()</code>, <code>remove()</code>, and <code>contains()</code> run in average O(1) time, because the element's hash code determines which bucket it belongs to directly. HashSet requires that elements have correct, consistent <code>hashCode()</code> and <code>equals()</code> implementations; getting these wrong breaks uniqueness silently.`,
       },
       {
         heading: 'LinkedHashSet — Insertion Order Preserved',
@@ -166,28 +166,27 @@ import java.util.TreeSet;
 
 public class SetDemo {
     public static void main(String[] args) {
+        String[] fruits = {"mango", "kiwi", "apple", "banana", "cherry"};
+
         Set<String> hashSet = new HashSet<>();
-        hashSet.add("banana");
-        hashSet.add("apple");
-        hashSet.add("cherry");
-        System.out.println("HashSet (unordered): " + hashSet);
-
         Set<String> linkedHashSet = new LinkedHashSet<>();
-        linkedHashSet.add("banana");
-        linkedHashSet.add("apple");
-        linkedHashSet.add("cherry");
-        System.out.println("LinkedHashSet (insertion order): " + linkedHashSet);
-
         Set<String> treeSet = new TreeSet<>();
-        treeSet.add("banana");
-        treeSet.add("apple");
-        treeSet.add("cherry");
+        for (String fruit : fruits) {
+            hashSet.add(fruit);
+            linkedHashSet.add(fruit);
+            treeSet.add(fruit);
+        }
+        System.out.println("Added in this order:  mango, kiwi, apple, banana, cherry");
+        System.out.println("HashSet (no order guaranteed): " + hashSet);
+        System.out.println("LinkedHashSet (insertion order): " + linkedHashSet);
         System.out.println("TreeSet (sorted order): " + treeSet);
     }
 }`,
-        output: `HashSet (unordered): [banana, apple, cherry]
-LinkedHashSet (insertion order): [banana, apple, cherry]
-TreeSet (sorted order): [apple, banana, cherry]`,
+        output: `Added in this order:  mango, kiwi, apple, banana, cherry
+HashSet (no order guaranteed): [banana, apple, cherry, kiwi, mango]
+LinkedHashSet (insertion order): [mango, kiwi, apple, banana, cherry]
+TreeSet (sorted order): [apple, banana, cherry, kiwi, mango]`,
+        note: 'The HashSet order comes from the hash codes; it is neither insertion nor sorted order and may differ on another JDK.',
       },
     ],
     commonMistakes: [

@@ -41,11 +41,96 @@ function sectionHeading(text, id = '') {
   return `<h2 id="${id}" class="mb-3 mt-9 flex items-center gap-2 font-display text-lg font-bold text-ink-900 dark:text-white"><span class="h-4 w-1 rounded-full bg-gold-400"></span>${inlineText(text)}</h2>`
 }
 
+// Lessons default every code block to the course language, but some examples are build
+// files, configuration or terminal commands. Label what the block actually contains; a block
+// that mixes kinds (a dependency followed by a class) names each, e.g. "XML + Java".
+// Only unambiguous markers count, so ordinary Java/Python code keeps the course label.
+const SHELL_COMMAND = String.raw`(?:mvn|\.[\\/]mvnw(?:\.cmd)?|mvnw(?:\.cmd)?|gradle|\.[\\/]gradlew(?:\.bat)?|gradlew(?:\.bat)?|npm|npx|pip3?|py\s+-m|python3?\s+-m|uv|curl|docker|kubectl|helm|javac|git|cd|mkdir|export|winget|brew|choco|scoop|sdk|sudo|apt(?:-get)?|psql|ollama|keytool|openssl|alembic|uvicorn|fastapi|pytest|echo|which|where(?:\.exe)?|source|deactivate|ls|dir|cat|chmod|\.venv[\\/](?:Scripts|bin)[\\/]activate(?:\.bat|\.ps1)?|\$JAVA_HOME[\\/]bin[\\/]java|%JAVA_HOME%[\\/]bin[\\/]java|java\s+(?:-\S+|[A-Z]\w*(?:\.java)?))`
+const SHELL_LINE = new RegExp(String.raw`^\s*(?:\$\s+\S|>\s+\S|${SHELL_COMMAND}(?:\s|$))`)
+const PROPERTY_LINE = /^\s*(?:spring|server|management|logging|springdoc|eureka|resilience4j)(?:\.[\w\[\]-]+)+\s*=\s*\S|^\s*[a-z][a-z0-9-]*(?:\.[a-z0-9\[\]-]+)+=\S/
+// A keyword only counts when a space, "(" or the end of the line follows it, so YAML keys such as
+// await-termination: or public-key: are not mistaken for code.
+const CODE_LINE = /(?:;|\{|^\s*\}\)?;?)\s*(?:\/\/.*)?$|^\s*(?:(?:def|class|import|from|return|public|private|protected|if|for|while|async|await)(?=[\s(]|$)|@\w+|print\()/
+// "key: value" or "- key: value"; the key has no spaces or brackets, and the line is not prose
+// (no sentence ending) and not a directory tree or table.
+const BOX_DRAWING = /[│├└┌┐┘┬┴┼─▶▼→|]/
+const BLOCK_KEYWORD = /^\s*(?:else|elif|try|finally|except|default|case)\b/
+function isYamlKeyLine(line) {
+  if (!/^\s*-?\s*(?:[a-z_][\w.-]*|[A-Z][A-Z0-9_]*):(?:\s|$)/.test(line) || BLOCK_KEYWORD.test(line) || CODE_LINE.test(line)) return false
+  if (BOX_DRAWING.test(line)) return false
+  const value = line.replace(/^\s*-?\s*[\w.-]+:\s*/, '').replace(/\s+#\s.*$/, '')      // ignore a trailing comment
+  if (/[A-Za-z)][.?!]$/.test(value)) return false                                   // a sentence
+  return /^["'|>]/.test(value) || value.split(/\s+/).filter(Boolean).length < 5      // long unquoted text is prose
+}
+const YAML_LIST_ITEM = /^\s*-\s+[^\s:]/
+// A real YAML document has a top-level key with indented keys below it (spring:, services:, jobs:).
+function hasYamlStructure(lines) {
+  return lines.some((line, i) => /^[A-Za-z_][\w.-]*:\s*$/.test(line) && !BLOCK_KEYWORD.test(line)
+    && lines[i + 1] !== undefined && /^\s+-?\s*[\w.-]+:(?:\s|$)/.test(lines[i + 1]))
+}
+const isCommentLine = (line) => /^\s*(?:\/\/|#(?!!)|--|\/\*|\*)/.test(line)
+const isCommentOnly = (code) => {
+  const lines = String(code || '').split('\n').filter((line) => line.trim())
+  return lines.length > 0 && lines.every(isCommentLine)
+}
+const KINDS = [
+  ['systemd unit', (l) => /^\s*\[(?:Unit|Service|Install)\]\s*$/.test(l)],
+  ['XML', (l) => /^\s*<(?:!--|\?xml|dependency|dependencies|dependencyManagement|plugin|plugins|project|parent|groupId|artifactId|version|scope|property|properties|packaging|bean|beans|hibernate-configuration|session-factory|build|modelVersion)\b/.test(l)],
+  ['TOML', (l) => /^\s*\[(?:project|tool\.[\w.-]+|dependency-groups|build-system)\]\s*$/.test(l)],
+  ['Gradle', (l) => /^\s*(?:implementation|testImplementation|runtimeOnly|compileOnly|annotationProcessor)\s*\(?["']/.test(l)],
+  ['Terminal', (l) => SHELL_LINE.test(l)],
+  ['properties', (l) => PROPERTY_LINE.test(l)],
+]
+function blockLanguage(code, fallback) {
+  if (fallback !== 'Java' && fallback !== 'Python') return fallback
+  const lines = String(code || '').split('\n').filter((line) => line.trim() && !isCommentLine(line))
+  if (!lines.length) return fallback
+  const order = []          // kinds in order of first appearance, including YAML and the course language
+  const note = (kind) => { if (!order.includes(kind)) order.push(kind) }
+  let yaml = 0
+  let shell = 0
+  let program = 0           // lines that are clearly program code
+  let other = 0             // lines that are none of the above (output, values, prose)
+  let continued = false     // the previous line was a shell command ending with a backslash
+  for (const line of lines) {
+    const kind = continued ? ['Terminal'] : KINDS.find(([, test]) => test(line))
+    continued = Boolean(kind && kind[0] === 'Terminal' && /\\s*$/.test(line))
+    if (kind) {
+      note(kind[0])
+      if (kind[0] === 'Terminal') shell += 1
+    } else if (isYamlKeyLine(line) || (yaml && YAML_LIST_ITEM.test(line))) {
+      yaml += 1
+      note('YAML')
+    } else if (CODE_LINE.test(line)) {
+      program += 1
+      note(fallback)
+    } else {
+      other += 1
+    }
+  }
+  const found = order.filter((kind) => kind !== 'YAML' && kind !== fallback)
+  if (found.includes('systemd unit')) return 'systemd unit'
+  // Mostly YAML with no program code: an application.yml, compose.yaml or CI workflow.
+  if (!program && yaml >= 2 && yaml / lines.length >= 0.6) return order.filter((kind) => kind !== fallback).join(' + ')
+  // Mostly terminal commands (the rest is their printed output).
+  if (!program && shell && shell / lines.length >= 0.5) return found.join(' + ')
+  // Java-course notes written in plain sentences (design answers, checklists) are text, not Java.
+  if (fallback === 'Java' && !program && !found.length && !hasYamlStructure(lines)) {
+    const prose = lines.filter((line) => BOX_DRAWING.test(line) || /^\s*[A-Z][\w +&/-]*:(?:\s|$)/.test(line) || /^\s*(?:GET|POST|PUT|PATCH|DELETE)\s+\//.test(line) || (/^[^=;{}<>]*$/.test(line) && line.trim().split(/\s+/).length >= 4)).length
+    if (prose / lines.length >= 0.5) return 'Text'
+  }
+  const showYaml = yaml >= 2 && hasYamlStructure(lines)
+  const kinds = order.filter((kind) => (kind === 'YAML' ? showYaml : kind !== fallback || program || other))
+  if (!kinds.length) return fallback
+  if (!kinds.includes(fallback) && (program || other) && !(kinds.length === 1 && kinds[0] === 'YAML')) kinds.push(fallback)
+  return kinds.join(' + ')
+}
+
 function renderExample(example, index, total, language) {
   const label = example.caption || (total > 1 ? `Example ${index + 1}` : 'Example')
   const code = `<div class="mt-2 overflow-hidden rounded-xl border border-ink-800 bg-ink-950 shadow-sm">
       <div class="flex items-center justify-between border-b border-ink-800/80 bg-ink-900/60 px-4 py-2">
-        <span class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-ink-400"><span class="h-2 w-2 rounded-full bg-gold-400"></span>${language}</span>
+        <span class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-ink-400"><span class="h-2 w-2 rounded-full bg-gold-400"></span>${example.language || blockLanguage(example.code, language)}</span>
       </div>
       <pre class="overflow-x-auto p-4 text-[13px] leading-6 text-ink-100"><code class="font-mono">${escapeHtml(example.code)}</code></pre>
     </div>`
@@ -55,7 +140,9 @@ function renderExample(example, index, total, language) {
         <pre class="overflow-x-auto p-4 text-[13px] leading-6 text-emerald-200"><code class="font-mono">${escapeHtml(example.output)}</code></pre>
       </div>`
     : ''
-  return `<div class="mb-6"><p class="mb-0 text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">${inlineText(label)}</p>${code}${output}</div>`
+  // Notes about a recorded run (versions, flags) sit below the output, never inside it.
+  const note = example.note ? `<p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">${inlineText(example.note)}</p>` : ''
+  return `<div class="mb-6"><p class="mb-0 text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">${inlineText(label)}</p>${code}${output}${note}</div>`
 }
 
 function calloutBlock({ title, icon, accent, items }) {
@@ -110,11 +197,13 @@ function renderDiagram(diagram) {
     </figure>`
 }
 
-function renderComplexity(rows) {
+function renderComplexity(rows, firstColumn = 'Operation') {
   const cell = 'border-b border-ink-100 px-3 py-2 text-left text-[14px] dark:border-ink-800'
+  const head = 'font-semibold text-ink-900 dark:text-white'
+  const hasBest = rows.some((row) => row.best)
   return `${sectionHeading('Time complexity', 'complexity')}<div class="mb-5 overflow-x-auto"><table class="w-full border-collapse text-ink-600 dark:text-ink-300">
-      <thead><tr><th scope="col" class="${cell} font-semibold text-ink-900 dark:text-white">Operation</th><th scope="col" class="${cell} font-semibold text-ink-900 dark:text-white">Average</th><th scope="col" class="${cell} font-semibold text-ink-900 dark:text-white">Worst case</th></tr></thead>
-      <tbody>${rows.map((row) => `<tr><th scope="row" class="${cell} font-medium">${inlineText(row.operation)}</th><td class="${cell}">${inlineText(row.average)}</td><td class="${cell}">${inlineText(row.worst)}</td></tr>`).join('')}</tbody>
+      <thead><tr><th scope="col" class="${cell} ${head}">${inlineText(firstColumn)}</th>${hasBest ? `<th scope="col" class="${cell} ${head}">Best case</th>` : ''}<th scope="col" class="${cell} ${head}">Average</th><th scope="col" class="${cell} ${head}">Worst case</th></tr></thead>
+      <tbody>${rows.map((row) => `<tr><th scope="row" class="${cell} font-medium">${inlineText(row.operation)}</th>${hasBest ? `<td class="${cell}">${inlineText(row.best || '')}</td>` : ''}<td class="${cell}">${inlineText(row.average)}</td><td class="${cell}">${inlineText(row.worst)}</td></tr>`).join('')}</tbody>
     </table></div>`
 }
 
@@ -124,9 +213,13 @@ function renderProductionExample(example, language) {
 }
 
 function renderExercise(exercise, language) {
-  const starter = exercise.starterCode ? codeBlock(exercise.starterCode, `${language} · starter code`) : ''
+  // A starter made only of TODO comments takes the language of its solution.
+  const starterLanguage = exercise.language || (isCommentOnly(exercise.starterCode) && exercise.solution
+    ? blockLanguage(exercise.solution, language)
+    : blockLanguage(exercise.starterCode, language))
+  const starter = exercise.starterCode ? codeBlock(exercise.starterCode, `${starterLanguage} · starter code`) : ''
   const hints = exercise.hints?.length ? reveal('Show hints', list(exercise.hints)) : ''
-  const solution = exercise.solution ? reveal('Show solution', codeBlock(exercise.solution, `${language} · solution`)) : ''
+  const solution = exercise.solution ? reveal('Show solution', codeBlock(exercise.solution, `${exercise.language || blockLanguage(exercise.solution, language)} · solution`)) : ''
   return `${sectionHeading('Exercise', 'exercise')}${paragraphs(exercise.prompt)}${starter}${hints}${solution}`
 }
 
@@ -182,7 +275,7 @@ export function renderLessonContent(entry, eyebrow = 'Tutorial', language = '') 
 
   const whyHtml = entry.whyItMatters ? `${sectionHeading('Why it matters', 'why-it-matters')}${paragraphs(entry.whyItMatters)}` : ''
   const diagramHtml = entry.diagram?.svg ? renderDiagram(entry.diagram) : ''
-  const complexityHtml = entry.complexity?.length ? renderComplexity(entry.complexity) : ''
+  const complexityHtml = entry.complexity?.length ? renderComplexity(entry.complexity, entry.complexityLabel) : ''
   const productionHtml = entry.productionExample ? renderProductionExample(entry.productionExample, language) : ''
   const exerciseHtml = entry.exercise ? renderExercise(entry.exercise, language) : ''
   const quizHtml = entry.quiz?.length ? renderQuiz(entry.quiz) : ''
@@ -211,3 +304,5 @@ export function renderLessonContent(entry, eyebrow = 'Tutorial', language = '') 
 export function firstExampleCode(entry) {
   return entry?.examples?.[0]?.code || ''
 }
+
+export { blockLanguage, isCommentOnly }

@@ -101,94 +101,127 @@ Query: id=42`,
 
   'reflection-api': {
     title: 'Reflection API',
-    intro: `Reflection is Java's ability to examine and manipulate classes, fields, methods, and constructors at runtime — even ones the code calling reflection did not know about at compile time. The core classes live in <code>java.lang.reflect</code>, and the entry point is almost always a <code>Class</code> object obtained through <code>obj.getClass()</code>, <code>SomeType.class</code>, or <code>Class.forName("fully.qualified.Name")</code>.
+    intro: `The Java Core lesson on reflection shows the basics: getting a <code>Class</code> object, listing fields and methods, and calling a private method with <code>setAccessible(true)</code>. This lesson covers what frameworks actually do with those tools. Spring, JUnit, Jackson and Hibernate never know your classes in advance; they find the members they care about by reading <strong>annotations at runtime</strong>, call them generically, and have to deal with the exceptions, the speed cost and the module boundaries that come with it.
 
-Reflection is what makes frameworks possible: dependency injection containers (Spring), serialization libraries (Jackson, Gson), testing frameworks (JUnit), and ORMs (Hibernate) all use reflection to discover annotated fields and methods on classes they were never compiled against, and to construct or populate objects generically. It is powerful, but it comes with real performance and safety trade-offs that advanced Java developers need to understand before reaching for it.`,
+You will build a miniature test runner that works the way JUnit does, see why a reflective call wraps exceptions in <code>InvocationTargetException</code>, meet <code>MethodHandle</code> as the faster, type-checked alternative, and see what JDK 17's strong encapsulation allows and refuses.`,
     sections: [
       {
-        heading: 'Inspecting a Class at Runtime',
-        body: `Once you have a <code>Class</code> object, you can query almost everything about the type: its fields with <code>getDeclaredFields()</code>, its methods with <code>getDeclaredMethods()</code>, its constructors with <code>getDeclaredConstructors()</code>, its superclass, its interfaces, and its annotations. The "declared" variants return members defined directly on that class (including private ones), while the non-"declared" variants (<code>getFields()</code>, <code>getMethods()</code>) return only public members, including inherited ones.`,
+        heading: 'Reading Annotations at Runtime',
+        body: `An annotation is only visible to reflection if its declaration says <code>@Retention(RetentionPolicy.RUNTIME)</code>; with the default (<code>CLASS</code>) it is stored in the class file but invisible at runtime, and <code>getAnnotation</code> returns null. With runtime retention, <code>method.getAnnotation(Check.class)</code> returns the annotation instance, and its elements are read like methods (<code>check.value()</code>). This is the whole mechanism behind <code>@Test</code>, <code>@GetMapping</code> and <code>@Column</code>: the framework scans the class, keeps the members that carry its annotation and uses the values to decide what to do.`,
         list: [
-          '<code>Class.forName("com.example.Foo")</code> — loads a class by name and returns its Class object.',
-          '<code>clazz.getDeclaredFields()</code> / <code>getDeclaredMethods()</code> — all members declared on that class, regardless of access modifier.',
-          '<code>field.setAccessible(true)</code> — bypasses Java\'s normal access checks so private members can be read or invoked.',
-          '<code>method.invoke(instance, args...)</code> — calls a method reflectively, given a target object and its arguments.',
+          '<code>@Target</code> limits where the annotation may be placed (methods, fields, types...).',
+          '<code>getDeclaredMethods()</code> does not return methods in declaration order; sort them if order matters.',
+          '<code>isAnnotationPresent</code>, <code>getAnnotationsByType</code> (for repeatable annotations) and <code>getParameterAnnotations</code> cover the other common lookups.',
         ],
       },
       {
-        heading: 'Invoking Private Members',
-        body: `Normally, the compiler blocks access to private fields and methods from outside their class. Reflection can bypass this using <code>setAccessible(true)</code> on a <code>Field</code>, <code>Method</code>, or <code>Constructor</code> object, provided the JVM's module and security settings allow it. This is exactly how libraries like Gson populate private fields directly during deserialization, and how test frameworks call private helper methods to unit-test internal logic without exposing it publicly.`,
+        heading: 'Calling Methods Generically and InvocationTargetException',
+        body: `<code>Method.invoke</code> cannot know which checked exceptions the target declares, so anything the invoked method throws arrives wrapped in an <code>InvocationTargetException</code>; the original exception is <code>getCause()</code>. A framework must unwrap it to report the real failure, exactly as a test runner reports the assertion that failed rather than "InvocationTargetException". <code>IllegalAccessException</code> and <code>IllegalArgumentException</code>, by contrast, mean the reflective call itself was wrong: no access, or arguments of the wrong type or number.`,
       },
       {
-        heading: 'Performance and Safety Caveats',
-        body: `Reflective calls are noticeably slower than direct calls, because the JVM cannot fully optimize or inline a call it resolves by name at runtime, and each invocation goes through extra access checks and argument boxing. Reflection also weakens compile-time safety: typos in method or field names, or a mismatched argument type, only surface as a runtime <code>NoSuchMethodException</code> or <code>IllegalArgumentException</code> instead of a compile error. Since Java 9's module system, reflection into another module's internals can also be blocked entirely unless that module explicitly "opens" the package, which is a common source of runtime errors when upgrading legacy reflective code.`,
+        heading: 'MethodHandles: Faster, Checked Invocation',
+        body: `<code>java.lang.invoke.MethodHandles.lookup().findVirtual(...)</code> returns a <code>MethodHandle</code>, a typed reference to a method. Access is checked once, when the handle is created, rather than on every call, and the JIT compiler can inline calls through a handle stored in a <code>static final</code> field, so in hot paths handles perform close to direct calls. Since JDK 18 core reflection itself is implemented on top of method handles. Use reflection to discover members and method handles when a discovered member is called many times.`,
+      },
+      {
+        heading: 'Reflection and the Module System on JDK 17',
+        body: `Since JDK 16 the JDK's own internals are strongly encapsulated, and JDK 17 removed the option to relax this globally. <code>setAccessible(true)</code> on a private member of a JDK class throws <code>InaccessibleObjectException</code> unless the package is opened, either on the command line (<code>--add-opens java.base/java.lang=ALL-UNNAMED</code>) or, for your own modules, with an <code>opens</code> directive in <code>module-info.java</code>. Code on the class path can still reflect freely into other class-path code, which is why most applications and frameworks keep working; the errors appear when old libraries reach into JDK internals.`,
       },
     ],
     examples: [
       {
-        caption: 'Inspecting fields and methods, then invoking a private method reflectively',
-        code: `import java.lang.reflect.*;
+        caption: 'A miniature test runner: find annotated methods, call them, unwrap failures',
+        code: `import java.lang.annotation.*;
+import java.lang.reflect.*;
 import java.util.*;
 
-class Account {
-    private String owner;
-    private double balance;
-
-    public Account(String owner, double balance) {
-        this.owner = owner;
-        this.balance = balance;
-    }
-
-    private double applyInterest(double rate) {
-        return balance * rate;
-    }
+@Retention(RetentionPolicy.RUNTIME)   // keep the annotation in the class file AND visible at runtime
+@Target(ElementType.METHOD)
+@interface Check {
+    String value() default "";
 }
 
-public class ReflectionDemo {
+class PriceRules {
+    @Check("discount is capped at 50%")
+    void discountIsCapped() {
+        double price = 100 - 100 * Math.min(0.75, 0.50);
+        if (price != 50.0) throw new AssertionError("expected 50.0 but was " + price);
+    }
+
+    @Check("prices are never negative")
+    void neverNegative() {
+        double price = 10 - 25;
+        if (price < 0) throw new AssertionError("price went negative: " + price);
+    }
+
+    void helper() { }   // not annotated, so the runner ignores it
+}
+
+public class MiniTestRunner {
     public static void main(String[] args) throws Exception {
-        Class<?> clazz = Class.forName("Account");
+        Class<?> type = PriceRules.class;
+        Object instance = type.getDeclaredConstructor().newInstance();
 
-        Field[] fields = clazz.getDeclaredFields();
-        Arrays.sort(fields, Comparator.comparing(Field::getName));
-        System.out.println("Fields:");
-        for (Field field : fields) {
-            System.out.println("  " + field.getType().getSimpleName() + " " + field.getName());
+        Method[] methods = type.getDeclaredMethods();
+        Arrays.sort(methods, Comparator.comparing(Method::getName)); // declaration order is not guaranteed
+
+        for (Method method : methods) {
+            Check check = method.getAnnotation(Check.class);
+            if (check == null) continue;
+            method.setAccessible(true);
+            try {
+                method.invoke(instance);
+                System.out.println("PASS  " + check.value());
+            } catch (InvocationTargetException e) {
+                // the method itself threw: the real exception is the cause
+                System.out.println("FAIL  " + check.value() + " -> " + e.getCause().getMessage());
+            }
         }
-
-        System.out.println("Methods:");
-        for (Method method : clazz.getDeclaredMethods()) {
-            System.out.println("  " + method.getName());
-        }
-
-        Object account = clazz.getDeclaredConstructor(String.class, double.class)
-                               .newInstance("Priya", 1000.0);
-
-        Method applyInterest = clazz.getDeclaredMethod("applyInterest", double.class);
-        applyInterest.setAccessible(true); // bypass private access for this demo
-        Object result = applyInterest.invoke(account, 0.05);
-        System.out.println("Interest: " + result);
     }
 }`,
-        output: `Fields:
-  double balance
-  String owner
-Methods:
-  applyInterest
-Interest: 50.0`,
+        output: `PASS  discount is capped at 50%
+FAIL  prices are never negative -> price went negative: -15.0`,
+      },
+      {
+        caption: 'A MethodHandle call, and JDK 17 refusing access to a JDK internal',
+        code: `import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodType;
+
+public class HandleDemo {
+    public static void main(String[] args) throws Throwable {
+        MethodHandle toUpper = MethodHandles.lookup()
+            .findVirtual(String.class, "toUpperCase", MethodType.methodType(String.class));
+        String result = (String) toUpper.invokeExact("webnest");
+        System.out.println(result);
+
+        // JDK 17 strong encapsulation: JDK internals are closed to reflection by default
+        java.lang.reflect.Field value = String.class.getDeclaredField("value");
+        try {
+            value.setAccessible(true);
+        } catch (RuntimeException e) {
+            System.out.println(e.getClass().getSimpleName() + ": " + e.getMessage().replaceAll(" @[0-9a-f]+$", ""));
+        }
+    }
+}`,
+        output: `WEBNEST
+InaccessibleObjectException: Unable to make field private final byte[] java.lang.String.value accessible: module java.base does not "opens java.lang" to unnamed module`,
+        note: 'Run with --add-opens java.base/java.lang=ALL-UNNAMED and the second line disappears.',
       },
     ],
     commonMistakes: [
-      'Reaching for reflection to solve a problem that polymorphism or an interface would solve more safely and more efficiently.',
-      'Forgetting setAccessible(true) before invoking a private member, resulting in an IllegalAccessException.',
-      'Caching neither the Class nor the Method/Field object in a hot code path, forcing repeated (slow) reflective lookups by name.',
-      'Assuming reflective access always works — Java 9+ module boundaries can block reflection into another module unless it is explicitly opened.',
+      'Declaring a custom annotation without @Retention(RetentionPolicy.RUNTIME), so getAnnotation returns null and the framework silently finds nothing.',
+      'Catching InvocationTargetException and reporting it directly instead of its getCause(), which hides the real error.',
+      'Relying on getDeclaredMethods() returning methods in source order; the order is unspecified.',
+      'Looking up the same Method or Field by name on every call in a hot path instead of caching it (or a MethodHandle) once.',
+      'Treating InaccessibleObjectException on JDK 17 as a bug to suppress, when the fix is an explicit opens/--add-opens or a library version that no longer reaches into JDK internals.',
     ],
     keyPoints: [
-      'Reflection lets code inspect and invoke classes, fields, methods, and constructors it did not know about at compile time.',
-      'Class.forName(), getDeclaredFields()/getDeclaredMethods(), and Method.invoke() are the core building blocks.',
-      'setAccessible(true) bypasses private/protected access checks, which is how many frameworks read or set private state.',
-      'Reflection trades compile-time safety and speed for runtime flexibility — use it for framework-style problems, not everyday logic.',
+      'Frameworks discover your code by reading annotations at runtime; only RUNTIME-retention annotations are visible.',
+      'Method.invoke wraps whatever the target throws in InvocationTargetException; unwrap getCause() to see the real failure.',
+      'MethodHandles check access once and can be inlined by the JIT, making them the better tool for repeated calls.',
+      'On JDK 17 JDK internals are strongly encapsulated; access needs --add-opens or an opens directive.',
     ],
+    seeAlso: [{ lessonId: 'lesson_java_core_java_reflection_api_and_the_javap_tool', label: 'Java Core: Reflection API basics and the javap tool' }],
   },
 
   'java-annotations': {

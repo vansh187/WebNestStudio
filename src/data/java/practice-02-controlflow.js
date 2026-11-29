@@ -50,7 +50,7 @@ Expected output: <code>0</code>, <code>100</code>, <code>200</code>, <code>120</
     quiz: [
       {
         question: 'With <code>int x = 5;</code>, what does <code>if (x > 3) if (x > 10) System.out.print("A"); else System.out.print("B");</code> print?',
-        options: ['B', 'A', 'Nothing', 'It does not compile'],
+        options: ['It prints B', 'It prints A', 'It prints nothing', 'It does not compile'],
         answer: 0,
         explanation: 'An else always belongs to the nearest unmatched if, which is the inner one. x > 3 is true, x > 10 is false, so the else runs and prints B.',
       },
