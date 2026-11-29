@@ -1112,6 +1112,7 @@ Pseudo-classes (single colon, e.g. <code>:hover</code>) target an element in a p
         list: [
           '<strong>:hover</strong> — applies while the user\'s pointer is over the element.',
           '<strong>:focus</strong> — applies while the element has keyboard or click focus, essential for accessible forms and interactive elements.',
+          '<strong>:focus-visible</strong> — applies only when the browser decides a focus indicator should be shown, typically for keyboard focus, so mouse users do not see an outline after every click; <strong>:focus-within</strong> matches a parent while any element inside it has focus.',
           '<strong>:nth-child(n)</strong> — matches an element based on its numeric position among its siblings, accepting a number, a keyword (odd, even), or a formula (2n+1); useful for zebra-striping table rows or grid items.',
           '<strong>:first-child / :last-child</strong> — match an element only if it is, respectively, the first or last child of its parent.',
         ],

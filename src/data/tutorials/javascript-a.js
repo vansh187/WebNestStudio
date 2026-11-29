@@ -417,7 +417,7 @@ Scope also explains many of the practical differences between <code>var</code> a
       },
       {
         heading: 'Scope Chain and Shadowing',
-        body: `When code refers to a variable, the engine looks for it in the current scope first, then walks outward through each enclosing scope until it finds it (or reaches the global scope and fails, throwing a ReferenceError). If an inner scope declares a variable with the same name as an outer one, the inner variable "shadows" the outer one for the rest of that inner scope.`,
+        body: `When code refers to a variable, the engine looks for it in the current scope first, then walks outward through each enclosing scope until it finds it (or reaches the global scope and fails, throwing a ReferenceError). If an inner scope declares a variable with the same name as an outer one, the inner variable "shadows" the outer one for the rest of that inner scope. A <code>let</code> or <code>const</code> variable exists from the start of its block but cannot be used before its declaration line: reading it earlier throws a ReferenceError ("Cannot access 'x' before initialization"). This gap is called the temporal dead zone, and it is why an inner <code>let message</code> declared halfway down a function makes earlier uses of <code>message</code> in that function fail instead of falling back to an outer variable.`,
       },
     ],
     examples: [

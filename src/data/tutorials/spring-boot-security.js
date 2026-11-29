@@ -92,7 +92,9 @@ public class SecurityConfig {
     SecurityFilterChain webChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/css/**", "/login").permitAll()
+                // /error must be public: a 401 from apiChain is rendered by forwarding to /error,
+                // and without this rule that forward would be redirected to the login page
+                .requestMatchers("/", "/css/**", "/login", "/error").permitAll()
                 .anyRequest().authenticated())
             .formLogin(Customizer.withDefaults())
             .logout(Customizer.withDefaults());
@@ -147,8 +149,9 @@ Sending AnonymousAuthenticationToken [Principal=anonymousUser] to authentication
       },
     ],
     commonMistakes: [
-      'Declaring several SecurityFilterChain beans without securityMatcher() and @Order — the first chain matches every request and the others never run.',
-      'Adding a custom filter as a @Component without realising Spring Boot also registers it with the servlet container, so it runs twice (once outside the security chain). Register it only through http.addFilterBefore(...) or disable the automatic registration with a FilterRegistrationBean.',
+      'Declaring several SecurityFilterChain beans without securityMatcher() and @Order. The first chain would match every request and hide the others, so Spring Security refuses to start with UnreachableFilterChainException.',
+      'Leaving /error protected by a form-login chain. API errors such as 401 are rendered by forwarding to /error; if that path requires login, API clients receive a 302 redirect to /login instead of the 401.',
+      'Adding a custom filter as a @Component without realising Spring Boot also registers it with the servlet container, so it is invoked both outside and inside the security chain. A plain Filter then runs twice per request; a OncePerRequestFilter notices the repeat and skips it, which hides the mistake until the filter is changed. Register it only through http.addFilterBefore(...) or disable the automatic registration with a FilterRegistrationBean.',
       'Reading SecurityContextHolder inside an @Async method or a new thread and getting null because the context is thread-local.',
       'Leaving TRACE security logging enabled in production, which floods logs and can expose request details.',
     ],
@@ -1500,7 +1503,7 @@ Spring Security's test support lets you run requests as any user, with any roles
     sections: [
       {
         heading: 'Test Dependencies in Spring Boot 4',
-        body: `Spring Boot 4 splits test support per technology. For a web API with security, add <code>spring-boot-starter-webmvc-test</code> and <code>spring-security-test</code> with test scope. <code>@WebMvcTest</code> loads only the web layer — controllers, advice, filters and your <code>SecurityFilterChain</code> — so security tests stay fast. Remember to <code>@Import</code> your security configuration class if it is not picked up automatically, and replace service dependencies with <code>@MockitoBean</code> (which replaced the removed <code>@MockBean</code>).`,
+        body: `Spring Boot 4 splits test support per technology. For a web API with security, add <code>spring-boot-starter-webmvc-test</code> and <code>spring-boot-starter-security-test</code> with test scope. The security test starter brings <code>spring-security-test</code> (for <code>@WithMockUser</code>, <code>csrf()</code> and <code>jwt()</code>) together with the auto-configuration that applies Spring Security to <code>@WebMvcTest</code> slices. With <code>spring-security-test</code> alone, a slice test that imports your <code>SecurityConfig</code> fails to start with "No qualifying bean of type HttpSecurity". <code>@WebMvcTest</code> loads only the web layer — controllers, advice, filters and your <code>SecurityFilterChain</code> — so security tests stay fast. Remember to <code>@Import</code> your security configuration class if it is not picked up automatically, and replace service dependencies with <code>@MockitoBean</code> (which replaced the removed <code>@MockBean</code>).`,
       },
       {
         heading: 'Choosing How to Represent the User',
@@ -1532,11 +1535,11 @@ Spring Security's test support lets you run requests as any user, with any roles
     <scope>test</scope>
 </dependency>
 <dependency>
-    <groupId>org.springframework.security</groupId>
-    <artifactId>spring-security-test</artifactId>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-security-test</artifactId>
     <scope>test</scope>
 </dependency>`,
-        output: '(Versions are managed by the Spring Boot parent; no version tags needed.)',
+        note: 'Versions are managed by the Spring Boot parent, so no version tags are needed.',
       },
       {
         caption: 'Web-layer security tests with @WithMockUser and request post-processors',
@@ -1652,10 +1655,10 @@ class OrderServiceSecurityTest {
       'Forgetting .with(csrf()) on POST tests and concluding that authorization is broken when the 403 actually comes from the CSRF filter.',
       'Using @WebMvcTest without importing the real SecurityConfig, so tests run against Spring Boot\'s default security instead of yours.',
       'Still using @MockBean, which was removed in Spring Boot 4 — use @MockitoBean.',
-      'Using @WithMockUser(roles = "ROLE_ADMIN"); the roles attribute adds the prefix itself, so this produces ROLE_ROLE_ADMIN.',
+      'Using @WithMockUser(roles = "ROLE_ADMIN"). The roles attribute adds the prefix itself and rejects values that already have it, so the test fails with "roles cannot start with ROLE_". Use roles = "ADMIN" or authorities = "ROLE_ADMIN".',
     ],
     keyPoints: [
-      'Add spring-security-test and the per-technology test starter such as spring-boot-starter-webmvc-test.',
+      'Add spring-boot-starter-security-test and the per-technology test starter such as spring-boot-starter-webmvc-test.',
       'Use @WithMockUser, user(), jwt(), oauth2Login() and csrf() to simulate any authentication state.',
       'For each protected area, test anonymous, forbidden and allowed cases.',
       'Test ownership rules on services directly and assert AccessDeniedException.',

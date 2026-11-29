@@ -133,6 +133,7 @@ public class RecommendationService {
       },
       {
         caption: 'Grafana queries and a Prometheus alert rule',
+        language: 'PromQL + YAML',
         code: `# p99 latency per endpoint over 5 minutes (PromQL)
 histogram_quantile(0.99, sum by (le, uri) (rate(http_server_requests_seconds_bucket{application="webnest-shop"}[5m])))
 

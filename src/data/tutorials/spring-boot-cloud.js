@@ -181,6 +181,7 @@ curl http://localhost:8888/order-service/prod
       },
       {
         caption: 'Configuration repository layout',
+        language: 'Text + YAML',
         code: `shop-config/  (Git repository)
 ├── application.yml                      # shared by every service
 ├── order-service/

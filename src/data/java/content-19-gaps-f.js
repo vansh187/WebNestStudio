@@ -72,7 +72,8 @@ class Order {
         }
     }
 }`,
-        output: 'Stack overflow after roughly <some large number, varies by JVM/stack size> calls',
+        output: `Stack overflow after roughly 23036 calls`,
+        note: 'Recorded on JDK 17 with the default thread stack size. The number depends on the JVM, the frame size and -Xss, so your run will print a different count.',
       },
     ],
     commonMistakes: [

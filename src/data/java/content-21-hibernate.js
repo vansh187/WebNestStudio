@@ -313,31 +313,70 @@ public class UpiPayment extends Payment {
     ],
     examples: [
       {
-        caption: 'Enabling the second-level cache for an entity (with Ehcache as the provider)',
-        code: `<!-- Maven dependencies: hibernate-jcache + ehcache -->
+        caption: 'Turning the second-level cache on: dependencies and two properties (any JCache provider works; Caffeine is used here)',
+        language: 'XML + properties',
+        code: `<!-- pom.xml (versions used for the run below; in Spring Boot the BOM manages them, so omit <version>) -->
+<dependency>
+    <groupId>org.hibernate.orm</groupId>
+    <artifactId>hibernate-jcache</artifactId>
+    <version>7.1.10.Final</version>        <!-- match your hibernate-core version -->
+</dependency>
+<dependency>
+    <groupId>com.github.ben-manes.caffeine</groupId>
+    <artifactId>jcache</artifactId>
+    <version>3.2.3</version>
+</dependency>
 
-<!-- hibernate.cfg.xml -->
-<property name="hibernate.cache.use_second_level_cache">true</property>
-<property name="hibernate.cache.region.factory_class">org.hibernate.cache.jcache.JCacheRegionFactory</property>
-
-import jakarta.persistence.*;
-import org.hibernate.annotations.Cache;
-import org.hibernate.annotations.CacheConcurrencyStrategy;
-
-@Entity
+# Hibernate properties (hibernate.properties, persistence.xml, or spring.jpa.properties.* in Spring Boot)
+hibernate.cache.use_second_level_cache=true
+hibernate.cache.region.factory_class=jcache`,
+      },
+      {
+        caption: 'First-level vs second-level cache, run on Hibernate 7.1 with H2 (second-level cache enabled)',
+        code: `@Entity
 @Cacheable
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
 public class Student {
-    @Id @GeneratedValue private long id;
+    @Id @GeneratedValue
+    private Long id;
     private String name;
+
+    protected Student() {}
+    public Student(String name) { this.name = name; }
+    public Long getId() { return id; }
+    public String getName() { return name; }
 }
 
-// First session: hits the database, then populates the 2nd-level cache
-Student s1 = session1.get(Student.class, 1);
+// factory: a SessionFactory built with the properties above and hibernate.show_sql=true
+Long id = factory.fromTransaction(s -> { Student st = new Student("Asha"); s.persist(st); return st.getId(); });
+factory.getCache().evictAllRegions();                     // start with an empty second-level cache
 
-// A completely different, later session: served from the 2nd-level cache, no SQL executed
-Student s2 = session2.get(Student.class, 1);`,
-        output: `Hibernate: select * from student where id=? (only on the first session's load)`,
+System.out.println("-- session 1: two lookups of the same id");
+try (Session session1 = factory.openSession()) {
+    Student a = session1.find(Student.class, id);
+    Student b = session1.find(Student.class, id);         // first-level cache: no SQL
+    System.out.println("same object in one session? " + (a == b));
+}
+System.out.println("-- session 2: a new session, same id");
+try (Session session2 = factory.openSession()) {
+    Student c = session2.find(Student.class, id);         // second-level cache: no SQL
+    System.out.println("loaded " + c.getName());
+}`,
+        output: `-- session 1: two lookups of the same id
+Hibernate: select s1_0.id,s1_0.name from Student s1_0 where s1_0.id=?
+same object in one session? true
+-- session 2: a new session, same id
+loaded Asha`,
+      },
+      {
+        caption: 'The same program with hibernate.cache.use_second_level_cache=false',
+        code: `// Only the property changes; every session now goes to the database for its first lookup.`,
+        output: `-- session 1: two lookups of the same id
+Hibernate: select s1_0.id,s1_0.name from Student s1_0 where s1_0.id=?
+same object in one session? true
+-- session 2: a new session, same id
+Hibernate: select s1_0.id,s1_0.name from Student s1_0 where s1_0.id=?
+loaded Asha`,
       },
     ],
     commonMistakes: [

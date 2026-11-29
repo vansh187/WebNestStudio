@@ -69,6 +69,16 @@ import { practiceDatabaseSql } from './practice-database-sql.js'
 import { practiceDatabaseDesign } from './practice-database-design.js'
 import { practicePostgresql } from './practice-postgresql.js'
 import { practiceReact } from './practice-react.js'
+import { practiceSpringFramework } from './practice-spring-framework.js'
+import { practiceSpringFrameworkB } from './practice-spring-framework-b.js'
+import { practiceSpringBoot1 } from './practice-spring-boot-1.js'
+import { practiceSpringBoot2 } from './practice-spring-boot-2.js'
+import { practiceSpringBoot3 } from './practice-spring-boot-3.js'
+import { practiceSpringBoot4 } from './practice-spring-boot-4.js'
+import { practiceSpringBoot5 } from './practice-spring-boot-5.js'
+import { practiceSpringBoot6 } from './practice-spring-boot-6.js'
+import { practiceSpringBoot7 } from './practice-spring-boot-7.js'
+import { practiceSpringBoot8 } from './practice-spring-boot-8.js'
 import { addDerivedPractice } from '../lessons/derivedPractice.js'
 
 // Practice blocks live in their own files, keyed by course slug and then by the same
@@ -91,6 +101,17 @@ export const TUTORIAL_PRACTICE = {
   'database-design': practiceDatabaseDesign,
   postgresql: practicePostgresql,
   react: practiceReact,
+  'spring-framework': { ...practiceSpringFramework, ...practiceSpringFrameworkB },
+  'spring-boot': {
+    ...practiceSpringBoot1,
+    ...practiceSpringBoot2,
+    ...practiceSpringBoot3,
+    ...practiceSpringBoot4,
+    ...practiceSpringBoot5,
+    ...practiceSpringBoot6,
+    ...practiceSpringBoot7,
+    ...practiceSpringBoot8,
+  },
 }
 
 // Keyed by course slug (matching STATIC_COURSE_DEFINITIONS in codelabDefaults.js),

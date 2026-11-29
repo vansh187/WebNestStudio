@@ -471,7 +471,7 @@ class Car extends Vehicle {
     sections: [
       {
         heading: 'Single-line, Multi-line, and Javadoc Comments',
-        body: `A single-line comment starts with <code>//</code> and continues to the end of the line. A multi-line (block) comment is wrapped between <code>/*</code> and <code>*/</code> and can span multiple lines. A Javadoc comment starts with <code>/**</code> and is used to generate HTML API documentation with the <code>javadoc</code> tool; it supports tags like <code>@param</code>, <code>@return</code>, and <code>@throws</code>.`,
+        body: `A single-line comment starts with <code>//</code> and continues to the end of the line. A multi-line (block) comment is wrapped between <code>/*</code> and <code>*/</code> and can span multiple lines. A Javadoc comment starts with <code>/**</code> and is used to generate HTML API documentation with the <code>javadoc</code> tool; it supports tags like <code>@param</code>, <code>@return</code>, and <code>@throws</code>. Each <code>@param</code> must name a real parameter of the method the comment sits on; running <code>javadoc -Xdoclint:all</code> reports a misplaced or misspelled tag as an error.`,
       },
       {
         heading: 'What Makes a Good Comment',
@@ -481,25 +481,34 @@ class Car extends Vehicle {
     examples: [
       {
         caption: 'All three comment styles, including a Javadoc block',
-        code: `public class CommentsDemo {
+        code: `/**
+ * Demonstrates the three comment styles on a small pricing rule.
+ */
+public class CommentsDemo {
 
     // Discount is capped at 50% per company policy, not a technical limit.
     static final double MAX_DISCOUNT = 0.50;
 
-    /*
-     * This method is intentionally simple: pricing rules are being
-     * redesigned next quarter, so no extra abstraction is added yet.
+    /**
+     * Applies a requested discount, capped at {@link #MAX_DISCOUNT}.
+     *
+     * @param price    original price before discount
+     * @param discount requested discount as a fraction (0.0 to 1.0)
+     * @return the price after the capped discount
      */
     static double applyDiscount(double price, double discount) {
+        /*
+         * Kept deliberately simple: pricing rules are being redesigned
+         * next quarter, so no extra abstraction is added yet.
+         */
         double capped = Math.min(discount, MAX_DISCOUNT);
         return price - (price * capped);
     }
 
     /**
-     * Prints the final price after applying a capped discount.
+     * Prints the price of a 100.0 item when a 75% discount is requested.
      *
-     * @param price original price before discount
-     * @param discount requested discount as a fraction (0.0 to 1.0)
+     * @param args not used
      */
     public static void main(String[] args) {
         double price = 100.0;
@@ -534,6 +543,10 @@ class Car extends Vehicle {
         heading: 'Converting Arguments to Other Types',
         body: `Because every argument arrives as a String, you must explicitly convert it if you need a number or other type — for example, <code>Integer.parseInt(args[0])</code> for an int, or <code>Double.parseDouble(args[1])</code> for a double. Always validate the array length before accessing an index, since accessing a missing index throws an ArrayIndexOutOfBoundsException.`,
       },
+      {
+        heading: 'Spaces, Quotes, IDEs and Single-File Programs',
+        body: `The shell splits arguments on spaces, so <code>java Greet New Delhi</code> passes two arguments, "New" and "Delhi". Wrap a value in quotes to keep it together: <code>java Greet "New Delhi"</code> passes one. In an IDE the arguments go in the run configuration (IntelliJ IDEA: Run, Edit Configurations, Program arguments; VS Code: the <code>args</code> array in launch.json). Since Java 11 a single-file program can also be run without a separate compile step: <code>java ArgsDemo.java Asha 28</code> compiles the file in memory and passes everything after the file name to <code>args</code>.`,
+      },
     ],
     examples: [
       {
@@ -545,19 +558,30 @@ class Car extends Vehicle {
             return;
         }
         String name = args[0];
-        int age = Integer.parseInt(args[1]);
+        int age;
+        try {
+            age = Integer.parseInt(args[1]);
+        } catch (NumberFormatException e) {
+            System.out.println("Age must be a whole number, not \\"" + args[1] + "\\".");
+            return;
+        }
         System.out.println(name + " is " + age + " years old.");
     }
 }
 
-// Run with: java ArgsDemo Asha 28`,
-        output: 'Asha is 28 years old.',
+// Run with: java ArgsDemo Asha 28
+//      and: java ArgsDemo Asha twenty`,
+        output: `$ java ArgsDemo Asha 28
+Asha is 28 years old.
+$ java ArgsDemo Asha twenty
+Age must be a whole number, not "twenty".`,
       },
     ],
     commonMistakes: [
       'Forgetting that args elements are always Strings and trying to use them directly in arithmetic without parsing.',
       'Accessing args[0] without first checking args.length, causing an ArrayIndexOutOfBoundsException when no arguments are supplied.',
       'Confusing command-line arguments (passed at program start) with user input read during execution via Scanner — they are different mechanisms.',
+      'Calling Integer.parseInt on an argument without catching NumberFormatException, so a typo such as "twenty" ends the program with a stack trace instead of a clear message.',
     ],
     keyPoints: [
       'Command-line arguments are received as String[] args in the main method.',

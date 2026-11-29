@@ -167,7 +167,7 @@ In this lesson you will learn how messages and roles work, how to configure defa
       },
       {
         heading: 'Model Options',
-        body: `Options control generation: <code>model</code>, <code>temperature</code> (0 = focused and repeatable, higher = more varied), <code>maxTokens</code> and provider-specific settings. Set defaults in properties, and override per request with the provider's options builder, for example <code>OpenAiChatOptions.builder().model("gpt-5").temperature(0.0).build()</code>. In Spring AI 2.0 options objects are immutable and created with builders.`,
+        body: `Options control generation: <code>model</code>, <code>temperature</code> (0 = focused and repeatable, higher = more varied), <code>maxTokens</code> and provider-specific settings. Set defaults in properties, and override per request with the provider's options builder, for example <code>.options(OpenAiChatOptions.builder().model("gpt-5").temperature(0.0))</code>. In Spring AI 2.0 options objects are immutable, and <code>options(...)</code> and <code>defaultOptions(...)</code> take the builder itself, without calling <code>build()</code>.`,
       },
       {
         heading: 'Multimodal Input',
@@ -276,10 +276,9 @@ data: object
         caption: 'Reading metadata and overriding options per request',
         code: `ChatResponse response = chatClient.prompt()
     .user("Give me three names for a Java learning platform.")
-    .options(OpenAiChatOptions.builder()
+    .options(OpenAiChatOptions.builder()      // Spring AI 2.0 takes the options builder
         .model("gpt-5")
-        .temperature(0.9)
-        .build())
+        .temperature(0.9))
     .call()
     .chatResponse();
 
@@ -394,7 +393,7 @@ public class TriageService {
     public TriageService(ChatClient.Builder builder) {
         this.chatClient = builder
             .defaultSystem("Classify customer support tickets for an online learning platform.")
-            .defaultOptions(OpenAiChatOptions.builder().temperature(0.0).build())
+            .defaultOptions(OpenAiChatOptions.builder().temperature(0.0))   // a builder, not built options
             .build();
     }
 
@@ -984,7 +983,7 @@ Chunk size matters: too large and the context is diluted with irrelevant text; t
       },
       {
         heading: 'QuestionAnswerAdvisor',
-        body: `The quickest way to add RAG to a ChatClient is <code>QuestionAnswerAdvisor</code> (module <code>spring-ai-advisors-vector-store</code>). It runs a similarity search for the user's message and appends the results to the prompt with instructions to use them. Configure <code>topK</code>, <code>similarityThreshold</code> and filter expressions through a <code>SearchRequest</code>. You can change the filter per request, for example to restrict to the current user's tenant.`,
+        body: `The quickest way to add RAG to a ChatClient is <code>QuestionAnswerAdvisor</code> (module <code>spring-ai-vector-store-advisor</code>). It runs a similarity search for the user's message and appends the results to the prompt with instructions to use them. Configure <code>topK</code>, <code>similarityThreshold</code> and filter expressions through a <code>SearchRequest</code>. You can change the filter per request, for example to restrict to the current user's tenant.`,
       },
       {
         heading: 'Modular RAG with RetrievalAugmentationAdvisor',
@@ -1012,7 +1011,7 @@ Chunk size matters: too large and the context is diluted with irrelevant text; t
 </dependency>
 <dependency>
     <groupId>org.springframework.ai</groupId>
-    <artifactId>spring-ai-advisors-vector-store</artifactId>
+    <artifactId>spring-ai-vector-store-advisor</artifactId>
 </dependency>
 <dependency>
     <groupId>org.springframework.ai</groupId>

@@ -18,8 +18,8 @@ The core idea behind JDBC is abstraction through interfaces. Your application co
         ],
       },
       {
-        heading: 'Two-Tier vs. Driver-Mediated Architecture',
-        body: `In the common two-tier JDBC model, the Java application talks directly to the database through a driver — there is no separate middle-tier server involved in the JDBC call itself. The driver translates JDBC API calls into the database's native wire protocol, sends them over the network (or a local socket), and translates the database's response back into Java objects like <code>ResultSet</code> rows. This is why JDBC feels vendor-neutral in code but is always backed by a vendor-specific driver underneath.`,
+        heading: 'How a JDBC Call Reaches the Database',
+        body: `In the common two-tier JDBC model, the Java application talks directly to the database through a driver — there is no separate middle-tier server involved in the JDBC call itself. The driver translates JDBC API calls into the database's native wire protocol, sends them over the network (or a local socket), and translates the database's response back into Java objects like <code>ResultSet</code> rows. This is why JDBC feels vendor-neutral in code but is always backed by a vendor-specific driver underneath. Since JDBC 4.0 (Java 6) a driver on the class path registers itself through the service-loader mechanism, so the old <code>Class.forName("com.mysql.cj.jdbc.Driver")</code> line is no longer needed; <code>DriverManager</code> picks the driver whose URL prefix matches (<code>jdbc:mysql:</code>, <code>jdbc:postgresql:</code>, <code>jdbc:h2:</code>). The four historical driver types are explained in the JDBC drivers lesson.`,
       },
       {
         heading: 'Why JDBC Matters',

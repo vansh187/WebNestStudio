@@ -927,6 +927,7 @@ public class SumFromFile {
   },
 
   'serialization': {
+    seeAlso: [{ lessonId: 'lesson_java_core_transient_keyword_in_java', label: 'transient Keyword in Java: keeping fields out of the saved form' }],
     whyItMatters: `Serialization is how an object leaves the JVM: to a file, a cache such as Redis, an HTTP session store or another service. Java's built-in mechanism is in a great deal of existing code, and the ideas behind it, such as which fields are saved, what happens when the class changes, and why untrusted input is dangerous, apply equally to JSON and every other format.`,
     exercise: {
       prompt: `The program fails with <code>NotSerializableException</code> because a <code>Customer</code> holds an <code>Address</code> that cannot be serialized. Change the classes so the whole object can be saved and restored, and give <code>Customer</code> an explicit <code>serialVersionUID</code>.
@@ -1044,7 +1045,7 @@ public class SaveCustomer {
       },
       {
         question: 'Why is Java serialization avoided for data from untrusted sources?',
-        answer: `Deserialization creates objects of whatever classes the stream names and runs code in them as it does so. A crafted stream can combine classes already on the classpath to execute commands, and this has been the cause of many serious vulnerabilities. For data exchanged with other systems, formats such as JSON are used instead, and where Java serialization remains, a deserialization filter restricts the classes that may be read.`,
+        answer: `Deserialization creates objects of whatever classes the stream names and runs code in them as it does so. A crafted stream can combine classes already on the classpath to execute commands, and this has been the cause of many serious vulnerabilities. For data exchanged with other systems, formats such as JSON are used instead, and where Java serialization remains, a deserialization filter (<code>ObjectInputFilter</code>, available since Java 9) restricts the classes that may be read.`,
       },
     ],
   },

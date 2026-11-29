@@ -339,7 +339,7 @@ A proper logging framework solves all of this: it lets you tag each message with
       },
       {
         heading: 'java.util.logging (JUL)',
-        body: `Java ships with a built-in logging API, <code>java.util.logging</code>, available in every JDK with no extra dependency. You obtain a <code>Logger</code> via <code>Logger.getLogger(ClassName.class.getName())</code> and call methods like <code>.info()</code>, <code>.warning()</code>, and <code>.severe()</code>. It works, but its configuration API is verbose, its default output format is unpopular with many teams, and its feature set (log rotation, structured output, integrations) lags behind third-party alternatives.`,
+        body: `Java ships with a built-in logging API, <code>java.util.logging</code>, available in every JDK with no extra dependency. Its default console handler writes to standard error, not standard output. You obtain a <code>Logger</code> via <code>Logger.getLogger(ClassName.class.getName())</code> and call methods like <code>.info()</code>, <code>.warning()</code>, and <code>.severe()</code>. It works, but its configuration API is verbose, its default output format is unpopular with many teams, and its feature set (log rotation, structured output, integrations) lags behind third-party alternatives.`,
       },
       {
         heading: 'SLF4J and Logback: The Practical Standard',
@@ -348,7 +348,7 @@ A proper logging framework solves all of this: it lets you tag each message with
     ],
     examples: [
       {
-        caption: 'java.util.logging vs. SLF4J + Logback for the same event',
+        caption: 'java.util.logging: built into the JDK (its default console handler writes to standard error; the timestamps show when it ran)',
         code: `import java.util.logging.Logger;
 
 public class BuiltInLoggingDemo {
@@ -358,14 +358,18 @@ public class BuiltInLoggingDemo {
         logger.info("Application starting");
         logger.warning("Cache miss for key: user_42");
     }
-}
-
-// --- With SLF4J + Logback (typical dependency: org.slf4j:slf4j-api, ch.qos.logback:logback-classic) ---
-
-import org.slf4j.Logger;
+}`,
+        output: `Nov 29, 2026 3:49:49 PM BuiltInLoggingDemo main
+INFO: Application starting
+Nov 29, 2026 3:49:49 PM BuiltInLoggingDemo main
+WARNING: Cache miss for key: user_42`,
+      },
+      {
+        caption: 'SLF4J + Logback: needs org.slf4j:slf4j-api and ch.qos.logback:logback-classic on the class path (default format, no logback.xml)',
+        code: `import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-class OrderService {
+public class OrderService {
     private static final Logger logger = LoggerFactory.getLogger(OrderService.class);
 
     void processOrder(String orderId) {
@@ -373,16 +377,15 @@ class OrderService {
         try {
             // ... order logic ...
         } catch (Exception e) {
-            logger.error("Failed to process order {}", orderId, e);
+            logger.error("Failed to process order {}", orderId, e); // exception last: the stack trace is logged
         }
     }
-}`,
-        output: `Sep 21, 2026 10:02:11 AM BuiltInLoggingDemo main
-INFO: Application starting
-Sep 21, 2026 10:02:11 AM BuiltInLoggingDemo main
-WARNING: Cache miss for key: user_42
 
-10:02:11.412 [main] INFO  OrderService - Processing order ORD-1001`,
+    public static void main(String[] args) {
+        new OrderService().processOrder("ORD-1001");
+    }
+}`,
+        output: `15:49:56.771 [main] INFO OrderService -- Processing order ORD-1001`,
       },
     ],
     commonMistakes: [

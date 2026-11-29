@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { renderLessonContent } from '../src/data/lessons/render.js'
+import { renderLessonContent, blockLanguage } from '../src/data/lessons/render.js'
 import { SAMPLE_LESSONS } from '../src/data/codelabDefaults.js'
 import { JAVA_LESSON_CONTENT, JAVA_PRACTICE } from '../src/data/java/index.js'
 import { TUTORIALS_BY_COURSE, TUTORIAL_PRACTICE } from '../src/data/tutorials/index.js'
@@ -83,3 +83,49 @@ test('see-also links in real lessons point at existing lessons', () => {
     }
   }
 })
+
+test('code blocks are labelled by what they contain', () => {
+  const lines = (...rows) => rows.join('\n')
+  const cases = [
+    // prose and notes are not YAML
+    [lines('(1) Unit test: plain JUnit Jupiter + AssertJ, no annotation.', '    Dependency: spring-boot-starter-test.', '(2) Web slice: @WebMvcTest with MockMvcTester.'), 'Java', 'Text'],
+    [lines('Decision: keep a modular monolith and extract at most one service.', '', '- catalogue: candidate for extraction later. It has 50x the read load and could scale', '  separately, but caching solves that today.'), 'Java', 'Text'],
+    [lines('Modules: catalogue, enrolment, payments, certificates', 'Team: 6 developers, one deployment pipeline', '', 'Decision:', 'TODO'), 'Java', 'Text'],
+    [lines('shop/', '├── orders/', '│   └── OrderService.java', '└── inventory/'), 'Java', 'Text'],
+    // YAML keys that start with a keyword, and trailing comments
+    [lines('spring:', '  task:', '    execution:', '      shutdown:', '        await-termination: true', '        await-termination-period: 30s'), 'Java', 'YAML'],
+    [lines('app:', '  jwt:', '    public-key: classpath:public.pem', '    private-key: classpath:private.pem'), 'Java', 'YAML'],
+    [lines('jobs:', '  deploy:', '    environment: production          # requires reviewer approval in repository settings', '    steps:',
+      '      - name: Deploy', '        env:', '          KUBECONFIG_DATA: x', '        run: |', '          kubectl rollout status deployment/shop'), 'Java', 'YAML + Terminal'],
+    // YAML next to code still names YAML
+    [lines('# application.yml', 'spring:', '  flyway:', '    enabled: true', '', '@Configuration', 'class FlywayConfig {}'), 'Java', 'YAML + Java'],
+    // terminal-only blocks
+    [lines('java -version', 'javac -version', 'echo $JAVA_HOME', 'which java'), 'Java', 'Terminal'],
+    [lines('./mvnw -v', 'mvnw.cmd test'), 'Java', 'Terminal'],
+    [lines('python -m venv .venv', '.venv\\Scripts\\activate', 'pip install fastapi', 'deactivate'), 'Python', 'Terminal'],
+    [lines('curl -s -u client:secret \\', '  -d grant_type=client_credentials \\', '  http://localhost:9000/oauth2/token'), 'Java', 'Terminal'],
+    // ordinary code keeps the course language
+    [lines('public class Hello {', '    public static void main(String[] args) {', '        System.out.println("hi");', '    }', '}'), 'Java', 'Java'],
+    [lines('class Item(BaseModel):', '    name: str', '    price: float', '    tags: list[str] = []'), 'Python', 'Python'],
+    [lines('try:', '    value = int(text)', 'except ValueError:', '    value = 0'), 'Python', 'Python'],
+    [lines('<dependency>', '  <groupId>org.springframework.boot</groupId>', '</dependency>', '', '@RestController', 'class Api {}'), 'Java', 'XML + Java'],
+  ]
+  for (const [code, fallback, expected] of cases) assert.equal(blockLanguage(code, fallback), expected, code.split('\n')[0])
+})
+
+test('an example note renders below the output, not inside it', () => {
+  const html = renderLessonContent({ ...base, examples: [{ code: 'x', output: 'printed', note: 'Recorded on JDK 17.' }] }, 'Tutorial', 'Java')
+  const output = html.slice(html.indexOf('>Output<'), html.indexOf('Recorded on JDK 17.'))
+  assert.ok(output.includes('printed') && output.includes('</pre>'), 'note comes after the output block')
+  assert.ok(!/<pre[^>]*>[^<]*<code[^>]*>[^<]*Recorded/.test(html), 'note is not inside a code block')
+})
+
+test('a comment-only starter takes the language of its solution', () => {
+  const html = renderLessonContent({
+    ...base,
+    exercise: { prompt: 'p', starterCode: '# TODO: print the java and javac versions', solution: 'java -version\njavac -version' },
+  }, 'Tutorial', 'Java')
+  assert.ok(html.includes('Terminal · starter code'))
+  assert.ok(!html.includes('Java · starter code'))
+})
+

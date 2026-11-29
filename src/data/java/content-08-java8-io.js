@@ -478,11 +478,11 @@ Exists after delete: false`,
     sections: [
       {
         heading: 'The Serializable Marker Interface',
-        body: `<code>java.io.Serializable</code> declares no methods at all — it is a "marker interface" that simply tells the JVM this class is allowed to be serialized. If an object's class (or any superclass, for non-static fields) does not implement Serializable, attempting to serialize it throws a <code>NotSerializableException</code> at runtime. Every field referenced by the object must itself be serializable (or null), including nested objects.`,
+        body: `<code>java.io.Serializable</code> declares no methods at all — it is a "marker interface" that simply tells the JVM this class is allowed to be serialized. If the object's class does not implement Serializable, writing it throws a <code>NotSerializableException</code> at runtime, and every object reachable through its non-transient fields must be serializable too (or null). A superclass does not have to be serializable: its fields are simply not saved, and when the object is read back the JVM runs that superclass's no-argument constructor to initialise them, so such a superclass must have an accessible no-argument constructor.`,
       },
       {
         heading: 'Excluding Fields with transient',
-        body: `The <code>transient</code> keyword marks a field that should be skipped during serialization — useful for sensitive data (like passwords), derived/cacheable values that can be recomputed, or fields holding non-serializable resources (like open sockets or threads). Transient fields are written out as their type's default value (0, false, or null) when the object is deserialized.`,
+        body: `The <code>transient</code> keyword marks a field that should be skipped during serialization — useful for sensitive data (like passwords), derived/cacheable values that can be recomputed, or fields holding non-serializable resources (like open sockets or threads). Transient fields are not written at all; after deserialization they hold their type's default value (0, false, or null). The transient lesson covers this in depth.`,
       },
       {
         heading: 'serialVersionUID and Version Control',
@@ -495,38 +495,56 @@ Exists after delete: false`,
     ],
     examples: [
       {
-        caption: 'Serializing and deserializing an object with a transient field',
+        caption: 'Saving a whole object graph: no constructor on read, shared references kept',
         code: `import java.io.*;
 
-class Employee implements Serializable {
+class Address implements Serializable {
     private static final long serialVersionUID = 1L;
+    String city;
 
+    Address(String city) {
+        this.city = city;
+    }
+}
+
+class Customer implements Serializable {
+    private static final long serialVersionUID = 1L;
     String name;
-    transient String password; // excluded from serialization
+    Address home;
+    Address billing;
 
-    Employee(String name, String password) {
+    Customer(String name, Address home, Address billing) {
         this.name = name;
-        this.password = password;
+        this.home = home;
+        this.billing = billing;
+        System.out.println("Constructor called for " + name);
     }
 }
 
 public class SerializationDemo {
     public static void main(String[] args) throws IOException, ClassNotFoundException {
-        Employee emp = new Employee("Asha", "secret123");
+        Address pune = new Address("Pune");
+        Customer original = new Customer("Asha", pune, pune); // both fields point to one Address
 
-        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("emp.ser"))) {
-            out.writeObject(emp);
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(original); // writes the whole object graph
         }
 
-        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream("emp.ser"))) {
-            Employee restored = (Employee) in.readObject();
-            System.out.println("Name: " + restored.name);
-            System.out.println("Password: " + restored.password);
+        Customer copy;
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            copy = (Customer) in.readObject(); // no constructor call
         }
+
+        System.out.println("Restored: " + copy.name + " from " + copy.home.city);
+        System.out.println("Same object as the original? " + (copy == original));
+        System.out.println("home and billing still one shared Address? " + (copy.home == copy.billing));
     }
 }`,
-        output: `Name: Asha
-Password: null`,
+        output: `Constructor called for Asha
+Restored: Asha from Pune
+Same object as the original? false
+home and billing still one shared Address? true`,
       },
     ],
     commonMistakes: [

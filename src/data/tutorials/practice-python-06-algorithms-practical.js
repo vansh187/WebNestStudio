@@ -94,11 +94,13 @@ print(bisect_left([10, 20, 30, 40], 25))`,
 
   'sorting-algorithms': {
     whyItMatters: `In real code you call <code>sorted()</code>, which is fast and well tested. The classic sorting algorithms are studied because they are the clearest way to learn how to analyse the cost of code, and because interviewers use them to see how you reason about loops and comparisons. Knowing that Python's sort is stable also explains how sorting by several fields works.`,
+    complexityLabel: 'Algorithm',
     complexity: [
-      { operation: 'Bubble, selection and insertion sort', average: 'O(n²)', worst: 'O(n²)' },
-      { operation: 'Merge sort and heap sort', average: 'O(n log n)', worst: 'O(n log n)' },
-      { operation: 'Quick sort', average: 'O(n log n)', worst: 'O(n²)' },
-      { operation: 'Timsort (<code>sorted</code>, <code>list.sort</code>)', average: 'O(n log n)', worst: 'O(n log n)' },
+      { operation: 'Bubble sort (with early exit) and insertion sort', best: 'O(n)', average: 'O(n²)', worst: 'O(n²)' },
+      { operation: 'Selection sort', best: 'O(n²)', average: 'O(n²)', worst: 'O(n²)' },
+      { operation: 'Merge sort and heap sort', best: 'O(n log n)', average: 'O(n log n)', worst: 'O(n log n)' },
+      { operation: 'Quick sort', best: 'O(n log n)', average: 'O(n log n)', worst: 'O(n²)' },
+      { operation: 'Timsort (<code>sorted</code>, <code>list.sort</code>)', best: 'O(n)', average: 'O(n log n)', worst: 'O(n log n)' },
     ],
     exercise: {
       prompt: `Implement bubble sort as a function that returns a new sorted list. Then, using the built-in <code>sorted</code>, print the names of the people ordered by age and, for equal ages, by name.

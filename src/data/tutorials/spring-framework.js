@@ -507,7 +507,7 @@ Spring exposes several ways to hook into this lifecycle: the <code>@PostConstruc
       },
       {
         heading: 'InitializingBean and DisposableBean',
-        body: `Implementing <code>InitializingBean</code> requires overriding <code>afterPropertiesSet()</code>, called at the same point in the lifecycle as @PostConstruct. Implementing <code>DisposableBean</code> requires overriding <code>destroy()</code>, called at the same point as @PreDestroy. These interfaces tie the class directly to Spring's API, which is why @PostConstruct/@PreDestroy are generally preferred in modern code — but the interface approach avoids any dependency on annotation processing and can be marginally faster since Spring checks the interface directly instead of scanning for annotations.`,
+        body: `Implementing <code>InitializingBean</code> requires overriding <code>afterPropertiesSet()</code>, called at the same point in the lifecycle as @PostConstruct. Implementing <code>DisposableBean</code> requires overriding <code>destroy()</code>, called at the same point as @PreDestroy. These interfaces tie the class directly to Spring's API, which is why @PostConstruct/@PreDestroy are generally preferred in modern code. A third option needs nothing from Spring inside the class: <code>@Bean(initMethod = "openPool", destroyMethod = "closePool")</code> names ordinary methods, which suits classes you cannot change, such as library types. For <code>@Bean</code> methods Spring also infers a destroy method automatically when the class has a public <code>close()</code> or <code>shutdown()</code> method.`,
         list: [
           '<code>@PostConstruct</code> / <code>@PreDestroy</code> — annotation-based, framework-agnostic, the common modern choice.',
           '<code>InitializingBean.afterPropertiesSet()</code> / <code>DisposableBean.destroy()</code> — interface-based, tightly coupled to Spring.',
@@ -682,6 +682,7 @@ This is built around three pieces: an event class extending <code>ApplicationEve
           '<code>@EventListener</code> on a method — modern, concise, supports conditional matching via SpEL (<code>condition = "..."</code>).',
           '<code>ApplicationListener&lt;MyEvent&gt;</code> implemented on a bean — the original, interface-based approach.',
           'Custom events since Spring 4.2 no longer need to extend ApplicationEvent — any object can be published and listened for.',
+          '<code>@TransactionalEventListener</code> runs a listener only after the surrounding transaction commits (or at another chosen phase), so it never acts on data that is later rolled back.',
         ],
       },
       {
@@ -692,7 +693,9 @@ This is built around three pieces: an event class extending <code>ApplicationEve
     examples: [
       {
         caption: 'Publishing a custom OrderPlacedEvent and reacting to it with @EventListener',
-        code: `import org.springframework.context.ApplicationEventPublisher;
+        code: `package com.webnest.events;   // must match the @ComponentScan base package below
+
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.annotation.ComponentScan;
@@ -778,6 +781,11 @@ Rather than writing separate code paths for "a file on disk" versus "a file bund
       },
     ],
     examples: [
+      {
+        caption: 'The file the next example reads: src/main/resources/greeting.txt',
+        language: 'Text',
+        code: `Hello from a Spring Resource!`,
+      },
       {
         caption: 'Reading a classpath resource injected with @Value',
         code: `import org.springframework.beans.factory.annotation.Value;
@@ -911,87 +919,119 @@ GET /api/orders/ORD-5 (after POST) -> "Order ORD-5 created for Asha"`,
 
   validation: {
     title: 'Validation in Spring',
-    intro: `Accepting user input safely means checking it before it reaches business logic — verifying required fields are present, numbers fall within acceptable ranges, and formats (like email addresses) are correct. Spring integrates tightly with the Bean Validation specification (Jakarta Validation, implemented by Hibernate Validator) so that these rules can be declared directly on a model class using annotations, instead of being scattered through hand-written if-checks.
+    intro: `Bean Validation (the Jakarta Validation specification, implemented by Hibernate Validator) lets you declare rules such as <code>@NotBlank</code> and <code>@Min</code> on fields and method parameters instead of writing if-checks. Spring Framework uses it in two places: in Spring MVC, where <code>@Valid</code> on a controller argument checks incoming request data, and in the core container, where any Spring bean can have its method arguments and return values checked.
 
-By annotating a request model's fields with constraints like <code>@NotNull</code> and <code>@Size</code>, then marking the controller method's parameter with <code>@Valid</code>, Spring automatically validates the incoming data before your handler method body even runs, and collects any violations into a <code>BindingResult</code> object your method can inspect.`,
+This lesson is about the container side: the <code>Validator</code> bean, method validation with <code>@Validated</code>, validation groups and custom constraints. These work in services, scheduled jobs and message listeners as well as in web code. How a REST API turns validation failures into HTTP error responses is covered in the Spring Boot validation lesson.`,
     sections: [
       {
         heading: 'Common Bean Validation Constraints',
-        body: `These annotations live on the fields of a model/DTO class and describe the rules that field's value must satisfy.`,
+        body: `Constraints are annotations from <code>jakarta.validation.constraints</code>. They go on fields, record components, method parameters and return values.`,
         list: [
-          '<code>@NotNull</code> — the value must not be null (but an empty string or empty collection is still allowed).',
-          '<code>@NotBlank</code> — for Strings specifically: must not be null and must contain at least one non-whitespace character.',
-          '<code>@Size(min=, max=)</code> — restricts the length of a String or the size of a collection.',
-          '<code>@Min</code> / <code>@Max</code> — restricts a numeric value to a range.',
-          '<code>@Email</code> — validates that a String is a syntactically well-formed email address.',
+          '<code>@NotNull</code> — not null (an empty string still passes); <code>@NotBlank</code> — a String with at least one non-whitespace character; <code>@NotEmpty</code> — a non-empty String, collection or array.',
+          '<code>@Size(min, max)</code> — length of a String or size of a collection; <code>@Min</code> / <code>@Max</code> / <code>@Positive</code> — numeric bounds.',
+          '<code>@Email</code>, <code>@Pattern(regexp = ...)</code>, <code>@Past</code> / <code>@Future</code> — formats and dates.',
+          '<code>@Valid</code> — not a rule itself: it tells the validator to go inside an object and check its own constraints.',
         ],
       },
       {
-        heading: 'Triggering Validation with @Valid',
-        body: `Placing <code>@Valid</code> before a <code>@RequestBody</code> parameter in a controller method tells Spring to run Bean Validation on the deserialized object before the method executes. If a <code>BindingResult</code> parameter immediately follows the validated parameter in the method signature, Spring captures any violations into it instead of throwing an exception, letting your code decide how to respond (e.g. return a 400 with details). Without a BindingResult parameter, a failed validation instead throws a <code>MethodArgumentNotValidException</code>, which by default Spring MVC turns into an HTTP 400 response automatically.`,
+        heading: 'The Validator Bean',
+        body: `<code>LocalValidatorFactoryBean</code> is Spring's bridge to the Bean Validation provider. Declare it as a bean (Spring Boot does this for you when <code>spring-boot-starter-validation</code> is present) and inject <code>jakarta.validation.Validator</code> wherever you need to check an object programmatically: <code>validator.validate(order)</code> returns a set of <code>ConstraintViolation</code> objects, empty when everything is valid. Because Spring creates the validators, a custom constraint validator can have Spring beans injected into it, for example a repository to check that a code exists.`,
       },
       {
-        heading: 'Inspecting BindingResult',
-        body: `<code>BindingResult</code> exposes <code>hasErrors()</code> to check if any constraint was violated, and <code>getFieldErrors()</code> or <code>getAllErrors()</code> to retrieve the specific violations, each of which reports the offending field name and the associated message. This makes it possible to build a precise, field-by-field error response rather than a single generic failure message.`,
+        heading: 'Method Validation on Any Bean with @Validated',
+        body: `Register a <code>MethodValidationPostProcessor</code> (Boot again does it automatically) and annotate a class with Spring's <code>@Validated</code>. Spring then wraps the bean in a proxy that checks the constraints on every public method call before the method runs, and on its return value afterwards. A failure throws <code>jakarta.validation.ConstraintViolationException</code> listing every violation. Put <code>@Valid</code> on an object parameter to check that object's fields too.`,
+        list: [
+          'Validation happens in the proxy, so a call from one method of the bean to another (self-invocation) is not validated.',
+          'Violation paths use parameter names only if the code is compiled with <code>-parameters</code> (Spring Boot\'s build does this); otherwise they read <code>arg0</code>, <code>arg1</code>.',
+          'This is the same mechanism that validates <code>@RequestParam</code> and <code>@PathVariable</code> constraints in Spring MVC since Spring Framework 6.1.',
+        ],
+      },
+      {
+        heading: 'Validation Groups',
+        body: `Sometimes a rule applies only in one situation: an id must be null when an order is created but present when it is updated. Declare marker interfaces such as <code>interface OnCreate {}</code> and <code>interface OnUpdate {}</code>, assign constraints to them with <code>@NotNull(groups = OnUpdate.class)</code>, and choose which groups to check with <code>@Validated(OnUpdate.class)</code> on the method or class, or <code>validator.validate(order, OnUpdate.class)</code>. Constraints without a group belong to the <code>Default</code> group, which is not checked when you ask for a specific group unless you include it.`,
+      },
+      {
+        heading: 'Custom Constraints',
+        body: `When no built-in annotation fits, write one: an annotation marked <code>@Constraint(validatedBy = PinCodeValidator.class)</code> with <code>message</code>, <code>groups</code> and <code>payload</code> elements, and a class implementing <code>ConstraintValidator&lt;PinCode, String&gt;</code> whose <code>isValid</code> method returns true or false. Return true for null and combine with <code>@NotNull</code> when the value is required, so each annotation checks one thing.`,
       },
     ],
     examples: [
       {
-        caption: 'Validating a request body with @Valid and reporting field errors via BindingResult',
-        code: `import jakarta.validation.Valid;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Min;
-import org.springframework.validation.BindingResult;
-import org.springframework.validation.FieldError;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+        caption: 'Method validation on a service with @Validated (Spring Framework 7.0.9 + Hibernate Validator 9, compiled with -parameters)',
+        code: `package com.webnest.validation;
 
-import java.util.List;
-import java.util.stream.Collectors;
+import jakarta.validation.ConstraintViolationException;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
+import org.springframework.context.annotation.*;
+import org.springframework.stereotype.Service;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
+import org.springframework.validation.beanvalidation.MethodValidationPostProcessor;
 
-class SignupRequest {
-    @NotBlank(message = "name is required")
-    public String name;
+import java.util.Comparator;
 
-    @Email(message = "email must be valid")
-    public String email;
+record Enrollment(@NotBlank String studentEmail, @Min(1) @Max(5) int seats) {}
 
-    @Min(value = 18, message = "must be at least 18")
-    public int age;
-}
-
-@RestController
-class SignupController {
-
-    @PostMapping("/signup")
-    public String signup(@Valid @RequestBody SignupRequest request, BindingResult result) {
-        if (result.hasErrors()) {
-            String errors = result.getFieldErrors().stream()
-                .map(FieldError::getDefaultMessage)
-                .collect(Collectors.joining(", "));
-            return "Validation failed: " + errors;
-        }
-        return "Signed up: " + request.name;
+@Service
+@Validated                              // turns on method validation for this bean
+class EnrollmentService {
+    public String enroll(@Valid Enrollment request, @NotBlank String courseSlug) {
+        return request.studentEmail() + " enrolled in " + courseSlug;
     }
 }
-// POST /signup with {"name":"","email":"not-an-email","age":15}`,
-        output: 'Validation failed: name is required, email must be valid, must be at least 18',
+
+@Configuration
+@ComponentScan
+class AppConfig {
+    @Bean
+    LocalValidatorFactoryBean validator() {
+        return new LocalValidatorFactoryBean();       // Spring's bridge to Hibernate Validator
+    }
+
+    @Bean
+    static MethodValidationPostProcessor methodValidation() {
+        return new MethodValidationPostProcessor();   // proxies @Validated beans
+    }
+}
+
+public class ValidationDemo {
+    public static void main(String[] args) {
+        try (var context = new AnnotationConfigApplicationContext(AppConfig.class)) {
+            EnrollmentService service = context.getBean(EnrollmentService.class);
+            System.out.println(service.enroll(new Enrollment("asha@webnest.in", 2), "spring-framework"));
+            try {
+                service.enroll(new Enrollment("", 9), " ");
+            } catch (ConstraintViolationException e) {
+                e.getConstraintViolations().stream()
+                    .map(v -> v.getPropertyPath() + ": " + v.getMessage())
+                    .sorted(Comparator.naturalOrder())
+                    .forEach(System.out::println);
+            }
+        }
+    }
+}`,
+        output: `asha@webnest.in enrolled in spring-framework
+enroll.courseSlug: must not be blank
+enroll.request.seats: must be less than or equal to 5
+enroll.request.studentEmail: must not be blank`,
+        note: 'Compiled without -parameters, the paths read enroll.arg1 and enroll.arg0.seats instead.',
       },
     ],
     commonMistakes: [
-      'Forgetting @Valid entirely — Bean Validation constraint annotations on a model class do nothing on their own unless a controller explicitly triggers validation.',
-      'Placing BindingResult somewhere other than immediately after the validated @RequestBody/@ModelAttribute parameter — Spring only recognizes it if it directly follows the validated argument.',
-      'Confusing @NotNull with @NotBlank on a String field — @NotNull still allows an empty string ("") to pass, which is rarely what\'s intended for required text input.',
-      'Not handling the case where BindingResult is omitted, then being surprised by an uncaught MethodArgumentNotValidException instead of a controlled error response.',
+      'Adding constraint annotations to method parameters but not @Validated on the class (or no MethodValidationPostProcessor in a plain Spring application), so nothing is ever checked.',
+      'Forgetting @Valid on an object parameter: only constraints on the parameter itself run, and the object\'s fields are never examined.',
+      'Expecting a call from one method of the same bean to another to be validated; only calls through the proxy are.',
+      'Compiling without -parameters and then reading violation paths such as enroll.arg0 instead of enroll.request.',
+      'Using @NotNull where @NotBlank was meant: an empty or whitespace-only String still passes @NotNull.',
     ],
     keyPoints: [
-      'Bean Validation annotations (@NotNull, @NotBlank, @Size, @Email, @Min/@Max) declare constraints directly on model fields.',
-      '@Valid on a controller parameter triggers validation before the handler method body runs.',
-      'A BindingResult parameter placed right after the validated argument captures violations instead of throwing an exception.',
-      'Without BindingResult, a validation failure throws MethodArgumentNotValidException, which Spring MVC maps to an HTTP 400 by default.',
+      'LocalValidatorFactoryBean connects Spring to the Bean Validation provider and lets validators receive Spring beans.',
+      '@Validated on a class plus MethodValidationPostProcessor validates method parameters and return values in any bean.',
+      'Method validation failures throw jakarta.validation.ConstraintViolationException; @Valid cascades into object parameters.',
+      'Validation groups apply different rules to the same class in different situations, such as create and update.',
     ],
+    seeAlso: [{ lessonId: 'lesson_spring_boot_validation', label: 'Spring Boot: validating REST requests and returning field errors as ProblemDetail' }],
   },
 
   'exception-handling': {
@@ -1321,22 +1361,22 @@ RuntimeException: Account frozen, cannot credit
     title: 'Testing Spring Applications',
     intro: `Spring applications benefit from tests at several levels: fast, isolated unit tests that don't touch the framework at all, and integration tests that load some or all of a real Spring ApplicationContext to verify beans wire together and behave correctly end-to-end. The Spring ecosystem — most visibly through Spring Boot's testing support — provides dedicated annotations for each of these levels so you aren't forced to choose only one style.
 
-<code>@SpringBootTest</code> is the most common integration-testing entry point in Spring Boot applications: it boots a real (or near-real) ApplicationContext for the test, letting you autowire actual beans and exercise real wiring. <code>@MockBean</code> complements this by letting you replace a specific bean in that context with a Mockito mock, which is useful for isolating the class under test from a slow or external collaborator (like a payment gateway) while still testing everything else through a genuine Spring context.`,
+<code>@SpringBootTest</code> is the most common integration-testing entry point in Spring Boot applications: it boots a real (or near-real) ApplicationContext for the test, letting you autowire actual beans and exercise real wiring. <code>@MockitoBean</code> (from Spring Framework's test support; it replaced Spring Boot's removed <code>@MockBean</code>) complements this by letting you replace a specific bean in that context with a Mockito mock, which is useful for isolating the class under test from a slow or external collaborator (like a payment gateway) while still testing everything else through a genuine Spring context.`,
     sections: [
       {
         heading: '@SpringBootTest — Full or Sliced Integration Tests',
         body: `Annotating a test class with <code>@SpringBootTest</code> tells Spring Boot's test support to search for a <code>@SpringBootApplication</code>-annotated class and use it to build a full ApplicationContext for the test, exactly as it would for the running application. This is the most realistic form of test, exercising real bean wiring, configuration, and (optionally, via <code>webEnvironment</code>) an actual embedded web server. Because it boots the entire context, it is also the slowest style of test, so it's typically reserved for a smaller number of true end-to-end checks rather than every test case.`,
       },
       {
-        heading: '@MockBean — Replacing a Bean with a Mock',
-        body: `<code>@MockBean</code>, applied to a field inside a test class, tells Spring's test context to replace whatever real bean of that type exists in the ApplicationContext with a Mockito mock for the duration of that test. This lets you test a service class through a genuine Spring context while stubbing out a specific dependency (an external API client, an email sender) so the test doesn't depend on that dependency's real, possibly slow or unreliable, behavior.`,
+        heading: '@MockitoBean — Replacing a Bean with a Mock',
+        body: `<code>@MockitoBean</code> (package <code>org.springframework.test.context.bean.override.mockito</code>), applied to a field inside a test class, tells Spring's test context to replace whatever real bean of that type exists in the ApplicationContext with a Mockito mock for the duration of that test. This lets you test a service class through a genuine Spring context while stubbing out a specific dependency (an external API client, an email sender) so the test doesn't depend on that dependency's real, possibly slow or unreliable, behavior. Spring resets the mock after each test method by default, so stubbing done in one test does not leak into the next. Spring Boot's older <code>@MockBean</code> was deprecated in Boot 3.4 and removed in Boot 4, so tutorials that use it no longer compile on current versions.`,
       },
       {
         heading: 'Working Directly with ApplicationContext in Tests',
         body: `For lower-level verification — confirming that a particular bean exists, is of the expected type, or was wired correctly — tests can inject the <code>ApplicationContext</code> itself and call <code>getBean()</code> directly. This is useful for configuration-focused tests (e.g. verifying a @Profile-guarded bean is or isn't present under a given profile) without needing the full weight of testing actual business logic through the beans.`,
         list: [
           '<code>@SpringBootTest</code> — loads a full ApplicationContext for realistic integration testing (part of the broader Spring ecosystem\'s testing support, most commonly used in Spring Boot projects).',
-          '<code>@MockBean</code> — replaces a real bean in the test context with a Mockito mock.',
+          '<code>@MockitoBean</code> — replaces a real bean in the test context with a Mockito mock (<code>@MockitoSpyBean</code> wraps the real bean in a spy instead).',
           'Plain JUnit + Mockito (no Spring annotations at all) remains the right choice for pure unit tests of a class with manually constructed dependencies.',
           '<code>@DataJpaTest</code>, <code>@WebMvcTest</code>, and other "slice" annotations load only the portion of the context relevant to one layer, for faster, more focused tests.',
         ],
@@ -1344,27 +1384,40 @@ RuntimeException: Account frozen, cannot credit
     ],
     examples: [
       {
-        caption: 'An integration test using @SpringBootTest and @MockBean to isolate an external dependency',
-        code: `import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+        caption: 'An integration test using @SpringBootTest and @MockitoBean to isolate an external dependency (run on Spring Boot 4.1.1)',
+        code: `// src/main/java/com/webnest/shop/CheckoutService.java
+// (the package also contains the @SpringBootApplication class, so @SpringBootTest finds it)
+package com.webnest.shop;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.when;
+import org.springframework.stereotype.Service;
 
 interface PaymentGateway {
     boolean charge(double amount);
 }
 
+@Service
 class CheckoutService {
     private final PaymentGateway paymentGateway;
-    CheckoutService(PaymentGateway paymentGateway) { this.paymentGateway = paymentGateway; }
+
+    CheckoutService(PaymentGateway paymentGateway) {
+        this.paymentGateway = paymentGateway;
+    }
 
     String checkout(double amount) {
         return paymentGateway.charge(amount) ? "Payment successful" : "Payment declined";
     }
 }
+
+// src/test/java/com/webnest/shop/CheckoutServiceTest.java
+package com.webnest.shop;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.when;
 
 @SpringBootTest
 class CheckoutServiceTest {
@@ -1372,28 +1425,34 @@ class CheckoutServiceTest {
     @Autowired
     private CheckoutService checkoutService;
 
-    @MockBean
-    private PaymentGateway paymentGateway; // replaces the real gateway bean with a mock
+    @MockitoBean
+    private PaymentGateway paymentGateway; // a Mockito mock registered as the PaymentGateway bean
 
     @Test
     void checkoutSucceedsWhenGatewayApproves() {
         when(paymentGateway.charge(99.99)).thenReturn(true);
-        String result = checkoutService.checkout(99.99);
-        assertEquals("Payment successful", result);
+        assertEquals("Payment successful", checkoutService.checkout(99.99));
+    }
+
+    @Test
+    void unstubbedMockReturnsFalse() {
+        // mocks are reset after every test, so the stub above does not leak into this one
+        assertEquals("Payment declined", checkoutService.checkout(99.99));
     }
 }`,
-        output: 'Test passes: checkoutService.checkout(99.99) returns "Payment successful" because the mocked PaymentGateway was stubbed to return true, with no real payment network call made.',
+        output: `Tests run: 2, Failures: 0, Errors: 0, Skipped: 0 -- in com.webnest.shop.CheckoutServiceTest`,
       },
     ],
     commonMistakes: [
       'Using @SpringBootTest for every single test class, resulting in a slow test suite that boots a full context repeatedly instead of using faster slice tests (@WebMvcTest, @DataJpaTest) or plain unit tests where appropriate.',
-      'Forgetting that @MockBean replaces the bean for the whole test context, which can hide real integration issues that would only surface with the actual dependency wired in.',
-      'Mixing manual Mockito.mock() creation with @MockBean inconsistently, leading to confusion about which mock instance is actually injected into the Spring context.',
-      'Not resetting or re-stubbing a @MockBean between test methods when its behavior needs to differ per test, causing stale stubbed behavior to leak across tests.',
+      'Forgetting that @MockitoBean replaces the bean for the whole test context, which can hide real integration issues that would only surface with the actual dependency wired in.',
+      'Mixing manual Mockito.mock() creation with @MockitoBean inconsistently: a mock created with Mockito.mock() is not the one Spring injects into the context.',
+      'Copying @MockBean from an older tutorial: it was removed in Spring Boot 4; use @MockitoBean from org.springframework.test.context.bean.override.mockito.',
+      'Stubbing a @MockitoBean in a @BeforeAll or static setup and expecting it to survive: mocks are reset after each test method by default, so stub inside each test or in @BeforeEach.',
     ],
     keyPoints: [
       '@SpringBootTest loads a real (or near-real) ApplicationContext for realistic integration testing, at the cost of slower test execution.',
-      '@MockBean swaps a specific bean in the test context for a Mockito mock, isolating the class under test from a chosen dependency.',
+      '@MockitoBean swaps a specific bean in the test context for a Mockito mock and is reset after every test; the old Spring Boot @MockBean no longer exists in Boot 4.',
       'Slice test annotations (@WebMvcTest, @DataJpaTest) load only the relevant portion of the context for faster, layer-focused tests.',
       'Plain unit tests without any Spring annotations remain appropriate when a class\'s dependencies can be constructed and mocked manually.',
     ],

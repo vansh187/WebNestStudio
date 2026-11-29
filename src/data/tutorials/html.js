@@ -130,7 +130,7 @@ Getting heading hierarchy right matters more than most beginners expect: it dire
     sections: [
       {
         heading: 'The h1–h6 Hierarchy',
-        body: `<code>&lt;h1&gt;</code> represents the most important heading on the page — typically the page's main title — and should generally appear only once per page. <code>&lt;h2&gt;</code> introduces major sections beneath it, <code>&lt;h3&gt;</code> introduces subsections within an <code>&lt;h2&gt;</code>, and so on down to <code>&lt;h6&gt;</code>. The numbers describe nesting depth, not visual size — although browsers do apply a default size that decreases as the number increases, that styling can and should be overridden with CSS rather than by picking a heading level for its default appearance.`,
+        body: `<code>&lt;h1&gt;</code> represents the most important heading on the page — typically the page's main title — and one per page is the widely recommended practice. HTML itself allows several, and search engines handle them, but a single h1 gives the page one clear title for screen-reader users. <code>&lt;h2&gt;</code> introduces major sections beneath it, <code>&lt;h3&gt;</code> introduces subsections within an <code>&lt;h2&gt;</code>, and so on down to <code>&lt;h6&gt;</code>. The numbers describe nesting depth, not visual size — although browsers do apply a default size that decreases as the number increases, that styling can and should be overridden with CSS rather than by picking a heading level for its default appearance.`,
       },
       {
         heading: 'Why Skipping Levels Hurts Accessibility and SEO',
@@ -138,7 +138,7 @@ Getting heading hierarchy right matters more than most beginners expect: it dire
         list: [
           'Never choose a heading level purely because of its default font size — style headings with CSS instead.',
           'Do not skip levels going down (h1 to h3 with no h2) just to reach a desired visual weight.',
-          'Keep exactly one h1 per page representing its primary topic.',
+          'Prefer one h1 per page representing its primary topic; it is a recommendation, not an HTML rule.',
         ],
       },
     ],
@@ -166,7 +166,7 @@ Getting heading hierarchy right matters more than most beginners expect: it dire
     ],
     keyPoints: [
       'Headings (h1–h6) describe document structure and nesting depth, not just visual size.',
-      'Use exactly one h1 per page for the primary topic.',
+      'Prefer one h1 per page for the primary topic (recommended, not required by HTML).',
       'Never skip heading levels — doing so breaks the logical outline for screen readers and SEO.',
       'Control heading appearance with CSS, not by picking a level for its default font size.',
     ],

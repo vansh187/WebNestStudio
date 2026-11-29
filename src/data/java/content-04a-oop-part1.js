@@ -996,7 +996,7 @@ public class PassThisDemo {
         list: [
           '<code>public</code>: visible to the subclass and to everyone else.',
           '<code>protected</code>: visible to subclasses, even in other packages, and to classes in the same package. Use it for members meant for subclasses.',
-          'Default (no modifier): visible only to subclasses in the same package.',
+          'Default (no modifier): visible to every class in the same package, including subclasses there, but not to subclasses in other packages.',
           '<code>private</code>: never visible by name in a subclass. Reach it through a public or protected method of the parent.',
         ],
       },

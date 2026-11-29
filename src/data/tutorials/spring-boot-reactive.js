@@ -69,7 +69,7 @@ user: anonymous
 sum 1..5 = 15`,
       },
       {
-        caption: 'flatMap for async calls, zip for combining, and error handling',
+        caption: 'flatMap for async calls, zip for combining, and error handling (illustrative output: needs your own data and services)',
         code: `Mono<User> findUser(long id) { ... }            // async lookups
 Mono<List<Order>> ordersOf(long userId) { ... }
 Mono<Integer> pointsOf(long userId) { ... }
@@ -93,7 +93,7 @@ dashboard(999) -> error UserNotFoundException
 (slow services) -> error ServiceUnavailableException: Dashboard timed out`,
       },
       {
-        caption: 'Wrapping blocking code safely',
+        caption: 'Wrapping blocking code safely (illustrative output: needs your own data and services)',
         code: `// A legacy blocking library call
 LegacyReport generateBlocking(long id) { ... }        // takes ~1 s, blocks the thread
 
@@ -357,7 +357,7 @@ This lesson covers configuring <code>WebClient</code> in Spring Boot 4, making r
     ],
     examples: [
       {
-        caption: 'Configuring a client and making requests',
+        caption: 'Configuring a client and making requests (illustrative output: needs your own data and services)',
         code: `@Configuration
 public class ClientsConfig {
 
@@ -406,7 +406,7 @@ product(999)        -> Mono errors with ProductNotFoundException
 byCategory("books") -> Flux emits 12 products as they are decoded`,
       },
       {
-        caption: 'Timeouts, retries with back-off, and fallbacks',
+        caption: 'Timeouts, retries with back-off, and fallbacks (illustrative output: needs your own data and services)',
         code: `public Mono<Rates> rates(String base) {
     return client.get().uri("/rates/{base}", base)
         .retrieve()
@@ -421,11 +421,11 @@ byCategory("books") -> Flux emits 12 products as they are decoded`,
 }`,
         output: `attempt 1 -> 503
 attempt 2 (after ~200 ms) -> 503
-attempt 3 (after ~400 ms) -> 200 OK
-(if all attempts fail -> last known rates returned from cache)`,
+attempt 3 (after ~400 ms) -> 200 OK`,
+        note: 'If all attempts fail, the last known rates are returned from the cache.',
       },
       {
-        caption: 'Parallel fan-out from a Spring MVC controller',
+        caption: 'Parallel fan-out from a Spring MVC controller (illustrative timings)',
         code: `@GetMapping("/api/product-page/{id}")
 public ProductPage page(@PathVariable long id) {
     Mono<Product> product = catalog.product(id);
@@ -440,7 +440,7 @@ public ProductPage page(@PathVariable long id) {
 total ≈ 250 ms (in parallel) instead of ≈ 570 ms (sequential)`,
       },
       {
-        caption: 'Consuming a Server-Sent Events stream and testing with MockWebServer',
+        caption: 'Consuming a Server-Sent Events stream and testing with MockWebServer (test dependency: com.squareup.okhttp3:mockwebserver 4.12.x; OkHttp 5 renamed the API to mockwebserver3)',
         code: `public Flux<PriceTick> livePrices(String symbol) {
     return client.get().uri("/api/prices/{s}/stream", symbol)
         .accept(MediaType.TEXT_EVENT_STREAM)
@@ -511,7 +511,7 @@ Spring Data R2DBC offers repositories and a fluent <code>DatabaseClient</code> o
     ],
     examples: [
       {
-        caption: 'Dependencies and configuration',
+        caption: 'Dependencies and configuration (startup lines abridged)',
         code: `<dependency>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-data-r2dbc</artifactId>
@@ -548,7 +548,7 @@ spring:
 Netty started on port 8080 (http)`,
       },
       {
-        caption: 'Entity, repository and custom SQL',
+        caption: 'Entity, repository and custom SQL (illustrative output: needs your own data and services)',
         code: `@Table("courses")
 public record Course(
         @Id Long id,
@@ -575,7 +575,7 @@ courseRepository.findByPriceLessThanOrderByPriceAsc(new BigDecimal("2000"))
 Java - Core`,
       },
       {
-        caption: 'Loading related data explicitly and using DatabaseClient',
+        caption: 'Loading related data explicitly and using DatabaseClient (illustrative output: needs your own data and services)',
         code: `public record Lesson(@Id Long id, Long courseId, String title, int position) {}
 public record CourseWithLessons(Course course, List<Lesson> lessons) {}
 
@@ -600,7 +600,7 @@ public Flux<CourseStat> stats() {
 stats() -> CourseStat[title=Spring Boot, students=1240], CourseStat[title=Java - Core, students=980]`,
       },
       {
-        caption: 'Reactive transactions',
+        caption: 'Reactive transactions (illustrative output: needs your own data and services)',
         code: `@Service
 public class EnrollmentService {
 

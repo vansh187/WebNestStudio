@@ -874,7 +874,7 @@ print(re.sub(r"\\d", "#", "Call 98765"))`,
         question: 'What is the difference between <code>re.match</code> and <code>re.search</code>?',
         options: ['There is none', 'search looks only at the start', 'match looks only at the start of the string; search looks anywhere in it', 'match returns a list'],
         answer: 2,
-        explanation: 'fullmatch requires the whole string to match the pattern.',
+        explanation: 'match only tries at the start of the string, while search scans the whole string for the first place the pattern matches. fullmatch is stricter still: the entire string must match.',
       },
       {
         question: 'Why are patterns written as raw strings, such as <code>r"\\d+"</code>?',
