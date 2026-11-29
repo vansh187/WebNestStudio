@@ -636,267 +636,267 @@
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_spring_framework_overview_and_modules": {
-    "hash": "d3b3fb13c411d060",
+    "hash": "b6ca292c14d7a9d2",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_installing_the_jdk_on_windows_macos_and_linux": {
-    "hash": "5c5211650876a5b3",
+    "hash": "b08b276bb286f48c",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_installing_maven_and_gradle": {
-    "hash": "aaba14d53dbf09e1",
+    "hash": "0b06917826cf3e82",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_setting_up_your_ide_for_spring": {
-    "hash": "1abfc7a3cb45d1d1",
+    "hash": "e90aad6d6cc5b0d2",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_setting_up_a_spring_project": {
-    "hash": "d2a7378b36d5570c",
+    "hash": "dc4f4538c9c14ac4",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_creating_a_project_with_spring_initializr": {
-    "hash": "1ff8bce164b6ebcf",
+    "hash": "738987b7478122f0",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_your_first_spring_application": {
-    "hash": "8fd624a81dddc671",
+    "hash": "5a1d7ff3496fbf29",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_your_first_spring_boot_web_application": {
-    "hash": "35fa75b9726dc97e",
+    "hash": "b2114402e7c32928",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_running_packaging_and_troubleshooting_spring_applications": {
-    "hash": "bc318dab22988a96",
+    "hash": "6f91aca660759d64",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_ioc_and_dependency_injection": {
-    "hash": "ed4e13d960ecb11d",
+    "hash": "202097639e51ac3f",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_beans": {
-    "hash": "0ad98fbeccd5004d",
+    "hash": "0fa60e9583c482f0",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_application_context": {
-    "hash": "23f756fb44411417",
+    "hash": "cb78aa3b3e9f5568",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_component_scanning": {
-    "hash": "c35982819876bcd3",
+    "hash": "5c3d131924d7999c",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_configuration": {
-    "hash": "0afc5e25f67e4e68",
+    "hash": "632f90aa6c10f792",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_bean_lifecycle": {
-    "hash": "5a376f0538fc68ae",
+    "hash": "699c9e0c6265c6bc",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_profiles": {
-    "hash": "b1a95df288575f15",
+    "hash": "5e73acd3c2e9faae",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_events": {
-    "hash": "9558696817048710",
+    "hash": "97835c762b4aa4b7",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_resource_handling": {
-    "hash": "538cdca8a1eb8ee8",
+    "hash": "4828f25d8be89476",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_spring_mvc": {
-    "hash": "24499e0648721dfb",
+    "hash": "18e374e3b6d8a5f6",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_validation": {
-    "hash": "969a4a198c5c56ec",
+    "hash": "2edd7c83a0572fb7",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_exception_handling": {
-    "hash": "9ccd3f4a0cfbb595",
+    "hash": "69cdca8736cc00de",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_aop": {
-    "hash": "66c09de46e3d6dd7",
+    "hash": "e622d24b80bb4a0b",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_spring_data_fundamentals": {
-    "hash": "80984f629c376f31",
+    "hash": "7dc94becf16c44ef",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_transactions": {
-    "hash": "18f5821fa2e26234",
+    "hash": "bff95e3e76c333f2",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_testing": {
-    "hash": "146555ec1165cb8e",
+    "hash": "74dfa7aeee99e196",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_framework_spring_reactive_programming_overview": {
-    "hash": "4f3af65fb06e3eec",
+    "hash": "990bd1361190d646",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_spring_vs_spring_boot_vs_spring_mvc": {
-    "hash": "927f262ddb823270",
+    "hash": "bc574b2581b7a97f",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_project_setup": {
-    "hash": "cab72cd5063cc67f",
+    "hash": "008ee2905cfb8cb3",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_what_is_new_in_spring_boot_4": {
-    "hash": "59a8ac11a61bede9",
+    "hash": "31857319f9f6cf7b",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_dependency_management_and_the_starter_parent": {
-    "hash": "7dadf356000ad7c3",
+    "hash": "e45421dedc87cf56",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_starters": {
-    "hash": "657f700e455bd352",
+    "hash": "8f8801a25895b616",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_spring_boot_annotations_reference": {
-    "hash": "e8cd8ed21105eb3f",
+    "hash": "e864acc6c1ed6b94",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_auto_configuration": {
-    "hash": "17dc91404827934c",
+    "hash": "773b8e47b50f9c0c",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_configuration_properties": {
-    "hash": "ce7cf4664c6d4f9d",
+    "hash": "f713ee991786463a",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_application_properties_and_common_settings": {
-    "hash": "4da19916e2a02d01",
+    "hash": "920cab01fe47d0a0",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_profiles": {
-    "hash": "c66b0168a4e97b49",
+    "hash": "46bcac78098f4330",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_spring_boot_devtools": {
-    "hash": "68575cdfa55950b2",
+    "hash": "45656dbcfa515812",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_application_startup_runners_and_lifecycle_events": {
-    "hash": "f20677a98267ab59",
+    "hash": "9122596bc660b8ea",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_multi_module_projects": {
-    "hash": "def2a5b5a6ea9fb0",
+    "hash": "8eead26109c34947",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_packaging_and_deployment_jar_war_and_external_tomcat": {
-    "hash": "bfbdd9153bc8f898",
+    "hash": "7344fe52dfa51c1f",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_creating_a_custom_starter": {
-    "hash": "4b1c5a709ec9736b",
+    "hash": "c6e185883c1c8b45",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_aspect_oriented_programming_aop_with_spring_boot": {
-    "hash": "d2037f02166d00bf",
+    "hash": "68cd53bdae2e5eec",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_aop_advice_types_before_after_around_after_returning_and_after_throwing": {
-    "hash": "d721b57ba5f1a829",
+    "hash": "8e8bec18fecc30bc",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_rest_apis": {
-    "hash": "3f840022deeda357",
+    "hash": "543e23788369f47b",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_request_mapping_and_parameters": {
-    "hash": "8b88836021d8e023",
+    "hash": "fc5119eaa6b5641e",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_dtos": {
-    "hash": "649979aeb60d0d16",
+    "hash": "10db89f83ac3610f",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_json_with_jackson_3": {
-    "hash": "3dd0eda32d588b5e",
+    "hash": "4f55e114f28ed91e",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_validation": {
-    "hash": "47f91a6297ea1eea",
+    "hash": "576fceb410f9de09",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_exception_handling": {
-    "hash": "717bfcd5c752abd1",
+    "hash": "a5eef934db4280e5",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_file_upload_and_download": {
-    "hash": "10f161c060a59eab",
+    "hash": "1902173d21a3c18c",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_api_versioning": {
-    "hash": "d6558fd9e511430d",
+    "hash": "6b189a59fd5f3f5a",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_filters_and_interceptors": {
-    "hash": "299f91cf1ad3f62b",
+    "hash": "0fb6068e0ed763d5",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_content_negotiation_json_and_xml": {
-    "hash": "15766d0be2daba7e",
+    "hash": "fd4e32961e8edbe9",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_filtering_api_responses_static_and_dynamic": {
-    "hash": "da2630619cc81928",
+    "hash": "287af0f0bd29ad3a",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_internationalization_i18n": {
-    "hash": "ee23852b911406aa",
+    "hash": "1670c1aea44fe792",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_spring_hateoas": {
-    "hash": "9d478f7a9d09005e",
+    "hash": "65e6c3bab8b71241",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_openapi": {
-    "hash": "cfbf0032868c0060",
+    "hash": "6e55d8d7675f696e",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_server_side_rendering_with_thymeleaf": {
-    "hash": "06f2f20eba0cfa1a",
+    "hash": "d77d8096bb70ab24",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_rest_api_best_practices_and_the_richardson_maturity_model": {
-    "hash": "4af91c7e9c6d7b95",
+    "hash": "8105d7e02eb063b6",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_restclient": {
-    "hash": "54b80d06ed51c872",
+    "hash": "fd4c060716b4d45e",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_http_service_clients_with_httpexchange": {
-    "hash": "cc6225af7e462edb",
+    "hash": "b29e28240add0100",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_spring_data_jpa": {
-    "hash": "110973b89944135e",
+    "hash": "e49a9922951df249",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_h2_database_and_a_complete_crud_application": {
-    "hash": "e0f5e2f87c0c740c",
+    "hash": "18949023d57d2dfd",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_connecting_to_postgresql_and_mysql": {
-    "hash": "61e4d2f1e769d72e",
+    "hash": "7f65c94fe191435c",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_hibernate": {
-    "hash": "93c1b31d49f551ea",
+    "hash": "fb5970b1af0fa167",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_entity_relationships_in_depth": {
-    "hash": "12945650cd72b2e5",
+    "hash": "523bd995c4363800",
     "lastmod": "2026-11-29"
   },
   "lesson_spring_boot_custom_queries_and_projections": {
