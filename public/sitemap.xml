@@ -297,7 +297,7 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_advanced_java_mockito_and_testing_spring_applications</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2781,7 +2781,7 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_spring_boot_ci_cd_with_github_actions</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2913,7 +2913,7 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_spring_boot_graphql_with_spring_boot</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -3495,13 +3495,13 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_spring_framework_your_first_spring_application</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/lessons/lesson_spring_framework_your_first_spring_boot_web_application</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -3527,6 +3527,11 @@
   </url>
   <url>
     <loc>https://www.webneststudio.co.in/learn/spring-framework</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.webneststudio.co.in/our-story</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

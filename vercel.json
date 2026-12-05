@@ -33,11 +33,6 @@
       "permanent": true
     },
     {
-      "source": "/our-story",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
       "source": "/downloads/:file(WebNestStudio-v[^/]*\\.apk)",
       "destination": "https://play.google.com/store/apps/details?id=com.webneststudio.app",
       "permanent": false

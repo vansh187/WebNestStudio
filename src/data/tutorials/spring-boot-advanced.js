@@ -470,8 +470,8 @@ public record EnrollInput(String courseSlug, String studentEmail) {}`,
 }
 
 {"data":{"courses":[
-  {"title":"Spring Boot","instructor":{"name":"Vansh"},"lessons":[{"title":"Spring vs Spring Boot vs Spring MVC"},{"title":"Spring Boot Project Setup"}]},
-  {"title":"Spring Framework","instructor":{"name":"Vansh"},"lessons":[...]}]}}
+  {"title":"Spring Boot","instructor":{"name":"Aarav"},"lessons":[{"title":"Spring vs Spring Boot vs Spring MVC"},{"title":"Spring Boot Project Setup"}]},
+  {"title":"Spring Framework","instructor":{"name":"Aarav"},"lessons":[...]}]}}
 
 SQL executed: 1 query for courses, 1 query for all instructors, 1 per course for lessons (only because lessons were requested)`,
       },

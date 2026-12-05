@@ -7,7 +7,6 @@ import ChatWidget from './aiBuilder/ChatWidget'
 import ErrorBoundary from './ErrorBoundary'
 import { useStructuredData, SITE_NAME, SITE_URL } from '../hooks/useSeo'
 import { COMPANY, CONTACT } from '../data/site'
-import { AUTHOR_PAGE_PATH, FOUNDER } from '../data/authors'
 
 // Organization schema mounted once for every public page (Layout persists across
 // route changes) - gives Google/AI answer engines a canonical entity to attach
@@ -28,7 +27,6 @@ const ORGANIZATION_SCHEMA = {
   description: `${SITE_NAME} is a web and AI software development company in ${COMPANY.location}, building websites, AI features and custom software.`,
   address: { '@type': 'PostalAddress', addressLocality: COMPANY.locality, addressRegion: COMPANY.region, addressCountry: COMPANY.countryCode },
   areaServed: [{ '@type': 'City', name: 'Gurugram' }, { '@type': 'Place', name: 'Delhi NCR' }, { '@type': 'Country', name: 'India' }],
-  founder: { '@type': 'Person', name: FOUNDER.name, jobTitle: FOUNDER.role, url: `${SITE_URL}${AUTHOR_PAGE_PATH}` },
   // Verified official profiles only.
   sameAs: [CONTACT.instagramHref, CONTACT.linkedinHref, CONTACT.youtubeHref],
 }

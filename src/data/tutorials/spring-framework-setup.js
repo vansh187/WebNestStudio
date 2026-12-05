@@ -662,13 +662,13 @@ public class Main {
     public static void main(String[] args) {
         try (var context = new AnnotationConfigApplicationContext(AppConfig.class)) {
             GreetingPrinter printer = context.getBean(GreetingPrinter.class);
-            printer.printFor("Vansh");
+            printer.printFor("Aarav");
             System.out.println("Beans in the container: "
                     + String.join(", ", context.getBeanDefinitionNames()));
         }
     }
 }`,
-        output: `Hello, Vansh! Welcome to Spring.
+        output: `Hello, Aarav! Welcome to Spring.
 Beans in the container: org.springframework.context.annotation.internalConfigurationAnnotationProcessor, org.springframework.context.annotation.internalAutowiredAnnotationProcessor, org.springframework.context.event.internalEventListenerProcessor, org.springframework.context.event.internalEventListenerFactory, appConfig, greetingPrinter, messageService`,
       },
     ],
@@ -763,11 +763,11 @@ INFO ... [hello] com.webnest.hello.HelloApplication : Started HelloApplication i
       {
         caption: 'Calling the running application with curl',
         code: `curl http://localhost:8080/hello
-curl "http://localhost:8080/hello?name=Vansh"
+curl "http://localhost:8080/hello?name=Aarav"
 curl http://localhost:8080/actuator/health
 curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/nope`,
         output: `Hello, World!
-Hello, Vansh!
+Hello, Aarav!
 {"groups":["liveness","readiness"],"status":"UP"}
 404`,
       },
