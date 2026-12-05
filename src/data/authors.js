@@ -7,11 +7,9 @@ export const TEAM_AUTHOR = {
   tagline: 'Practical lessons from developers working with Java, Python, React, databases and production systems.',
 }
 
-export const FOUNDER = {
-  name: 'Vansh Duggal',
-  role: 'Founder, WebNest Studio',
+// The studio, not a named person, is shown as the team lead (privacy decision, Dec 2026).
+export const STUDIO_LEAD = {
+  name: 'WebNest Studio',
   focus: 'Full-stack & software engineering',
-  bio: 'Vansh founded WebNest Studio, an IT consultancy that builds websites, AI integrations and full-stack software with React, Java, Python and Spring Boot. He leads the engineering team that writes and maintains the WebNest Learn tutorials.',
-  // TODO(owner): replace with Vansh's personal LinkedIn profile URL; until then the company page is linked.
   linkedinHref: CONTACT.linkedinHref,
 }

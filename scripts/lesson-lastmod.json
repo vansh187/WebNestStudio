@@ -628,8 +628,8 @@
     "lastmod": "2026-11-30"
   },
   "lesson_advanced_java_mockito_and_testing_spring_applications": {
-    "hash": "699f1c0e812c13f1",
-    "lastmod": "2026-11-30"
+    "hash": "a3715edbff46ef19",
+    "lastmod": "2026-12-05"
   },
   "lesson_advanced_java_packaging_and_deployment_jar_and_war": {
     "hash": "b6390271fb0db9bb",
@@ -660,12 +660,12 @@
     "lastmod": "2026-11-30"
   },
   "lesson_spring_framework_your_first_spring_application": {
-    "hash": "5a1d7ff3496fbf29",
-    "lastmod": "2026-11-29"
+    "hash": "e7f5666d96dcf48a",
+    "lastmod": "2026-12-05"
   },
   "lesson_spring_framework_your_first_spring_boot_web_application": {
-    "hash": "b2114402e7c32928",
-    "lastmod": "2026-11-29"
+    "hash": "555dff783d780503",
+    "lastmod": "2026-12-05"
   },
   "lesson_spring_framework_running_packaging_and_troubleshooting_spring_applications": {
     "hash": "6f91aca660759d64",
@@ -1148,8 +1148,8 @@
     "lastmod": "2026-11-30"
   },
   "lesson_spring_boot_ci_cd_with_github_actions": {
-    "hash": "8043b3ce4aa06968",
-    "lastmod": "2026-11-30"
+    "hash": "8ba7d96b8ad85504",
+    "lastmod": "2026-12-05"
   },
   "lesson_spring_boot_microservices_architecture_with_spring_boot": {
     "hash": "9725231730a7a71d",
@@ -1184,8 +1184,8 @@
     "lastmod": "2026-11-30"
   },
   "lesson_spring_boot_graphql_with_spring_boot": {
-    "hash": "c6908dbfb2303d6c",
-    "lastmod": "2026-11-30"
+    "hash": "57571685dd84ba9d",
+    "lastmod": "2026-12-05"
   },
   "lesson_spring_boot_grpc_with_spring_boot": {
     "hash": "81eb278042117803",

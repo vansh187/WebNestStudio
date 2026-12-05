@@ -105,9 +105,9 @@ export default function VisitingCard({ onClose }) {
             WN
           </span>
           <div className="text-left">
-            <p className="text-sm font-bold leading-tight">Vansh Duggal</p>
+            <p className="text-sm font-bold leading-tight">WebNest Studio</p>
             <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-ink-300">
-              Founder
+              Web &amp; AI Software Development
             </p>
           </div>
         </div>

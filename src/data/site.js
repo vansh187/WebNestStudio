@@ -21,6 +21,7 @@ export const COMPANY = {
 
 export const NAV_LINKS = [
   { label: 'Home', to: '/' },
+  { label: 'Our Story', to: '/our-story' },
   { label: 'Services', to: '/services' },
   { label: 'WebNest AI', to: '/prime', badge: 'New' },
   { label: 'Learn', children: [{ label: 'Courses', to: '/learn' }, { label: 'CodeLab', to: '/codelab' }] },
@@ -36,6 +37,7 @@ export const FOOTER_SECTIONS = [
     links: [
       { label: 'Home', to: '/' },
       { label: 'About Us', to: '/about' },
+      { label: 'Our Story', to: '/our-story' },
       { label: 'Services', to: '/services' },
       { label: 'Work', to: '/portfolio' },
       { label: 'Case Studies', to: '/case-studies' },

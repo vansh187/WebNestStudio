@@ -36,12 +36,12 @@ class StudentServiceTest {
     @Test
     void toppersReturnsOnlyStudentsAboveNinety() {
         when(repo.findByMarksGreaterThan(90))
-            .thenReturn(List.of(new Student(1, "Vansh", 95)));
+            .thenReturn(List.of(new Student(1, "Aarav", 95)));
 
         List<Student> result = service.toppers();
 
         assertEquals(1, result.size());
-        assertEquals("Vansh", result.get(0).getName());
+        assertEquals("Aarav", result.get(0).getName());
         verify(repo, times(1)).findByMarksGreaterThan(90);
     }
 }
@@ -55,11 +55,11 @@ class StudentControllerTest {
 
     @Test
     void getByIdReturns200WithJsonBody() throws Exception {
-        when(service.findById(1)).thenReturn(Optional.of(new Student(1, "Vansh", 95)));
+        when(service.findById(1)).thenReturn(Optional.of(new Student(1, "Aarav", 95)));
 
         mvc.perform(get("/api/students/1"))
            .andExpect(status().isOk())
-           .andExpect(jsonPath("$.name").value("Vansh"));
+           .andExpect(jsonPath("$.name").value("Aarav"));
     }
 
     @Test

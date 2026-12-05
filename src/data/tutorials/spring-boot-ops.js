@@ -1155,7 +1155,7 @@ jobs:
           kubectl --kubeconfig kubeconfig rollout status deployment/webnest-shop --timeout=5m`,
         output: `✓ deploy-staging     (1m 20s)
 ⏸ deploy-production  waiting for approval from @webnest/leads
-✓ deploy-production  (1m 31s) — approved by vansh`,
+✓ deploy-production  (1m 31s) — approved by aarav`,
       },
     ],
     commonMistakes: [

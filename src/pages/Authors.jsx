@@ -1,12 +1,12 @@
-import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { FaLinkedinIn } from 'react-icons/fa'
+import { FiArrowRight } from 'react-icons/fi'
 import BackButton from '../components/coding/BackButton'
 import Breadcrumbs from '../components/Breadcrumbs'
-import { useSeo, useStructuredData, SITE_NAME, SITE_URL } from '../hooks/useSeo'
+import { useSeo, SITE_NAME } from '../hooks/useSeo'
 import { SAMPLE_COURSES } from '../data/codelabDefaults'
-import { AUTHOR_PAGE_PATH, FOUNDER, TEAM_AUTHOR } from '../data/authors'
-import founderPhoto from '../assets/founder-original.jpeg'
+import { AUTHOR_PAGE_PATH, STUDIO_LEAD, TEAM_AUTHOR } from '../data/authors'
+import { COMPANY } from '../data/site'
 
 const EDITORIAL_POINTS = [
   'Each lesson explains one concept, then shows it in code with the output you should expect to see.',
@@ -18,19 +18,10 @@ const EDITORIAL_POINTS = [
 export default function Authors() {
   useSeo({
     title: 'About the Authors - WebNest Studio Engineering Team',
-    description: 'Who writes the WebNest Learn tutorials: the WebNest Studio engineering team, led by founder Vansh Duggal. How lessons are written and how to reach us.',
+    description: 'Who writes the WebNest Learn tutorials: the WebNest Studio engineering team. How lessons are written and how to reach us.',
     path: AUTHOR_PAGE_PATH,
   })
 
-  const personSchema = useMemo(() => ({
-    '@context': 'https://schema.org', '@type': 'Person',
-    name: FOUNDER.name, jobTitle: 'Founder',
-    description: FOUNDER.bio,
-    url: `${SITE_URL}${AUTHOR_PAGE_PATH}`,
-    worksFor: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
-    sameAs: [FOUNDER.linkedinHref],
-  }), [])
-  useStructuredData(personSchema)
 
   return (
     <div className="mx-auto max-w-4xl px-6 py-10 lg:px-8">
@@ -48,24 +39,27 @@ export default function Authors() {
         back end, and SQL databases underneath.
       </p>
 
-      <section className="mt-10 rounded-2xl border border-ink-200 p-6 dark:border-ink-800 sm:flex sm:gap-6">
-        <img
-          src={founderPhoto}
-          alt={`${FOUNDER.name}, founder of ${SITE_NAME}`}
-          width={160}
-          height={160}
-          loading="lazy"
-          className="h-40 w-40 shrink-0 rounded-2xl object-cover object-[center_28%]"
-        />
-        <div className="mt-5 min-w-0 sm:mt-0">
-          <h2 className="font-display text-2xl font-bold text-ink-900 dark:text-white">{FOUNDER.name}</h2>
-          <p className="mt-1 text-sm font-semibold text-gold-600 dark:text-gold-400">{FOUNDER.role} · {FOUNDER.focus}</p>
-          <p className="mt-3 leading-relaxed text-ink-600 dark:text-ink-200">{FOUNDER.bio}</p>
-          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            <a href={FOUNDER.linkedinHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-ink-700 hover:text-gold-500 dark:text-ink-100">
-              <FaLinkedinIn className="h-4 w-4" /> LinkedIn
-            </a>
-          </div>
+      <section aria-labelledby="build-with-us" className="mt-10 rounded-2xl border border-gold-400/30 bg-gold-400/5 p-6 sm:p-8">
+        <h2 id="build-with-us" className="font-display text-2xl font-bold text-ink-900 dark:text-white">Build with us</h2>
+        <p className="mt-3 leading-relaxed text-ink-600 dark:text-ink-200">
+          {SITE_NAME} is a web and AI software development company in {COMPANY.location}. The engineers who write
+          these lessons build websites, AI integrations and full-stack software for clients with the same
+          stack they teach: React on the front end, Java, Spring Boot and Python on the back end, and SQL
+          databases underneath. {COMPANY.serviceArea}
+        </p>
+        <p className="mt-3 leading-relaxed text-ink-600 dark:text-ink-200">
+          Tell {SITE_NAME} what you want to build and we will reply with next steps.
+        </p>
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+          <Link to="/contact" className="inline-flex items-center gap-2 rounded-full bg-gold-400 px-5 py-2.5 font-semibold text-ink-950 transition-transform hover:scale-105">
+            Start a project <FiArrowRight className="h-4 w-4" />
+          </Link>
+          <Link to="/services" className="font-semibold text-gold-600 underline dark:text-gold-400">Our services</Link>
+          <Link to="/portfolio" className="font-semibold text-gold-600 underline dark:text-gold-400">Our work</Link>
+          <Link to="/our-story" className="font-semibold text-gold-600 underline dark:text-gold-400">Our story</Link>
+          <a href={STUDIO_LEAD.linkedinHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-ink-700 hover:text-gold-500 dark:text-ink-100">
+            <FaLinkedinIn className="h-4 w-4" /> LinkedIn
+          </a>
         </div>
       </section>
 

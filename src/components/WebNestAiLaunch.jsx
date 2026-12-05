@@ -135,6 +135,7 @@ function VsCodePanel({ isPrime }) {
       </div>
 
       {/* A still picture of the sidebar chat, drawn in markup. An illustration, not a real session. */}
+      <figure className="min-w-0">
       <div aria-hidden="true" className="launch-frame overflow-hidden rounded-xl border border-white/10 bg-[#1e1e1e] font-mono text-[11.5px] shadow-[0_30px_80px_-30px_rgba(59,154,232,0.35)]">
         <div className="flex items-center gap-2 border-b border-white/10 bg-[#252526] px-3 py-2">
           <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
@@ -142,22 +143,26 @@ function VsCodePanel({ isPrime }) {
           <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
           <span className="ml-2 truncate text-[11px] text-ink-400">notes.py — my-project</span>
         </div>
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-          <pre className="overflow-hidden border-r border-white/10 p-3 leading-5 text-ink-300">
+        {/* Side by side from sm up; stacked on phones so the code is never cut off. */}
+        <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <pre className="overflow-hidden border-b border-white/10 p-3 leading-5 text-ink-300 sm:border-b-0 sm:border-r">
             <span className="block"><span className="text-[#c586c0]">def</span> <span className="text-[#dcdcaa]">avg</span>(xs):</span>
+            <span className="block">    <span className="text-[#c586c0]">if not</span> xs: <span className="text-[#c586c0]">return</span> <span className="text-[#b5cea8]">0.0</span></span>
             <span className="block">    <span className="text-[#c586c0]">return</span> sum(xs) / <span className="underline decoration-wavy decoration-red-400">len(x)</span></span>
-            <span className="mt-3 block rounded bg-gold-400/15 px-1.5 py-1 text-[10.5px] text-gold-200">💡 Fix with WebNest AI</span>
+            <span className="mt-3 block whitespace-normal rounded bg-red-400/10 px-1.5 py-1 text-[10.5px] text-red-300">NameError: name 'x' is not defined</span>
           </pre>
           <div className="space-y-2 p-3 font-sans">
             <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-gold-300">
               <FiZap className="h-3 w-3" /> WebNest AI
             </p>
             <p className="ml-auto w-fit rounded-lg rounded-br-sm bg-gold-400/15 px-2 py-1 text-[11px] text-gold-100">Why does avg fail?</p>
-            <p className="text-[11px] leading-snug text-ink-300"><span className="font-mono text-gold-200">x</span> isn't defined. Use <span className="font-mono text-gold-200">len(xs)</span>, and guard against an empty list.</p>
+            <p className="text-[11px] leading-snug text-ink-300"><span className="font-mono text-gold-200">x</span> isn't defined, so <span className="font-mono text-gold-200">avg([2, 4, 6])</span> raises NameError. Use <span className="font-mono text-gold-200">len(xs)</span> and it returns 4.0. Empty lists already return 0.0.</p>
             <p className="inline-flex rounded border border-gold-400/50 px-2 py-0.5 text-[10.5px] font-semibold text-gold-200">Apply…</p>
           </div>
         </div>
       </div>
+      <figcaption className="mt-3 text-center text-xs text-ink-500">Illustration of Ask mode in VS Code. Real answers depend on your code.</figcaption>
+      </figure>
     </div>
   )
 }

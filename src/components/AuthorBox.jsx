@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { FaLinkedinIn } from 'react-icons/fa'
 import Logo from './Logo'
-import { AUTHOR_PAGE_PATH, FOUNDER, TEAM_AUTHOR } from '../data/authors'
+import { AUTHOR_PAGE_PATH, STUDIO_LEAD, TEAM_AUTHOR } from '../data/authors'
 
 export default function AuthorBox({ className = '' }) {
   return (
@@ -15,12 +15,12 @@ export default function AuthorBox({ className = '' }) {
           </p>
           <p className="mt-1 text-sm text-ink-500 dark:text-ink-300">{TEAM_AUTHOR.tagline}</p>
           <p className="mt-3 text-sm text-ink-600 dark:text-ink-200">
-            Led by <span className="font-semibold">{FOUNDER.name}</span>, {FOUNDER.role} · {FOUNDER.focus}
+            Led by <span className="font-semibold">{STUDIO_LEAD.name}</span> · {STUDIO_LEAD.focus}
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
             <Link to={AUTHOR_PAGE_PATH} className="font-semibold text-gold-600 underline dark:text-gold-400">About the authors</Link>
             <Link to="/learn" className="font-semibold text-gold-600 underline dark:text-gold-400">More tutorials</Link>
-            <a href={FOUNDER.linkedinHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-ink-500 hover:text-gold-500 dark:text-ink-300">
+            <a href={STUDIO_LEAD.linkedinHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-ink-500 hover:text-gold-500 dark:text-ink-300">
               <FaLinkedinIn className="h-3.5 w-3.5" /> LinkedIn
             </a>
           </div>

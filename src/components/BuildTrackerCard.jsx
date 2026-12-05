@@ -3,7 +3,7 @@ import {
   AnimatePresence, animate, motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform,
 } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { FiArrowRight, FiArrowUpRight, FiCheck, FiZap } from 'react-icons/fi'
+import { FiArrowRight, FiArrowUpRight, FiCheck, FiX, FiZap } from 'react-icons/fi'
 import { VscVscode } from 'react-icons/vsc'
 import { usePrime } from '../hooks/usePrime'
 import { VSCODE_EXTENSION } from '../data/vscodeExtension'
@@ -29,7 +29,9 @@ const FIRST_BUILD = 41
 const SPARKS = 14
 
 // The little VS Code chat scene: question, typing, answer, change applied, then again.
-// An illustration of the extension's Ask mode, not a real session.
+// An illustration of the extension's Ask mode, not a real session (a visible caption says so).
+// The code and output match real Python: avg([2, 4, 6]) raises NameError with len(x) and returns
+// 4.0 with len(xs); the guard line returns 0.0 for an empty list instead of a ZeroDivisionError.
 const CHAT_DELAYS = [1100, 1000, 1700, 2800]
 const CHAT_LAST = CHAT_DELAYS.length - 1
 
@@ -145,25 +147,32 @@ function VsCodeChat({ running, children }) {
           </span>
         </div>
 
+        {/* Editor and chat sit side by side; on narrow screens the chat goes below so the code is never cut off. */}
+        <div className="flex min-w-0 flex-1 flex-col sm:flex-row">
         {/* Editor */}
-        <div className="min-w-0 flex-[1_1_0%] border-r border-white/10">
+        <div className="min-w-0 flex-[1_1_0%] border-b border-white/10 sm:border-b-0 sm:border-r">
           <div className="flex border-b border-white/5 bg-[#252526]">
             <span className="border-t border-gold-400 bg-[#1e1e1e] px-2 py-1 font-mono text-[9px] text-ink-200">stats.py</span>
           </div>
           <pre className="overflow-hidden px-2 py-1.5 font-mono text-[9.5px] leading-[15px] text-ink-300">
             <span className="block"><span className="mr-2 text-ink-600">1</span><span className="text-[#c586c0]">def</span> <span className="text-[#dcdcaa]">avg</span>(xs):</span>
             <span className="block whitespace-nowrap">
-              <span className="mr-2 text-ink-600">2</span>{'  '}<span className="text-[#c586c0]">return</span> sum(xs) / {fixed
+              <span className="mr-2 text-ink-600">2</span>{'  '}<span className="text-[#c586c0]">if not</span> xs: <span className="text-[#c586c0]">return</span> <span className="text-[#b5cea8]">0.0</span>
+            </span>
+            <span className="block whitespace-nowrap">
+              <span className="mr-2 text-ink-600">3</span>{'  '}<span className="text-[#c586c0]">return</span> sum(xs) / {fixed
                 ? <span className="rounded-sm bg-emerald-400/15 text-emerald-300">len(xs)</span>
                 : <span className="underline decoration-red-400 decoration-wavy underline-offset-2">len(x)</span>}
             </span>
           </pre>
           <p
             className={`mx-2 mb-2 flex w-fit items-center gap-1 rounded px-1.5 py-0.5 font-sans text-[9px] transition-colors duration-500 ${
-              fixed ? 'bg-emerald-400/10 text-emerald-300' : 'bg-gold-400/15 text-gold-200'
+              fixed ? 'bg-emerald-400/10 text-emerald-300' : 'bg-red-400/10 text-red-300'
             }`}
           >
-            {fixed ? <><FiCheck className="h-2.5 w-2.5" /> No problems</> : <><FiZap className="h-2.5 w-2.5" /> Fix with WebNest AI</>}
+            {fixed
+              ? <><FiCheck className="h-2.5 w-2.5 shrink-0" /> <span className="font-mono">avg([2, 4, 6]) → 4.0</span></>
+              : <><FiX className="h-2.5 w-2.5 shrink-0" /> <span className="font-mono">NameError: name 'x' is not defined</span></>}
           </p>
         </div>
 
@@ -184,7 +193,7 @@ function VsCodeChat({ running, children }) {
             </p>
           ) : (
             <p className={`rounded-lg rounded-bl-sm bg-white/5 px-1.5 py-1 text-[9.5px] leading-snug text-ink-200 ${show(2)}`}>
-              <span className="font-mono text-gold-200">x</span> isn't defined. Use <span className="font-mono text-gold-200">len(xs)</span>.
+              <span className="font-mono text-gold-200">x</span> isn't defined, so line 3 raises NameError. Use <span className="font-mono text-gold-200">len(xs)</span>.
             </p>
           )}
           <span
@@ -194,6 +203,7 @@ function VsCodeChat({ running, children }) {
           >
             {fixed ? <><FiCheck className="h-2.5 w-2.5" /> Applied</> : 'Apply…'}
           </span>
+        </div>
         </div>
       </div>
       {children}
@@ -412,6 +422,9 @@ export default function BuildTrackerCard({ projectName, devLabel, devPercent }) 
               <span className="ml-auto shrink-0 opacity-80">#{view.build}</span>
             </div>
           </VsCodeChat>
+          <p className="relative mt-1 text-center text-[10px] text-ink-500 dark:text-ink-400">
+            Illustration of WebNest AI explaining an error in VS Code
+          </p>
 
           {/* Both ways to use WebNest AI: the monthly pass on the website, and the free VS Code
               extension, which signs in with that same pass. The pass tile waits until we know
