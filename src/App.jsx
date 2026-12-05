@@ -15,7 +15,6 @@ import ErrorBoundary from './components/ErrorBoundary'
 import { lazyWithReload } from './lib/chunkReload'
 import Home from './pages/Home'
 const About = lazyWithReload(() => import('./pages/About'))
-const OurStory = lazyWithReload(() => import('./pages/OurStory'))
 const Authors = lazyWithReload(() => import('./pages/Authors'))
 const CaseStudies = lazyWithReload(() => import('./pages/CaseStudies'))
 const CaseStudyDetail = lazyWithReload(() => import('./pages/CaseStudyDetail'))
@@ -135,7 +134,6 @@ function App() {
                   <Route element={<Layout />}>
                     <Route index element={<Home />} />
                     <Route path="about" element={<About />} />
-                    <Route path="our-story" element={<OurStory />} />
                     <Route path="authors/webnest-studio" element={<Authors />} />
                     <Route path="case-studies" element={<CaseStudies />} />
                     <Route path="case-studies/:slug" element={<CaseStudyDetail />} />

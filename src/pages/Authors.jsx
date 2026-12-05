@@ -1,6 +1,5 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { FiMail } from 'react-icons/fi'
 import { FaLinkedinIn } from 'react-icons/fa'
 import BackButton from '../components/coding/BackButton'
 import Breadcrumbs from '../components/Breadcrumbs'
@@ -66,10 +65,6 @@ export default function Authors() {
             <a href={FOUNDER.linkedinHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-ink-700 hover:text-gold-500 dark:text-ink-100">
               <FaLinkedinIn className="h-4 w-4" /> LinkedIn
             </a>
-            <a href={FOUNDER.emailHref} className="inline-flex items-center gap-2 font-semibold text-ink-700 hover:text-gold-500 dark:text-ink-100">
-              <FiMail className="h-4 w-4" /> {FOUNDER.email}
-            </a>
-            <Link to="/our-story" className="font-semibold text-gold-600 underline dark:text-gold-400">Our story</Link>
           </div>
         </div>
       </section>
@@ -80,8 +75,8 @@ export default function Authors() {
           {EDITORIAL_POINTS.map((point) => <li key={point}>{point}</li>)}
         </ul>
         <p className="mt-4 text-ink-600 dark:text-ink-200">
-          Corrections and questions: <a href={FOUNDER.emailHref} className="font-semibold text-gold-600 underline dark:text-gold-400">{FOUNDER.email}</a> or the{' '}
-          <Link to="/contact" className="font-semibold text-gold-600 underline dark:text-gold-400">contact page</Link>.
+          Corrections and questions: send them through the{' '}
+          <Link to="/contact" className="font-semibold text-gold-600 underline dark:text-gold-400">contact form</Link>.
         </p>
       </section>
 

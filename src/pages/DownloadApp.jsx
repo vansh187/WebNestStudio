@@ -10,7 +10,6 @@ import NeuralBackdrop from '../components/NeuralBackdrop'
 import AndroidDownloadButton from '../components/AndroidDownloadButton'
 import logoMark from '../assets/logo.png'
 import { ANDROID_APP } from '../data/androidApp'
-import { CONTACT } from '../data/site'
 import { useSeo } from '../hooks/useSeo'
 
 const INSTALL_STEPS = [
@@ -295,8 +294,8 @@ export default function DownloadApp() {
         </div>
         <p className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-500 dark:text-ink-300">
           <FiRefreshCw className="h-4 w-4 text-gold-500" />
-          Still stuck? Email{' '}
-          <a href={CONTACT.emailHref} className="font-semibold text-gold-500 hover:underline">{CONTACT.email}</a>
+          Still stuck? Write to us through our{' '}
+          <a href="/contact" className="font-semibold text-gold-500 hover:underline">contact form</a>
         </p>
       </section>
     </div>

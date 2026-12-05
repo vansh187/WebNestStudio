@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { FiMail, FiPhone, FiInstagram } from 'react-icons/fi'
-import { FaLinkedinIn, FaWhatsapp, FaYoutube } from 'react-icons/fa'
+import { FiInstagram, FiMessageSquare } from 'react-icons/fi'
+import { FaLinkedinIn, FaYoutube } from 'react-icons/fa'
 import Logo from './Logo'
 import NewsletterForm from './forms/NewsletterForm'
 import { COMPANY, CONTACT, FOOTER_SECTIONS, TECH_STACK } from '../data/site'
@@ -46,15 +46,6 @@ export default function Footer() {
               >
                 <FaYoutube className="h-4 w-4" />
               </a>
-              <a
-                href={CONTACT.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Message WebNest Studio on WhatsApp"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-ink-200 text-ink-500 transition-colors hover:border-gold-400 hover:text-gold-500 dark:border-ink-700 dark:text-ink-300"
-              >
-                <FaWhatsapp className="h-4 w-4" />
-              </a>
             </div>
           </div>
 
@@ -84,26 +75,16 @@ export default function Footer() {
             <h4 className="font-display text-sm font-semibold uppercase tracking-wider text-ink-900 dark:text-white">
               Get in Touch
             </h4>
-            <ul className="mt-4 space-y-3">
-              <li>
-                <a
-                  href={CONTACT.phoneHref}
-                  className="flex items-center gap-2 text-sm text-ink-500 dark:text-ink-300 hover:text-gold-500 transition-colors"
-                >
-                  <FiPhone className="h-4 w-4 shrink-0" />
-                  {CONTACT.phone}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={CONTACT.emailHref}
-                  className="flex min-w-0 items-center gap-2 whitespace-nowrap text-xs text-ink-500 transition-colors hover:text-gold-500 dark:text-ink-300 sm:text-sm"
-                >
-                  <FiMail className="h-4 w-4 shrink-0" />
-                  {CONTACT.email}
-                </a>
-              </li>
-            </ul>
+            <p className="mt-4 text-sm text-ink-500 dark:text-ink-300">
+              Tell us about your project and we will reply to the details you share.
+            </p>
+            <Link
+              to="/contact"
+              className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-gold-500 transition-colors hover:text-gold-400"
+            >
+              <FiMessageSquare className="h-4 w-4 shrink-0" />
+              Send us a message
+            </Link>
           </div>
 
           <div className="min-w-0">

@@ -1,9 +1,4 @@
 export const CONTACT = {
-  phone: '+91 72769 71875',
-  phoneHref: 'tel:+917276971875',
-  email: 'vansh.duggal@webneststudio.co.in',
-  emailHref: 'mailto:vansh.duggal@webneststudio.co.in',
-  whatsappHref: 'https://wa.me/917276971875?text=Hello%20WebNest%20Studio%2C%20I%27d%20like%20to%20discuss%20a%20premium%20digital%20experience%20for%20my%20brand.%20Please%20share%20the%20next%20steps.',
   instagramHref: 'https://www.instagram.com/webneststudio112026/',
   linkedinHref: 'https://www.linkedin.com/company/webneststudio.co.in',
   youtubeHref: 'https://www.youtube.com/@webnestStudio-m5g',
@@ -26,7 +21,6 @@ export const COMPANY = {
 
 export const NAV_LINKS = [
   { label: 'Home', to: '/' },
-  { label: 'Our Story', to: '/our-story' },
   { label: 'Services', to: '/services' },
   { label: 'WebNest AI', to: '/prime', badge: 'New' },
   { label: 'Learn', children: [{ label: 'Courses', to: '/learn' }, { label: 'CodeLab', to: '/codelab' }] },
@@ -42,7 +36,6 @@ export const FOOTER_SECTIONS = [
     links: [
       { label: 'Home', to: '/' },
       { label: 'About Us', to: '/about' },
-      { label: 'Our Story', to: '/our-story' },
       { label: 'Services', to: '/services' },
       { label: 'Work', to: '/portfolio' },
       { label: 'Case Studies', to: '/case-studies' },

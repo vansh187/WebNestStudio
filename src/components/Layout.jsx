@@ -26,8 +26,6 @@ const ORGANIZATION_SCHEMA = {
   logo: `${SITE_URL}/favicon.png`,
   slogan: COMPANY.positioning,
   description: `${SITE_NAME} is a web and AI software development company in ${COMPANY.location}, building websites, AI features and custom software.`,
-  email: CONTACT.email,
-  telephone: CONTACT.phone,
   address: { '@type': 'PostalAddress', addressLocality: COMPANY.locality, addressRegion: COMPANY.region, addressCountry: COMPANY.countryCode },
   areaServed: [{ '@type': 'City', name: 'Gurugram' }, { '@type': 'Place', name: 'Delhi NCR' }, { '@type': 'Country', name: 'India' }],
   founder: { '@type': 'Person', name: FOUNDER.name, jobTitle: FOUNDER.role, url: `${SITE_URL}${AUTHOR_PAGE_PATH}` },

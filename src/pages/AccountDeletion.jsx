@@ -1,6 +1,5 @@
 import Reveal from '../components/Reveal'
 import BackButton from '../components/coding/BackButton'
-import { CONTACT } from '../data/site'
 import { useSeo } from '../hooks/useSeo'
 
 const DATA_DELETED = [
@@ -45,9 +44,9 @@ export default function AccountDeletion() {
         </Reveal>
 
         <Reveal>
-          <h2 className="font-display text-2xl font-bold text-ink-900 dark:text-white">Request deletion by email</h2>
+          <h2 className="font-display text-2xl font-bold text-ink-900 dark:text-white">Request deletion through the contact form</h2>
           <p className="mt-3 text-sm leading-relaxed text-ink-500 dark:text-ink-300">
-            Email <a href={`${CONTACT.emailHref}?subject=WebNest%20Studio%20account%20deletion%20request`} className="font-semibold text-gold-500 hover:underline">{CONTACT.email}</a> from the address associated with your account. Include “Account deletion request” in the subject. We may ask for information needed to verify the request, and we will process verified requests within 30 days.
+            If you cannot sign in, send a request through our <a href="/contact" className="font-semibold text-gold-500 hover:underline">contact form</a> using the email address associated with your account, and write “Account deletion request” in the message. We may ask for information needed to verify the request, and we will process verified requests within 30 days.
           </p>
         </Reveal>
 

@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal'
-import { CONTACT } from '../data/site'
 import BackButton from '../components/coding/BackButton'
 import { useSeo } from '../hooks/useSeo'
 
@@ -74,9 +73,9 @@ export default function RefundPolicy() {
 
         <Section title="4. How to ask for a refund">
           <p>
-            Email{' '}
-            <a href={CONTACT.emailHref} className="font-semibold text-gold-500 hover:underline">{CONTACT.email}</a>
-            {' '}from your account's email address within 7 days of the payment, with your payment ID and what
+            Send a request through our{' '}
+            <Link to="/contact" className="font-semibold text-gold-500 hover:underline">contact form</Link>
+            {' '}using your account's email address within 7 days of the payment, with your payment ID and what
             went wrong. Approved refunds go back to the original payment method through Razorpay. Your bank or
             payment provider may take several working days to show the money. A refund ends the access that
             payment gave.
