@@ -1,5 +1,4 @@
 import Reveal from '../components/Reveal'
-import { CONTACT } from '../data/site'
 import BackButton from '../components/coding/BackButton'
 import { useSeo } from '../hooks/useSeo'
 
@@ -102,9 +101,9 @@ export default function Disclaimer() {
 
         <Section id="contact" title="7. Contact">
           <p>
-            To report an issue with published content, contact us at{' '}
-            <a href={CONTACT.emailHref} className="font-semibold text-gold-500 hover:underline">
-              {CONTACT.email}
+            To report an issue with published content, write to us through our{' '}
+            <a href="/contact" className="font-semibold text-gold-500 hover:underline">
+              contact form
             </a>
             .
           </p>

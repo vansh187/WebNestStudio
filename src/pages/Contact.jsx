@@ -2,11 +2,11 @@ import { trackEvent } from '../lib/analytics'
 import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { FiMail, FiPhone, FiMapPin, FiClock, FiSend, FiCheckCircle, FiAlertTriangle } from 'react-icons/fi'
+import { FiMapPin, FiClock, FiSend, FiCheckCircle, FiAlertTriangle } from 'react-icons/fi'
 import Reveal from '../components/Reveal'
 import { FormField, ConsentCheckbox } from '../components/forms/FormField'
 import BackButton from '../components/coding/BackButton'
-import { COMPANY, CONTACT } from '../data/site'
+import { COMPANY } from '../data/site'
 import { submitLead } from '../api/leads'
 import { getErrorDetail, applyFieldErrors } from '../lib/apiClient'
 import { getUtmParams } from '../lib/utm'
@@ -256,40 +256,6 @@ export default function Contact() {
           <div className="min-w-0 lg:col-span-2">
             <h2 className="sr-only">Contact information</h2>
             <div className="h-full space-y-6">
-              <a
-                href={CONTACT.phoneHref}
-                className="flex items-center gap-4 rounded-2xl border border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900/40 p-6 transition-colors hover:border-gold-400/60"
-              >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gold-400/10 text-gold-500">
-                  <FiPhone className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-widest text-ink-400 dark:text-ink-500">
-                    Call Us
-                  </p>
-                  <p className="mt-1 font-display font-semibold text-ink-900 dark:text-white">
-                    {CONTACT.phone}
-                  </p>
-                </div>
-              </a>
-
-              <a
-                href={CONTACT.emailHref}
-                className="flex items-center gap-4 rounded-2xl border border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900/40 p-6 transition-colors hover:border-gold-400/60"
-              >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gold-400/10 text-gold-500">
-                  <FiMail className="h-5 w-5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-ink-400 dark:text-ink-500">
-                    Email Us
-                  </p>
-                  <p className="mt-1 break-all font-display font-semibold text-ink-900 dark:text-white">
-                    {CONTACT.email}
-                  </p>
-                </div>
-              </a>
-
               <div className="flex items-center gap-4 rounded-2xl border border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900/40 p-6">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gold-400/10 text-gold-500">
                   <FiMapPin className="h-5 w-5" />

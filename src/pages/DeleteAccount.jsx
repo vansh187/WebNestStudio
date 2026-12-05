@@ -4,7 +4,6 @@ import Reveal from '../components/Reveal'
 import BackButton from '../components/coding/BackButton'
 import { useAuth } from '../context/AuthContext'
 import { toastAfterReload } from '../lib/toastAfterReload'
-import { CONTACT } from '../data/site'
 import { useSeo } from '../hooks/useSeo'
 
 const DATA_ERASED = [
@@ -94,11 +93,11 @@ export default function DeleteAccount() {
         </form>
 
         <p className="mt-6 text-center text-xs text-ink-400 dark:text-ink-500">
-          Trouble deleting your account? Email{' '}
-          <a href={CONTACT.emailHref} className="font-semibold text-gold-500 hover:underline">
-            {CONTACT.email}
+          Trouble deleting your account? Send a request through our{' '}
+          <a href="/contact" className="font-semibold text-gold-500 hover:underline">
+            contact form
           </a>{' '}
-          and we'll process the request within 30 days.
+          and we'll process it within 30 days.
         </p>
       </Reveal>
     </div>

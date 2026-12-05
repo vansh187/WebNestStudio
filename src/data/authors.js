@@ -14,6 +14,4 @@ export const FOUNDER = {
   bio: 'Vansh founded WebNest Studio, an IT consultancy that builds websites, AI integrations and full-stack software with React, Java, Python and Spring Boot. He leads the engineering team that writes and maintains the WebNest Learn tutorials.',
   // TODO(owner): replace with Vansh's personal LinkedIn profile URL; until then the company page is linked.
   linkedinHref: CONTACT.linkedinHref,
-  email: CONTACT.email,
-  emailHref: CONTACT.emailHref,
 }

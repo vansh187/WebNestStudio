@@ -3,14 +3,11 @@ import { Link } from 'react-router-dom'
 import {
   FiArrowRight,
   FiDownload,
-  FiDownloadCloud,
   FiInstagram,
-  FiMail,
-  FiPhone,
   FiShare2,
   FiX,
 } from 'react-icons/fi'
-import { FaWhatsapp } from 'react-icons/fa'
+import { FaLinkedinIn } from 'react-icons/fa'
 import NewsletterForm from './forms/NewsletterForm'
 import { SITE_URL } from '../hooks/useSeo'
 import { CONTACT } from '../data/site'
@@ -23,42 +20,9 @@ export const CARD_URL = `${SITE_URL}/card`
 // so the Download button can fetch it as a blob for a real file save.
 const QR_SRC = `https://api.qrserver.com/v1/create-qr-code/?size=512x512&margin=0&data=${encodeURIComponent(CARD_URL)}`
 
-// vCard 3.0 - opens the native "Add Contact" sheet on iOS/Android and imports
-// cleanly into Google/Apple/Outlook contacts on desktop.
-function buildVCard() {
-  return [
-    'BEGIN:VCARD',
-    'VERSION:3.0',
-    'N:Duggal;Vansh;;;',
-    'FN:Vansh Duggal',
-    'ORG:WebNest Studio',
-    'TITLE:Founder',
-    `TEL;TYPE=CELL:${CONTACT.phone.replace(/\s+/g, '')}`,
-    `EMAIL;TYPE=WORK:${CONTACT.email}`,
-    `URL:${SITE_URL}`,
-    'NOTE:WebNest Studio - Where brands go digital & developers are born.',
-    'END:VCARD',
-  ].join('\r\n')
-}
-
-function saveContact() {
-  const blob = new Blob([buildVCard()], { type: 'text/vcard;charset=utf-8' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = 'Vansh-Duggal-WebNest-Studio.vcf'
-  document.body.appendChild(a)
-  a.click()
-  document.body.removeChild(a)
-  URL.revokeObjectURL(url)
-}
-
 const ACTIONS = [
-  { key: 'save', label: 'Save Contact', hint: 'Add to your phone', icon: FiDownloadCloud, onClick: saveContact, primary: true },
-  { key: 'whatsapp', label: 'WhatsApp', hint: 'Chat with us now', icon: FaWhatsapp, href: CONTACT.whatsappHref, external: true },
-  { key: 'call', label: 'Call', hint: CONTACT.phone, icon: FiPhone, href: CONTACT.phoneHref },
-  { key: 'email', label: 'Email', hint: CONTACT.email, icon: FiMail, href: CONTACT.emailHref },
   { key: 'instagram', label: 'Instagram', hint: '@webneststudio112026', icon: FiInstagram, href: CONTACT.instagramHref, external: true },
+  { key: 'linkedin', label: 'LinkedIn', hint: 'WebNest Studio', icon: FaLinkedinIn, href: CONTACT.linkedinHref, external: true },
 ]
 
 /**

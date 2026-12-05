@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal'
-import { CONTACT } from '../data/site'
 import BackButton from '../components/coding/BackButton'
 import { useSeo } from '../hooks/useSeo'
 
@@ -168,14 +167,10 @@ export default function TermsConditions() {
 
         <Section id="contact" title="11. Contact">
           <p>
-            Questions about these terms can be sent to{' '}
-            <a href={CONTACT.emailHref} className="font-semibold text-gold-500 hover:underline">
-              {CONTACT.email}
-            </a>
-            {' '}or by phone at{' '}
-            <a href={CONTACT.phoneHref} className="font-semibold text-gold-500 hover:underline">
-              {CONTACT.phone}
-            </a>
+            Questions about these terms can be sent through our{' '}
+            <Link to="/contact" className="font-semibold text-gold-500 hover:underline">
+              contact form
+            </Link>
             .
           </p>
         </Section>

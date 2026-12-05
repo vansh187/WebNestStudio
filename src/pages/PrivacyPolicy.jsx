@@ -1,5 +1,4 @@
 import Reveal from '../components/Reveal'
-import { CONTACT } from '../data/site'
 import BackButton from '../components/coding/BackButton'
 import { useSeo } from '../hooks/useSeo'
 
@@ -237,9 +236,9 @@ export default function PrivacyPolicy() {
             <li>Object to or restrict certain processing of your information.</li>
           </ul>
           <p>
-            To exercise any of these rights, contact us at{' '}
-            <a href={CONTACT.emailHref} className="font-semibold text-gold-500 hover:underline">
-              {CONTACT.email}
+            To exercise any of these rights, send a request through our{' '}
+            <a href="/contact" className="font-semibold text-gold-500 hover:underline">
+              contact form
             </a>
             . We will respond within a reasonable timeframe.
           </p>
@@ -434,17 +433,13 @@ export default function PrivacyPolicy() {
         </Section>
 
         <Section id="contact" title="14. Contact Us">
-          <p>If you have questions or concerns about this Privacy Policy or our data practices, contact us at:</p>
-          <p className="font-semibold text-ink-900 dark:text-white">
-            WebNest Studio
-            <br />
-            <a href={CONTACT.emailHref} className="font-semibold text-gold-500 hover:underline">
-              {CONTACT.email}
+          <p>
+            If you have questions or concerns about this Privacy Policy or our data practices, write to
+            WebNest Studio through our{' '}
+            <a href="/contact" className="font-semibold text-gold-500 hover:underline">
+              contact form
             </a>
-            <br />
-            <a href={CONTACT.phoneHref} className="font-semibold text-gold-500 hover:underline">
-              {CONTACT.phone}
-            </a>
+            .
           </p>
         </Section>
       </section>

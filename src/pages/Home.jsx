@@ -20,7 +20,7 @@ import { SkeletonGrid } from '../components/states/Skeleton'
 import { ErrorState } from '../components/states/StateViews'
 import { useHomeData } from '../hooks/useHomeData'
 import { wakeServer } from '../lib/health'
-import { TECH_STACK, PROCESS, CONTACT } from '../data/site'
+import { TECH_STACK, PROCESS } from '../data/site'
 import { SERVICE_DIRECTORY } from '../data/commercialPages'
 import { ANDROID_APP } from '../data/androidApp'
 import { VSCODE_EXTENSION } from '../data/vscodeExtension'
@@ -541,21 +541,13 @@ export default function Home() {
               a timeline, and a straight answer.
             </p>
             <div className="relative mt-8 flex flex-wrap items-center justify-center gap-4">
-              <a
-                href={CONTACT.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/contact"
                 className="inline-flex items-center gap-2 rounded-full bg-gold-400 px-7 py-3.5 text-sm font-semibold text-ink-950 transition-transform hover:scale-105"
               >
                 Get a Free Consultation
                 <FiArrowRight className="h-4 w-4" />
-              </a>
-              <a
-                href={CONTACT.phoneHref}
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-gold-400 hover:text-gold-300"
-              >
-                {CONTACT.phone}
-              </a>
+              </Link>
             </div>
           </div>
         </Reveal>
