@@ -28,6 +28,7 @@ export const springBootMetaA = {
       { label: 'Spring Boot: structuring your code', url: `${SB}reference/using/structuring-your-code.html` },
       { label: 'Spring Boot: using the @SpringBootApplication annotation', url: `${SB}reference/using/using-the-springbootapplication-annotation.html` },
     ],
+    seeAlso: [{ label: 'Spring Framework: generating a project with Spring Initializr', lessonId: 'lesson_spring_framework_creating_a_project_with_spring_initializr' }],
   },
   'what-is-new-in-spring-boot-4': {
     objectives: [
@@ -105,6 +106,7 @@ export const springBootMetaA = {
       { label: 'Spring Boot: externalized configuration', url: `${SB}reference/features/external-config.html` },
       { label: 'Spring Boot: common application properties', url: `${SB}appendix/application-properties/index.html` },
     ],
+    seeAlso: [{ label: 'Spring Boot: production configuration and secrets', lessonId: 'lesson_spring_boot_production_configuration' }],
   },
   profiles: {
     objectives: [
@@ -181,7 +183,10 @@ export const springBootMetaA = {
       { label: 'Spring Boot: aspect-oriented programming', url: `${SB}reference/features/aop.html` },
       { label: 'Spring Framework: @AspectJ support', url: `${SF}core/aop/ataspectj.html` },
     ],
-    seeAlso: [{ label: 'Spring Framework: AOP concepts and proxies without Boot', lessonId: fw('aop') }],
+    seeAlso: [
+      { label: 'Spring Framework: AOP concepts and proxies without Boot', lessonId: fw('aop') },
+      { label: 'Spring Boot: choosing the right advice type', lessonId: 'lesson_spring_boot_aop_advice_types_before_after_around_after_returning_and_after_throwing' },
+    ],
   },
   'aop-advice-types-before-after-around-after-returning-and-after-throwing': {
     objectives: [
@@ -192,7 +197,10 @@ export const springBootMetaA = {
     references: [
       { label: 'Spring Framework: declaring advice', url: `${SF}core/aop/ataspectj/advice.html` },
     ],
-    seeAlso: [{ label: 'Spring Framework: the five advice types in a plain context', lessonId: fw('aop') }],
+    seeAlso: [
+      { label: 'Spring Framework: the five advice types in a plain context', lessonId: fw('aop') },
+      { label: 'Spring Boot: setting up AOP with the aspectj starter', lessonId: 'lesson_spring_boot_aspect_oriented_programming_aop_with_spring_boot' },
+    ],
   },
   'rest-apis': {
     objectives: [
@@ -204,7 +212,10 @@ export const springBootMetaA = {
       { label: 'Spring Boot: servlet web applications', url: `${SB}reference/web/servlet.html` },
       { label: 'RFC 9110: HTTP semantics (methods and status codes)', url: 'https://www.rfc-editor.org/rfc/rfc9110.html' },
     ],
-    seeAlso: [{ label: 'Spring Framework: DispatcherServlet and request mapping', lessonId: fw('spring-mvc') }],
+    seeAlso: [
+      { label: 'Spring Framework: DispatcherServlet and request mapping', lessonId: fw('spring-mvc') },
+      { label: 'Spring Boot: reading path variables, query parameters and headers', lessonId: 'lesson_spring_boot_request_mapping_and_parameters' },
+    ],
   },
   'request-mapping-and-parameters': {
     objectives: [
@@ -216,6 +227,7 @@ export const springBootMetaA = {
       { label: 'Spring Framework: handler method arguments', url: `${SF}web/webmvc/mvc-controller/ann-methods/arguments.html` },
       { label: 'Spring Framework: mapping requests', url: `${SF}web/webmvc/mvc-controller/ann-requestmapping.html` },
     ],
+    seeAlso: [{ label: 'Spring Boot: designing CRUD endpoints and status codes', lessonId: 'lesson_spring_boot_rest_apis' }],
   },
   dtos: {
     objectives: [
@@ -326,6 +338,7 @@ export const springBootMetaA = {
       { label: 'Spring Boot: internationalization', url: `${SB}reference/features/internationalization.html` },
       { label: 'Spring Framework: locale resolution', url: `${SF}web/webmvc/mvc-servlet/localeresolver.html` },
     ],
+    seeAlso: [{ label: 'Java Core: Locale, ResourceBundle and formatting without Spring', lessonId: 'lesson_java_core_internationalization_i18n_in_java' }],
   },
   'spring-hateoas': {
     objectives: [
@@ -381,6 +394,7 @@ export const springBootMetaA = {
       { label: 'Spring Framework: REST clients (RestClient)', url: `${SF}integration/rest-clients.html` },
       { label: 'Spring Boot: calling REST services', url: `${SB}reference/io/rest-client.html` },
     ],
+    seeAlso: [{ label: 'Spring Boot: the non-blocking WebClient', lessonId: 'lesson_spring_boot_webclient' }],
   },
   'http-service-clients-with-httpexchange': {
     objectives: [
@@ -454,6 +468,9 @@ export const springBootMetaA = {
       { label: 'Hibernate ORM 7.1 user guide: associations', url: 'https://docs.hibernate.org/orm/7.1/userguide/html_single/#associations' },
       { label: 'Jakarta Persistence 3.2 specification', url: 'https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2' },
     ],
-    seeAlso: [{ label: 'Spring Boot: Hibernate mapping basics and lazy loading', lessonId: boot('hibernate') }],
+    seeAlso: [
+      { label: 'Spring Boot: Hibernate mapping basics and lazy loading', lessonId: boot('hibernate') },
+      { label: 'Advanced Java: Hibernate relationships without Spring', lessonId: 'lesson_advanced_java_hibernate_relationships_one_to_one_one_to_many_many_to_many' },
+    ],
   },
 }

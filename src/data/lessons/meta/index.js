@@ -8,10 +8,26 @@
 // Every reference URL is checked by scripts/check-references.mjs (HTTP 200 and the #anchor exists).
 import { springFrameworkMeta } from './spring-framework.js'
 import { springBootMetaA } from './spring-boot-a.js'
+import { springBootMetaB } from './spring-boot-b.js'
+import { javaCoreMeta } from './java-core.js'
+import { advancedJavaMeta } from './advanced-java.js'
+import { pythonMeta } from './python.js'
+import { htmlMeta, cssMeta, javascriptMeta, reactMeta } from './web.js'
+import { databaseSqlMeta, postgresqlMeta, databaseDesignMeta } from './database.js'
 
 export const LESSON_META = {
   'spring-framework': springFrameworkMeta,
-  'spring-boot': { ...springBootMetaA },
+  'spring-boot': { ...springBootMetaA, ...springBootMetaB },
+  'java-core': javaCoreMeta,
+  'advanced-java': advancedJavaMeta,
+  python: pythonMeta,
+  html: htmlMeta,
+  css: cssMeta,
+  javascript: javascriptMeta,
+  react: reactMeta,
+  'database-sql': databaseSqlMeta,
+  postgresql: postgresqlMeta,
+  'database-design': databaseDesignMeta,
 }
 
 export function withLessonMeta(courseSlug, slug, entry) {

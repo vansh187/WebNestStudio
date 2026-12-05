@@ -4,7 +4,7 @@ import { LESSON_META } from '../src/data/lessons/meta/index.js'
 import { SAMPLE_LESSONS } from '../src/data/codelabDefaults.js'
 
 // Courses whose every lesson must have objectives and references.
-const COMPLETE_COURSES = ['spring-framework']
+const COMPLETE_COURSES = ['spring-framework', 'spring-boot', 'java-core', 'advanced-java', 'python', 'html', 'css', 'javascript', 'react', 'database-sql', 'postgresql', 'database-design']
 
 // Official documentation, specifications and project sites only.
 const ALLOWED_HOSTS = new Set([
@@ -21,6 +21,11 @@ const ALLOWED_HOSTS = new Set([
   'testcontainers.com', 'java.testcontainers.org', 'flywaydb.org', 'documentation.red-gate.com', 'docs.liquibase.com',
   'www.mongodb.com', 'paketo.io', 'www.graalvm.org', 'resilience4j.readme.io', 'swagger.io', 'springdoc.org',
   'spec.openapis.org', 'www.h2database.com', 'docs.npmjs.com', 'nodejs.org', 'vite.dev', 'www.typescriptlang.org', 'tc39.es', 'ecma-international.org',
+  'www.slf4j.org', 'docs.junit.org', 'wiki.python.org', 'flask.palletsprojects.com', 'requests.readthedocs.io',
+  'www.psycopg.org', 'openpyxl.readthedocs.io', 'docs.astral.sh', 'mypy.readthedocs.io',
+  'developer.chrome.com', 'developers.google.com', 'validator.w3.org', 'sass-lang.com', 'vitest.dev', 'jestjs.io',
+  'reactrouter.com', 'testing-library.com', 'pydantic.dev',
+  'learn.microsoft.com', 'cheatsheetseries.owasp.org', 'www.pgadmin.org', 'dbml.dbdiagram.io',
 ])
 
 const lessonIdFor = (course, slug) => `lesson_${course.replace(/-/g, '_')}_${slug.replace(/-/g, '_')}`

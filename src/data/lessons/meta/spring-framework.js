@@ -14,6 +14,7 @@ export const springFrameworkMeta = {
       { label: 'Spring Framework reference: overview', url: `${SF}overview.html` },
       { label: 'Spring Framework 7.0 release notes', url: 'https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-7.0-Release-Notes' },
     ],
+    seeAlso: [{ label: 'Spring Boot: Spring vs Spring Boot vs Spring MVC', lessonId: 'lesson_spring_boot_spring_vs_spring_boot_vs_spring_mvc' }],
   },
   'installing-the-jdk-on-windows-macos-and-linux': {
     objectives: [
@@ -26,7 +27,10 @@ export const springFrameworkMeta = {
       { label: 'Oracle: JDK 17 installation guide', url: 'https://docs.oracle.com/en/java/javase/17/install/overview-jdk-installation.html' },
       { label: 'Spring Boot system requirements', url: 'https://docs.spring.io/spring-boot/system-requirements.html' },
     ],
-    seeAlso: [{ label: 'Java Core: setting up the Java development environment', lessonId: 'lesson_java_core_setting_up_the_java_development_environment' }],
+    seeAlso: [
+      { label: 'Java Core: setting up the Java development environment', lessonId: 'lesson_java_core_setting_up_the_java_development_environment' },
+      { label: 'Spring Framework: installing Maven and Gradle', lessonId: 'lesson_spring_framework_installing_maven_and_gradle' },
+    ],
   },
   'installing-maven-and-gradle': {
     objectives: [
@@ -39,6 +43,10 @@ export const springFrameworkMeta = {
       { label: 'Apache Maven Wrapper', url: 'https://maven.apache.org/tools/wrapper/' },
       { label: 'Gradle: the Gradle wrapper', url: 'https://docs.gradle.org/current/userguide/gradle_wrapper.html' },
     ],
+    seeAlso: [
+      { label: 'Spring Framework: installing the JDK', lessonId: 'lesson_spring_framework_installing_the_jdk_on_windows_macos_and_linux' },
+      { label: 'Spring Framework: generating a project with Spring Initializr', lessonId: 'lesson_spring_framework_creating_a_project_with_spring_initializr' },
+    ],
   },
   'setting-up-your-ide-for-spring': {
     objectives: [
@@ -47,10 +55,11 @@ export const springFrameworkMeta = {
       'Run and debug the application class from the IDE',
     ],
     references: [
-      { label: 'Spring Tools', url: 'https://spring.io/tools' },
+      { label: 'Spring Tools', url: 'https://spring.io/tools/' },
       { label: 'VS Code: Spring Boot in Visual Studio Code', url: 'https://code.visualstudio.com/docs/java/java-spring-boot' },
       { label: 'IntelliJ IDEA: Spring support', url: 'https://www.jetbrains.com/help/idea/spring-support.html' },
     ],
+    seeAlso: [{ label: 'Spring Framework: generating a project with Spring Initializr', lessonId: 'lesson_spring_framework_creating_a_project_with_spring_initializr' }],
   },
   'setting-up-a-spring-project': {
     objectives: [
@@ -63,6 +72,7 @@ export const springFrameworkMeta = {
       { label: 'Maven: standard directory layout', url: 'https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html' },
       { label: 'Spring Boot: build systems and dependency management', url: 'https://docs.spring.io/spring-boot/reference/using/build-systems.html' },
     ],
+    seeAlso: [{ label: 'Spring Framework: generating a project with Spring Initializr', lessonId: 'lesson_spring_framework_creating_a_project_with_spring_initializr' }],
   },
   'creating-a-project-with-spring-initializr': {
     objectives: [
@@ -71,8 +81,14 @@ export const springFrameworkMeta = {
       'Recognise every file Initializr creates and what it is for',
     ],
     references: [
-      { label: 'Spring Initializr', url: 'https://start.spring.io' },
+      { label: 'Spring Initializr', url: 'https://start.spring.io/' },
       { label: 'Spring Boot: developing your first application', url: 'https://docs.spring.io/spring-boot/tutorial/first-application/index.html' },
+    ],
+    seeAlso: [
+      { label: 'Spring Framework: building a Spring project by hand', lessonId: 'lesson_spring_framework_setting_up_a_spring_project' },
+      { label: 'Spring Framework: setting up your IDE', lessonId: 'lesson_spring_framework_setting_up_your_ide_for_spring' },
+      { label: 'Spring Boot: project structure and the main class', lessonId: 'lesson_spring_boot_project_setup' },
+      { label: 'Spring Framework: installing Maven and Gradle', lessonId: 'lesson_spring_framework_installing_maven_and_gradle' },
     ],
   },
   'your-first-spring-application': {
@@ -215,7 +231,10 @@ export const springFrameworkMeta = {
       { label: 'Spring Framework: DispatcherServlet', url: `${SF}web/webmvc/mvc-servlet.html` },
       { label: 'Spring Framework: mapping requests', url: `${SF}web/webmvc/mvc-controller/ann-requestmapping.html` },
     ],
-    seeAlso: [{ label: 'Spring Boot: designing REST APIs', lessonId: boot('rest-apis') }],
+    seeAlso: [
+      { label: 'Spring Boot: designing REST APIs', lessonId: boot('rest-apis') },
+      { label: 'Advanced Java: MVC with plain servlets and JSP', lessonId: 'lesson_advanced_java_mvc_architecture_with_servlets_and_jsp' },
+    ],
   },
   validation: {
     objectives: [
@@ -290,7 +309,10 @@ export const springFrameworkMeta = {
       { label: 'Spring Framework: integration testing', url: `${SF}testing/integration.html` },
       { label: 'Spring Framework: @MockitoBean and @MockitoSpyBean', url: `${SF}testing/annotations/integration-spring/annotation-mockitobean.html` },
     ],
-    seeAlso: [{ label: 'Spring Boot: test slices and testing strategy', lessonId: boot('testing') }],
+    seeAlso: [
+      { label: 'Spring Boot: test slices and testing strategy', lessonId: boot('testing') },
+      { label: 'Advanced Java: Mockito and testing Spring applications', lessonId: 'lesson_advanced_java_mockito_and_testing_spring_applications' },
+    ],
   },
   'spring-reactive-programming-overview': {
     objectives: [
