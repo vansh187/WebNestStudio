@@ -239,6 +239,15 @@ function renderInterviewQuestions(questions) {
   return `${sectionHeading('Interview questions', 'interview-questions')}${items}`
 }
 
+function renderObjectives(objectives) {
+  return `<div class="my-6 rounded-xl border border-gold-300/50 bg-gold-50/40 p-5 dark:border-gold-500/20 dark:bg-gold-500/[0.05]"><h2 id="objectives" class="mb-3 font-display text-base font-bold text-ink-900 dark:text-white">What you will learn</h2>${list(objectives)}</div>`
+}
+
+function renderReferences(references) {
+  return `${sectionHeading('Official documentation', 'references')}<ul class="mb-5 space-y-2">${references.map((ref) =>
+    `<li><a class="text-gold-600 underline dark:text-gold-400" href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer">${inlineText(ref.label)}</a></li>`).join('')}</ul>`
+}
+
 function renderSeeAlso(links) {
   return `${sectionHeading('Go deeper', 'go-deeper')}<ul class="mb-5 space-y-2">${links.map((link) =>
     `<li><a class="text-gold-600 underline dark:text-gold-400" href="/learn/lessons/${encodeURIComponent(link.lessonId)}">${inlineText(link.label)}</a></li>`).join('')}</ul>`
@@ -273,6 +282,8 @@ export function renderLessonContent(entry, eyebrow = 'Tutorial', language = '') 
     ? `<nav aria-label="On this page" class="my-6 rounded-xl border border-ink-200 p-4 dark:border-ink-800"><p class="font-semibold">On this page</p><ul class="mt-2 space-y-2">${sections.map((section, index) => `<li><a class="text-gold-600 hover:underline dark:text-gold-400" href="#section-${index + 1}">${inlineText(section.heading)}</a></li>`).join('')}${examples.length ? '<li><a class="text-gold-600 hover:underline dark:text-gold-400" href="#examples">Examples</a></li>' : ''}${practiceLinks}</ul></nav>`
     : ''
 
+  const objectivesHtml = entry.objectives?.length ? renderObjectives(entry.objectives) : ''
+  const referencesHtml = entry.references?.length ? renderReferences(entry.references) : ''
   const whyHtml = entry.whyItMatters ? `${sectionHeading('Why it matters', 'why-it-matters')}${paragraphs(entry.whyItMatters)}` : ''
   const diagramHtml = entry.diagram?.svg ? renderDiagram(entry.diagram) : ''
   const complexityHtml = entry.complexity?.length ? renderComplexity(entry.complexity, entry.complexityLabel) : ''
@@ -298,7 +309,7 @@ export function renderLessonContent(entry, eyebrow = 'Tutorial', language = '') 
     ? calloutBlock({ title: 'Key Points to Remember', icon: '✓', accent: 'success', items: entry.keyPoints })
     : ''
 
-  return `<div class="lesson-article">${headerHtml}${introHtml}${whyHtml}${toc}${diagramHtml}${sectionsHtml}${complexityHtml}${examplesHtml}${productionHtml}${mistakesHtml}${exerciseHtml}${quizHtml}${interviewHtml}${keyPointsHtml}${seeAlsoHtml}</div>`
+  return `<div class="lesson-article">${headerHtml}${introHtml}${objectivesHtml}${whyHtml}${toc}${diagramHtml}${sectionsHtml}${complexityHtml}${examplesHtml}${productionHtml}${mistakesHtml}${exerciseHtml}${quizHtml}${interviewHtml}${keyPointsHtml}${referencesHtml}${seeAlsoHtml}</div>`
 }
 
 export function firstExampleCode(entry) {

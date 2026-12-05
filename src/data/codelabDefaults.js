@@ -27,6 +27,7 @@ export const CODELAB_TRACKS = [
 import { JAVA_LESSON_CONTENT, ADVANCED_JAVA_LESSON_CONTENT, JAVA_CORE_MODULES, ADVANCED_JAVA_MODULES } from './java/index.js'
 import { TUTORIALS_BY_COURSE } from './tutorials/index.js'
 import { renderLessonContent, firstExampleCode } from './lessons/render.js'
+import { withLessonMeta } from './lessons/meta/index.js'
 
 const TUTORIAL_LANGUAGE_LABEL = {
   java: 'Java',
@@ -373,7 +374,7 @@ function detailFor(course, topic) {
 }
 
 function createLesson(course, moduleTitle, topic, order) {
-  const richEntry = TUTORIAL_CONTENT[course.slug]?.[slugify(topic)]
+  const richEntry = withLessonMeta(course.slug, slugify(topic), TUTORIAL_CONTENT[course.slug]?.[slugify(topic)])
   const example = richEntry ? firstExampleCode(richEntry) : topicExample(course, topic)
   const body = richEntry
     ? renderLessonContent(richEntry, `${course.title} Tutorial`, TUTORIAL_LANGUAGE_LABEL[course.language] || course.language)
